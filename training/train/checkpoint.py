@@ -103,6 +103,20 @@ def save(
             torch.save(payload, latest)
         if hf_repo:
             upload_milestone(milestone, hf_repo, hf_token_env)
+    # Light model-only snapshot: survives a VM loss with at most one checkpoint interval.
+    light = {
+        "step": step,
+        "loss": loss,
+        "config": config,
+        "model": {key: value.detach().half() for key, value in model.state_dict().items()},
+        "light": True,
+    }
+    light_path = directory / "latest_model.pt"
+    light_tmp = directory / "latest_model.pt.tmp"
+    torch.save(light, light_tmp)
+    os.replace(light_tmp, light_path)
+    if hf_repo:
+        upload_milestone(light_path, hf_repo, hf_token_env)
     (directory / "state.json").write_text(
         json.dumps({"step": step, "loss": loss, "latest": str(latest)}, indent=2) + "\n",
         encoding="utf-8",
@@ -120,11 +134,12 @@ def load(
     model.load_state_dict(payload["model"])
     if optimizer is not None and "optimizer" in payload:
         optimizer.load_state_dict(payload["optimizer"])
-    random.setstate(payload["python_rng"])
-    np.random.set_state(payload["numpy_rng"])
-    torch.set_rng_state(payload["torch_rng"])
-    if payload.get("cuda_rng") and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(payload["cuda_rng"])
+    if "python_rng" in payload:
+        random.setstate(payload["python_rng"])
+        np.random.set_state(payload["numpy_rng"])
+        torch.set_rng_state(payload["torch_rng"])
+        if payload.get("cuda_rng") and torch.cuda.is_available():
+            torch.cuda.set_rng_state_all(payload["cuda_rng"])
     return {
         "step": int(payload["step"]),
         "loss": payload.get("loss"),
