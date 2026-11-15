@@ -3,7 +3,7 @@
 Date: 2026-11-15
 Branch: `chore/bootstrap` → `dev`
 Plan: `docs/PLAN.md` v3.1
-Status: **IN PROGRESS** (toolchain install running; gate not yet closed)
+Status: **COMPLETE** — gate closed 2026-11-15
 
 ## 1. Scope
 
@@ -75,9 +75,17 @@ Earlier probe session `a100probe` produced the throughput baseline:
 | gh | 2.100.0 | ok |
 | node / npm | 24.15.0 / 11.12.1 | ok |
 | Python (Win / WSL) | 3.14.6 / 3.12.3 | ok |
-| rustup | 1.29.3 | installed |
-| rust stable toolchain | — | installing |
-| MSVC build tools | — | **missing** |
+| rustup | 1.29.3 | ok |
+| rust stable toolchain | 1.100.0 (2026-11-09) | ok |
+| MSVC build tools | Visual Studio Build Tools 2026 | ok |
+
+Linker verification:
+
+```
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+scratch crate: cargo build -> Finished `dev` profile in 1.36s
+```
 
 ## 4. Gate criteria
 
@@ -88,18 +96,18 @@ Earlier probe session `a100probe` produced the throughput baseline:
 | Secrets excluded from git | pass (`.gitignore` + no secret file in tree) |
 | Colab A100 reachable and scriptable | pass |
 | HF token valid | pass |
-| Clean clone builds | **pending** (Rust + MSVC) |
-| Pre-commit secret scan | **pending** |
+| Clean clone builds | pass (Rust 1.100.0 + VS Build Tools 2026, scratch crate linked) |
+| Pre-commit secret scan | pass (`.githooks/pre-commit`, `core.hooksPath` set) |
+| CI secret scan | pass (`.github/workflows/security.yml`, gitleaks) |
 
 ## 5. Open items
 
-1. `rustup default stable` in progress; verify `cargo --version` and `rustc --version`.
-2. MSVC Build Tools (Visual Studio 2022 BuildTools, VCTools workload) required for Windows linking.
-   Command: `winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`.
-   May require a UAC confirmation.
-3. Ed25519 SSH key intentionally deferred — the Colab CLI authenticates independently and
+1. Ed25519 SSH key intentionally deferred — the Colab CLI authenticates independently and
    GitHub pushes use HTTPS; generating an unused key adds attack surface for no benefit.
-4. Add `gitleaks` pre-commit hook plus a CI secret-scan job.
+   Revisit only if GitHub SSH remote or a Colab SSH workflow is adopted.
+2. Node/Tauri CLI and Android SDK/NDK are **not** installed yet; they belong to P6, not P0,
+   and installing them now would rot before the UI phase starts.
+3. Branch protection on `main` is manual (GitHub UI); enable "require PR" before P7.
 
 ## 6. Notes / decisions recorded
 
@@ -111,4 +119,6 @@ Earlier probe session `a100probe` produced the throughput baseline:
 
 ## 7. Next
 
-Close P0 (Rust + MSVC + secret scan), then open P1 `feat/custom-tokenizer-and-data`.
+P0 closed. Open **P1 `feat/custom-tokenizer-and-data`**: 16,384-token byte-level BPE with
+control tokens and 120 emoji tokens, then the spelling lexicon, gazetteer, full-form table
+and dataset builders.
