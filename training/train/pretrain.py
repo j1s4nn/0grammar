@@ -79,16 +79,10 @@ def run(config: TrainConfig) -> dict[str, object]:
                     batch.input_ids, batch.attention_mask, batch.task_id
                 )
                 hidden = encoded["hidden"]
-                mlm_logits = model.lm_head(hidden)
                 masked = batch.input_ids == 3
-                mlm_labels = torch.where(
-                    masked, batch.original_ids, torch.full_like(batch.original_ids, -100)
-                )
-                mlm_loss = F.cross_entropy(
-                    mlm_logits.reshape(-1, mlm_logits.shape[-1]),
-                    mlm_labels.reshape(-1),
-                    ignore_index=-100,
-                )
+                mlm_logits = model.lm_head(hidden[masked])
+                mlm_labels = batch.original_ids[masked]
+                mlm_loss = F.cross_entropy(mlm_logits, mlm_labels)
                 cross_k, cross_v = model.decoder_prefill(hidden.float(), batch.attention_mask)
                 logits = model.decoder_full(
                     batch.decoder_input_ids, cross_k, cross_v, batch.attention_mask
