@@ -24,7 +24,8 @@
 
 1. **OS surface** (selection, clipboard, accessibility APIs) — untrusted input and untrusted peers.
 2. **App process** — trusted, least privilege, no network capability.
-3. **Data directory** — user-private, not encrypted at rest (documented limitation).
+3. **Data directory** — user-private; the ledger is encrypted at rest with an OS-keychain key, the
+   habit file is non-sensitive by construction.
 4. **Model artifact** — untrusted until hash-verified.
 
 ## 4. Threats and mitigations
@@ -45,6 +46,9 @@
 | T12 | Update channel hijack | store-signed updates only in v1; no self-updater | Low |
 | T13 | Phrase suggestion changes meaning or offends | closed bank, entailment check, sensitivity classes, density cap, per-sentence opt-in | Medium: an idiom can still read oddly to a specific reader |
 | T14 | Slang misfires (age, region, workplace) | opt-in with warning, closed lexicon, offensiveness gate, auto-off in professional and sensitive contexts | Medium: slang decays, so a stale term is possible between releases |
+| T15 | Swapped model or lexicons with a matching manifest | Ed25519 signature over the manifest, public key pinned in the binary; refusal is explicit | Low |
+| T16 | Temporary clipboard entry retained by clipboard-history tools | Windows exclude-from-history flag, 2 s wipe, direct UIA/AX preferred | Low |
+| T17 | Ledger read by another local process | AES-256-GCM with an OS-keychain key; no plaintext on disk | Low: a process with keychain access could still decrypt |
 
 ## 5. Permission design (optics matter)
 
@@ -64,5 +68,10 @@
 
 ## 7. Out of scope for v1
 
-Encryption at rest, multi-user OS account isolation, enterprise policy management, and remote
-attestation. These are listed so nobody assumes protection that does not exist.
+Multi-user OS account isolation, enterprise policy management, and remote attestation. These are
+listed so nobody assumes protection that does not exist.
+
+## 8. See also
+
+`docs/SECURITY.md` for the hardening programme: release signing, SBOM, fuzzing, reproducible builds,
+clipboard discipline, encrypted ledger, and the per-release security checklist.

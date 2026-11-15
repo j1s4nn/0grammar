@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v5.0
+# 0grammar — Master Plan v6.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -20,6 +20,10 @@ kept in a dedicated document so this file does not rot:
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
+| What exactly is guaranteed, and what is not? | `docs/GUARANTEES.md` |
+| How is the app hardened? | `docs/SECURITY.md` |
+| How are artifacts published to HF and Kaggle? | `docs/PUBLISHING.md` |
+| How is it positioned and launched? | `docs/MARKETING.md` |
 | Why was a decision made? | `docs/adr/` |
 | Where are we now? | `tracker.md` |
 
@@ -46,6 +50,11 @@ Non-negotiable rules:
 3. Abstention is a first-class result ("No confident fix"), never a silent wrong edit.
 4. The user's original text is never destroyed: every action is non-destructive and reversible.
 5. Refreshing the app purges caches and habit state; the mistake ledger is purged only on explicit confirmation.
+
+**Guarantee posture.** Offline, privacy, determinism, artifact integrity and the memory ceiling are
+guaranteed by construction (Tier A). Latency and accuracy are guaranteed by measurement against a
+published hardware matrix with confidence bounds (Tier B). "Zero error" means zero harmful edits on
+the gate, not universal recall. Full statement: `docs/GUARANTEES.md`.
 
 ---
 
@@ -129,7 +138,9 @@ Audit: `audit/<date>_P2_arch.md`.
 - [ ] Multi-task SFT for FIX / VIBE / EMOJI / LEARN / TENSE
 - [ ] QAT fine-tune, then static QDQ INT8 export
 - [ ] Parity test: ONNX vs PyTorch, `max|Δlogit| < 1e-3` fp32; task-metric drop < 0.3 pt
-- [ ] SHA-256 manifest, HF release, model card
+- [ ] SHA-256 manifest, Ed25519 signature, HF release, model card
+- [ ] Publish to **Hugging Face and Kaggle** from one script, one manifest, verified hashes
+- [ ] SBOM (CycloneDX) + `cargo-deny` + `cargo-audit` clean
 - [ ] Evaluation: CoNLL-2014 M2, BEA-dev, JFLEG GLEU, custom 5,000-sentence social set
 - [ ] Latency/RAM measurement of the real INT8 artifacts on the reference hardware matrix
 
@@ -187,7 +198,10 @@ Audit: `audit/<date>_P6_ui.md`.
 - [ ] Installers: Windows MSI, macOS DMG (notarised), Linux AppImage/deb
 - [ ] Android AAB (signed), iOS IPA via macOS runner
 - [ ] Privacy policy, store listings, third-party notices
-- [ ] `README.md` final, screenshots, benchmarks
+- [ ] Security policy (`SECURITY.md`), disclosure contact, release security checklist
+- [ ] Signed installers on all five platforms; reproducible build check
+- [ ] Marketing: social preview 1280×640, repo description and topics, store copy, launch post
+- [ ] `README.md` final, screenshots, benchmarks reproduced on a clean machine
 - [ ] Branch protection on `main`, tag `v1.0.0`
 - [ ] 72 h soak, upgrade path from a prior build
 
@@ -210,6 +224,10 @@ Audit: `audit/<date>_P7_release.md`.
 | Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
 | Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
+| Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
+| Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
+| Publishing | HF + Kaggle from one manifest, private until launch | `docs/PUBLISHING.md` |
+| Positioning | offline, instant, private; every claim tied to a measurement | `docs/MARKETING.md` |
 | iOS v1 | Share Extension only; keyboard extension deferred | `docs/adr/0003-ios-share-only.md` |
 | Hosting | Colab A100 40 GB, keepalive 8 min, resumable | `docs/ENVIRONMENT.md` |
 | Language | English only; `0grammar-zh` is a separate repo and model | §7 |
@@ -237,6 +255,11 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Phrase is per-sentence opt-in with density caps | converting every sentence into a proverb reads as parody |
 | 2026-11-15 | Gen Z is opt-in, warned, and closed-vocabulary | slang decays fast and misfires badly in the wrong register |
 | 2026-11-15 | Mobile soft cap 600 words for FIX (1,000 opt-in) | budget phones need 3–5 s at 1,000 words |
+| 2026-11-15 | Guarantees split into architectural, measured, excluded | "zero error / zero lag" is only credible when scoped |
+| 2026-11-15 | Ledger encrypted at rest by default, key in OS keychain | behavioural history is the only sensitive store |
+| 2026-11-15 | Model artifacts signed with Ed25519, public key pinned | hash alone does not stop a swapped manifest |
+| 2026-11-15 | Dual publishing to HF and Kaggle from one manifest | mirrors, audit trail, and no drift between sources |
+| 2026-11-15 | Contention test is part of the SLO gate | "fast on an idle machine" is not the product claim |
 
 ## 7. Language boundary
 

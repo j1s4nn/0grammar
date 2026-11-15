@@ -24,6 +24,10 @@ extrapolations as facts.
 - Inputs sampled from the real distribution, not synthetic uniform text.
 - Each result is written to `audit/metrics/<phase>.json` with a machine fingerprint, so a number can
   always be traced to a device and a build.
+- **Contention run:** the same suite again with 80 % CPU and 80 % RAM occupied by a background load.
+  p95 must stay within 2× the quiet baseline; anything worse is a regression, because the product
+  claims to stay fast with other apps open.
+- **Soak run:** 8 hours of periodic actions; RSS growth ≤ 5 %, no latency creep > 5 %.
 - CI fails a PR when p95 regresses more than 10 % or RSS more than 5 % against the stored baseline.
 
 ## 3. Cost model
@@ -107,7 +111,7 @@ sample size.
 
 | Gate | Sample | Rule | Interpretation |
 |---|---|---|---|
-| Harmful edits | 5,000 sentences | ≤ 3 failures, and 95 % CI upper bound ≤ 0.5 % | ≤ 0.5 % with evidence |
+| Harmful edits | 5,000 sentences | ≤ 3 failures, and 95 % CI upper bound ≤ 0.2 % | ≤ 0.2 % with evidence; engineering target ≤ 0.1 % |
 | Critical semantic edits | 5,000 sentences | 0 failures (95 % CI ≤ 0.06 %) | published as a bound, not "zero" |
 | Protected spans | 5,000 spans | 0 mutations | hard |
 | Spelling precision | 5,000 typos | ≥ 0.98 point estimate, CI lower bound ≥ 0.97 | hard |

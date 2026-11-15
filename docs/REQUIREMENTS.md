@@ -57,6 +57,14 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-048 | Slang comes from a closed, versioned lexicon with offensiveness and decay metadata | User, 2026-11-15 | `ARCH.md` §4.5 | slang lexicon (400) | offensiveness ≥ 2 never suggested; dated/retired flags enforced | SPEC |
 | R-049 | LEARN explains slang and phrases: meaning + register, ≤15 words | User, 2026-11-15 | `ARCH.md` §5.4 | `slang_explain` task | length and label tests; 100 % of lexicon hits explainable | SPEC |
 | R-050 | Mobile FIX soft cap 600 words, 1,000 by explicit opt-in | User, 2026-11-15 | `SLO.md` §4.1 | opt-in dialog | cap enforced; opt-in path measured on H7 | SPEC |
+| R-051 | Offline is guaranteed by construction, not policy | User, 2026-11-15 | `GUARANTEES.md` A1 | no network deps, no INTERNET permission | e2e suite under a network-disabled namespace | SPEC |
+| R-052 | Stays fast with multiple apps running | User, 2026-11-15 | `GUARANTEES.md` B2 | bounded worker pool, no polling | contention run: p95 ≤ 2× baseline at 80 % load | SPEC |
+| R-053 | Zero harmful edits, with a published bound | User, 2026-11-15 | `GUARANTEES.md` B4 | closed sets + abstain + verifier | ≤ 3/5,000, 95 % CI ≤ 0.2 % | SPEC |
+| R-054 | Signed releases and signed model artifacts | User, 2026-11-15 | `SECURITY.md` §2–3 | Authenticode, notarisation, Play signing, Ed25519 | signature verification on a clean machine | SPEC |
+| R-055 | SBOM, dependency and licence auditing | User, 2026-11-15 | `SECURITY.md` §4 | CycloneDX, cargo-deny, cargo-audit | CI job green; SBOM attached | SPEC |
+| R-056 | Mistake ledger encrypted at rest | User, 2026-11-15 | `SECURITY.md` §6 | AES-256-GCM, OS keychain key | ciphertext-on-disk test; key-loss recovery test | SPEC |
+| R-057 | Publish artifacts to Hugging Face and Kaggle | User, 2026-11-15 | `PUBLISHING.md` | `training/publish.py` | hash + signature verified after upload | SPEC |
+| R-058 | SEO and launch assets: social preview, description, topics, store copy | User, 2026-11-15 | `MARKETING.md` | `assets/social-preview.png`, repo metadata | asset exists at 1280×640; description and topics set | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 
