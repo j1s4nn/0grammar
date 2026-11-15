@@ -20,7 +20,7 @@ No model, tokenizer, dataset, inference code or UI.
 | Plan v4.0 with per-phase TODOs and stop-for-approval protocol | `docs/PLAN.md` | reviewed, 11/11 P0 items checked |
 | Requirements traceability (42 requirements) | `docs/REQUIREMENTS.md` | every row has spec + test column |
 | Architecture, budgets, degradation, failure behaviour | `docs/ARCH.md` | — |
-| Frozen tokenizer and tensor contract | `docs/ONNX_CONTRACT.md` | 64 control ids, 120 emoji, 3 graphs |
+| Frozen tokenizer and tensor contract | `docs/ONNX_CONTRACT.md` | 128 control ids, 120 emoji, 3 graphs |
 | Memory formats, schema, TTL, eviction, purge | `docs/MEMORY_FORMAT.md` | 108-byte record, CRC32, SQL schema |
 | SLO method, hardware matrix, statistical gates | `docs/SLO.md` | measured/modeled labelling |
 | UI spec with states, copy, colour, motion, a11y | `docs/UI_SPEC.md` | acceptance criteria per screen |
@@ -35,7 +35,7 @@ No model, tokenizer, dataset, inference code or UI.
 | Item | Detail |
 |---|---|
 | Workspace | `Cargo.toml`, resolver 2, `rust-version = 1.90`, `unsafe_code = forbid` |
-| `zero_grammar_core` | frozen 64-slot control-token table, lookup, range predicates, `validate()` |
+| `zero_grammar_core` | frozen 128-slot control-token table (35 status tones included), lookup, range predicates, `validate()` |
 | `zero_grammar_ffi` | `zg_abi_version`, `zg_vocab_size`, staticlib/cdylib/rlib |
 | Toolchain | `rust-toolchain.toml` pinned to 1.100.0 |
 | Formatting | `rustfmt.toml`, `.editorconfig`, `.prettierrc` |
@@ -47,16 +47,17 @@ Verification, run locally and in CI:
 ```
 cargo fmt --all -- --check                     clean
 cargo clippy --workspace --all-targets -D warnings   clean
-cargo test --workspace                         10 tests passed (8 core, 2 ffi)
+cargo test --workspace                         11 tests passed (9 core, 2 ffi)
 ```
 
-The core tests are not decorative: they assert 64 slots, contiguous ids, unique names, the
-presence of all 26 required task tokens, that the 33 surplus slots are explicitly reserved, and
-that the emoji and merge ranges partition the 16,384 vocabulary exactly.
+The core tests are not decorative: they assert 128 slots, contiguous ids, unique names, the
+presence of all 26 core task tokens and all 35 tone tokens, that the 62 surplus slots are explicitly
+reserved, and that the emoji and merge ranges partition the 16,384 vocabulary exactly.
 
-> Amended 2026-11-15, before P1: the control block was widened from 32 to 64 slots so the phrase
-> and Gen Z tokens would not exhaust the reserve. The tokenizer has not been trained yet, so no
-> artifact migration is involved.
+> Amended 2026-11-15, before P1: the control block was widened from 32 to 64 and then to 128 slots
+> (66 used) so the phrase, Gen Z and 35 status-tone tokens would not exhaust the reserve. The
+> tokenizer has not been trained yet, so no artifact migration is involved. This is the final
+> resize before P1; any later change requires an ADR.
 
 ## 4. CI evidence
 

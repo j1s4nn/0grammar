@@ -33,7 +33,7 @@ Select text in any app, click the trigger, choose an action:
 | Action | Result |
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
-| **Vibe** | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z; meaning preserved |
+| **Vibe** | 7 registers plus 35 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) surfaced by context; meaning preserved |
 | **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
@@ -81,6 +81,8 @@ selection -> trigger -> encoder (8L, 512d, INT8) -> edit tags + closed candidate
 - **Vibe is verified:** entity, number and negation invariance, a small entailment head, and a
   deterministic fallback ladder.
 - **Phrase and slang are retrieval:** 800 curated phrases, 400 curated slang terms, nothing invented.
+- **Tones are contextual:** at most four chips appear, chosen from the detected context; playful tones
+  are hidden in condolence, legal, medical and complaint messages.
 - **Memory is two stores:** a 108-byte hot file, and a 10 MB encrypted ledger of categories, counts
   and 8-byte hashes — never sentences.
 
@@ -120,6 +122,7 @@ Extension; there is no iOS keyboard extension in v1.
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction |
 | [`docs/SLO.md`](docs/SLO.md) | hardware matrix, method, worst cases |
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
+| [`docs/TONES.md`](docs/TONES.md) | 35 status tones, style profiles, context gates |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | 17 threats with mitigations |
 | [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | HF and Kaggle release process |

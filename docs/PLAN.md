@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v6.0
+# 0grammar — Master Plan v7.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -18,6 +18,7 @@ kept in a dedicated document so this file does not rot:
 | What are the on-disk byte layouts? | `docs/MEMORY_FORMAT.md` |
 | What performance is promised, and how is it measured? | `docs/SLO.md` |
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
+| What are the 35 status tones and how are they gated? | `docs/TONES.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
 | What exactly is guaranteed, and what is not? | `docs/GUARANTEES.md` |
@@ -38,7 +39,7 @@ keystroke capture, no network, no telemetry.
 | Action | Behaviour | Hard limits |
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
-| `VIBE:*` | Tone rewrite in 7 registers (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z), meaning preserved, 1–2 contextual emoji | ≤120 words full rewrite; 121–200 words span-edit only; never introduces entities, numbers, or claims |
+| `VIBE:*` | Tone rewrite in 7 registers (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z) plus 35 status tones surfaced by context, meaning preserved, 1–2 contextual emoji | ≤120 words full rewrite; 121–200 words span-edit only; at most 4 tone chips inline; never introduces entities, numbers, or claims |
 | `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
 | `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
 | `LEARN` | One-sentence colour-coded tip for the mistakes present | ≤15 words; lazy; writes to the mistake ledger |
@@ -98,7 +99,7 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 
 ### P1 — Tokenizer and data (`feat/custom-tokenizer-and-data`)
 
-- [ ] Byte-level BPE, 16,384 total ids: 64 control + 120 emoji + 16,200 merges
+- [ ] Byte-level BPE, 16,384 total ids: 128 control + 120 emoji + 16,136 merges
 - [ ] Explicit control-token ID table (no over-subscription; tested)
 - [ ] Emoji canonicalisation table (VS16, ZWJ, skin tone) with round-trip tests
 - [ ] Normalisation policy documented (NFC, quote/dash policy, whitespace)
@@ -108,7 +109,9 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 - [ ] Phrase bank: 800 curated entries (idiom, proverb, phrasal verb, collocation, connective) with register, region, connotation, sensitivity class, gloss, example, version
 - [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
 - [ ] Phrase guide content: three explainer pages plus browsable bank data
-- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE
+- [ ] Tone catalog: 35 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set
+- [ ] Tone dataset: 140k style-conditioned pairs, entailment-filtered, 100 evals per tone
+- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE, TONE
 - [ ] Dedup (MinHash), contamination check (13-gram), split manifests
 - [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
 - [ ] Round-trip test: 100 % on the Unicode/emoji suite; no id ≥ 16,384
@@ -125,6 +128,7 @@ Audit: `audit/<date>_P1_tokenizer_data.md`.
 - [ ] KV-cache equivalence test (cached vs full forward, exact)
 - [ ] Verifier module: invariance checks + distilled entailment head (≤8 M, inside bundle budget)
 - [ ] Phrase span head + 800×512 int8 bank vector asset (0.4 MB) for retrieval ranking
+- [ ] Tone head: `tone_logits [B, 35]`, 18 K parameters, context gating in Rust
 - [ ] Export stub: `torch.onnx.export` with the P2 tensor contract, opset 17
 - [ ] Unit tests for masking, RoPE, GQA shape rules
 
@@ -181,6 +185,7 @@ Audit: `audit/<date>_P5_memory.md`.
 - [ ] Phrase panel: per-sentence suggestions, type filters, density cap, apply-selected
 - [ ] Phrase guide screen with browsable bank
 - [ ] Gen Z vibe pill with first-use warning
+- [ ] Contextual tone chips: at most 4 inline, `More` sheet with 5 groups, tone guide
 - [ ] LEARN slang explanation line (meaning + register)
 - [ ] Tense segmented control
 - [ ] Android `ACTION_PROCESS_TEXT` target with read-only flag
@@ -223,6 +228,7 @@ Audit: `audit/<date>_P7_release.md`.
 | Tense | Model selects, deterministic morphology table spells | `docs/ARCH.md` §5 |
 | Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
+| Status tones | 35 tones, contextual surfacing, max 4 chips, hard context gates | `docs/TONES.md` |
 | Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
@@ -260,6 +266,9 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Model artifacts signed with Ed25519, public key pinned | hash alone does not stop a swapped manifest |
 | 2026-11-15 | Dual publishing to HF and Kaggle from one manifest | mirrors, audit trail, and no drift between sources |
 | 2026-11-15 | Contention test is part of the SLO gate | "fast on an idle machine" is not the product claim |
+| 2026-11-15 | Control block widened to 128 slots (66 used) | 35 status tones plus 31 task tokens need a single resize before training |
+| 2026-11-15 | Status tones are contextual, max 4 inline | a 35-chip menu is unusable in a floating card |
+| 2026-11-15 | Tone style is a structured profile, not free text | keeps 140k pairs consistent and debuggable |
 
 ## 7. Language boundary
 
