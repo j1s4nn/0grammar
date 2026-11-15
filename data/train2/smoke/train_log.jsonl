@@ -1,6 +1,0 @@
-{"step": 1, "loss": 19.805357, "lr": 1.5e-07, "elapsed": 2.0}
-{"step": 2, "loss": 20.135006, "lr": 3e-07, "elapsed": 3.5}
-{"step": 3, "loss": 19.844379, "lr": 4.5e-07, "elapsed": 6.0}
-{"step": 4, "loss": 19.808434, "lr": 6e-07, "elapsed": 7.5}
-{"step": 5, "loss": 19.81356, "lr": 7.499999999999999e-07, "elapsed": 10.0}
-{"step": 6, "loss": 19.786297, "lr": 9e-07, "elapsed": 11.5}
