@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -36,8 +37,15 @@ def _config() -> tuple[str, str]:
 def _api(token: str, method: str, params: dict[str, object] | None = None) -> dict[str, object]:
     url = f"https://api.telegram.org/bot{token}/{method}"
     data = urllib.parse.urlencode(params or {}).encode()
-    with urllib.request.urlopen(url, data=data, timeout=35) as response:  # noqa: S310
-        return json.loads(response.read())
+    last: Exception | None = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, data=data, timeout=35) as response:  # noqa: S310
+                return json.loads(response.read())
+        except Exception as error:  # noqa: BLE001
+            last = error
+            time.sleep(1 + attempt * 2)
+    raise RuntimeError(f"Telegram API failed after retries: {last}")
 
 
 def _state() -> dict[str, object]:
