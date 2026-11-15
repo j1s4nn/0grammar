@@ -120,9 +120,11 @@ def _naughty_blocked(text: str) -> bool:
     )
 
 
-def build_gec(target_rows: int = 50_000) -> list[dict[str, object]]:
+def build_gec(
+    target_rows: int = 50_000, *, base: Sequence[str] | None = None
+) -> list[dict[str, object]]:
     rng = random.Random(SEED)
-    base = take_sentences(4_000, seed=SEED)
+    base = list(base) if base is not None else take_sentences(4_000, seed=SEED)
     rows: list[dict[str, object]] = []
     for pair in template_pairs():
         rows.append(
@@ -184,8 +186,13 @@ REGISTERS: dict[str, dict[str, object]] = {
 }
 
 
-def build_vibe(per_register: int = 2_000, *, entailment: bool = True) -> list[dict[str, object]]:
-    base = take_sentences(per_register + 600, seed=SEED + 1)
+def build_vibe(
+    per_register: int = 2_000,
+    *,
+    entailment: bool = True,
+    base: Sequence[str] | None = None,
+) -> list[dict[str, object]]:
+    base = list(base) if base is not None else take_sentences(per_register + 600, seed=SEED + 1)
     rows: list[dict[str, object]] = []
     for register, profile in REGISTERS.items():
         bodies: list[dict[str, object]] = []
@@ -269,9 +276,14 @@ def _tone_transform(tone: dict[str, object], sentence: str) -> str:
     return rewritten
 
 
-def build_tone(per_tone: int = 4_000, *, entailment: bool = True) -> list[dict[str, object]]:
+def build_tone(
+    per_tone: int = 4_000,
+    *,
+    entailment: bool = True,
+    base: Sequence[str] | None = None,
+) -> list[dict[str, object]]:
     catalog = load_catalog()
-    base = take_sentences(per_tone + 2_000, seed=SEED + 2)
+    base = list(base) if base is not None else take_sentences(per_tone + 2_000, seed=SEED + 2)
     rows: list[dict[str, object]] = []
     for tone in catalog["tones"]:
         bodies: list[dict[str, object]] = []
@@ -323,11 +335,16 @@ def build_tone(per_tone: int = 4_000, *, entailment: bool = True) -> list[dict[s
     return rows
 
 
-def build_tone_eval(per_tone: int = 100, *, entailment: bool = True) -> list[dict[str, object]]:
+def build_tone_eval(
+    per_tone: int = 100,
+    *,
+    entailment: bool = True,
+    base: Sequence[str] | None = None,
+) -> list[dict[str, object]]:
     """Held-out 100 per tone, from a different seed and never used for training."""
 
     catalog = load_catalog()
-    base = take_sentences(per_tone + 500, seed=SEED + 9)
+    base = list(base) if base is not None else take_sentences(per_tone + 500, seed=SEED + 9)
     rows: list[dict[str, object]] = []
     for tone in catalog["tones"]:
         bodies: list[dict[str, object]] = []
@@ -385,8 +402,10 @@ NEGATIVE_EMOJI = ["😢", "😔", "💔", "🥺"]
 MISMATCH = ["😂", "🍕", "🔥", "🎮", "🏆"]
 
 
-def build_emoji(target_rows: int = 10_000) -> list[dict[str, object]]:
-    base = take_sentences(target_rows * 10, seed=SEED + 3)
+def build_emoji(
+    target_rows: int = 10_000, *, base: Sequence[str] | None = None
+) -> list[dict[str, object]]:
+    base = list(base) if base is not None else take_sentences(target_rows * 10, seed=SEED + 3)
     rows: list[dict[str, object]] = []
     for _index, sentence in enumerate(base):
         lowered = sentence.lower()

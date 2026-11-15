@@ -14,6 +14,21 @@ from training.datasets.checks import deduplicate
 from training.datasets.corruption import RULE_CATEGORIES, corrupt, restore, template_pairs
 from training.datasets.taxonomy import BY_ID
 
+ADJECTIVES = ["quiet", "bright", "careful", "simple", "honest", "practical", "gentle", "steady"]
+NOUNS = ["plan", "letter", "meeting", "garden", "journey", "story", "window", "lesson"]
+VERBS = ["works", "helps", "matters", "arrives", "changes", "stays", "grows", "returns"]
+SENTENCES = [
+    f"The {adjective} {noun} {verb} with the team today."
+    for adjective in ADJECTIVES
+    for noun in NOUNS
+    for verb in VERBS
+] + [
+    "I love this good news and I am happy about it.",
+    "She is sorry about the sad and awful delay.",
+    "We are excited and proud of the amazing result.",
+    "He is tired and worried about the bad weather.",
+    "The children play in the garden after school.",
+]
 
 def test_every_template_category_exists_and_tip_is_short() -> None:
     pairs = template_pairs()
@@ -45,14 +60,14 @@ def test_corruption_is_reversible() -> None:
 
 
 def test_dataset_builders_are_deterministic() -> None:
-    first = build_gec(120)
-    second = build_gec(120)
+    first = build_gec(120, base=SENTENCES)
+    second = build_gec(120, base=SENTENCES)
     assert first == second
     assert all(row["split"] in {"train", "dev", "test"} for row in first)
 
 
 def test_tone_and_vibe_have_controls() -> None:
-    tone = build_tone(3, entailment=False)
+    tone = build_tone(3, entailment=False, base=SENTENCES)
     assert len(tone) == 60
     assert {row["control"] for row in tone} == {
         "<TONE:HAPPY>",
@@ -79,7 +94,7 @@ def test_tone_and_vibe_have_controls() -> None:
     assert all(row["input"] != row["output"] for row in tone)
     assert all(row["tone_id"] == 24 + index for index, row in enumerate(tone[::3]))
 
-    vibe = build_vibe(4, entailment=False)
+    vibe = build_vibe(4, entailment=False, base=SENTENCES)
     assert {row["register"] for row in vibe} == {
         "pro",
         "elegant",
@@ -93,7 +108,7 @@ def test_tone_and_vibe_have_controls() -> None:
 
 
 def test_learn_rows_are_taxonomy_tips() -> None:
-    gec = build_gec(80)
+    gec = build_gec(80, base=SENTENCES)
     learn = build_learn(gec[:20], slang_rows=5)
     for row in learn:
         if row["source"] == "gec":
@@ -102,14 +117,14 @@ def test_learn_rows_are_taxonomy_tips() -> None:
 
 
 def test_emoji_rows_are_balanced_and_in_table() -> None:
-    rows = build_emoji(40)
+    rows = build_emoji(40, base=SENTENCES)
     labels = {row["label"] for row in rows}
     assert labels == {"appropriate", "inappropriate"}
     assert all(row["emoji"] for row in rows)
 
 
 def test_split_counts_sum_to_rows() -> None:
-    rows = build_gec(50)
+    rows = build_gec(50, base=SENTENCES)
     counts = split_counts(rows)
     assert sum(counts.values()) == len(rows)
 
