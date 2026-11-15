@@ -29,7 +29,7 @@
 | Resource | Budget | Notes |
 |---|---|---|
 | Parameters | 50.0 M | 8L encoder, 2L decoder, tied 16,384 embedding |
-| Artifact bytes | ≤ 56 MB | 41 + 2 + 7 MB INT8 graphs + 5.4 MB assets (incl. 0.4 MB phrase bank) |
+| Artifact bytes | ≤ 55 MB | 41 + 2 + 7 MB INT8 graphs + ~5 MB assets |
 | Core RSS (desktop) | ≤ 90 MB | weights mmap'd, arena capped, one window in flight |
 | Total app RSS (desktop) | measured and published | WebView2 adds 50–70 MB; not hidden |
 | Core RSS (mobile) | ≤ 110 MB | measured per device; iOS Share Extension only |
@@ -78,28 +78,6 @@ resolved by preferring the edit whose window has the higher confidence, with tie
 earlier window. One window in flight; streaming results; hard rejection above 1,000 words.
 Mobile soft-caps at 600 words with an explicit "process 1,000" opt-in, because a budget phone needs
 3–5 s at the full cap.
-
-**3.7 Phrase suggestions — retrieval, never generation.** This is the feature that most easily
-embarrasses a user, so it is deliberately the most constrained part of the product.
-
-- **Detection.** The encoder emits `phrase_logits [B, S, 2]`: whether a span is literal text for
-  which the bank holds an idiomatic equivalent. The span embedding is the mean-pooled `hidden`
-  slice; no new parameters are trained for retrieval.
-- **Retrieval.** Cosine similarity against 800 bank vectors (int8, 0.4 MB asset), top-8, then a
-  ranking pass over semantic fit, register match, region match, and sensitivity gate.
-- **Types.** `PHRASE:IDIOM` (26), `PHRASE:PROVERB` (27), `PHRASE:VERB` (28), `PHRASE:COLLOC` (29),
-  `PHRASE:FORMAL` (30). Defaults: phrasal verbs and collocations on; proverbs off.
-- **Density.** One phrase per sentence, at most three per 1,000 words. Exceeding density is the
-  fastest way to make correct English sound ridiculous.
-- **Never automatic.** Each candidate appears as a per-sentence card with the rewritten sentence,
-  a literal gloss, register, and an example. The user ticks the ones to apply. There is no
-  "convert everything" button, and one is never added later.
-- **Sensitivity.** Bank entries carry a class (grief, health, money, legal, conflict). A context
-  flag blocks the suggestion outright; "kicked the bucket" in a condolence message is not a bug to
-  be fixed by a better score threshold.
-- **Verification.** Bidirectional entailment, no new entity/number/negation, and the requested
-  register must equal the entry's register. Failure removes the candidate rather than degrading it.
-- **Cost.** Reuses the FIX encoder pass; retrieval and ranking add < 2 ms.
 
 ## 4. VIBE
 
@@ -176,23 +154,21 @@ user text. Links are allowlisted and open only on an explicit click. The model i
 brand strings, because a model that emits a handle when it sees a name will eventually emit it in a
 job application (`docs/BRAND.md` §5).
 
-## 5. TENSE
+## 5. LEARN
 
-The model decides *which* verbs, auxiliaries, and copulas to shift and which aspect to use. A
-deterministic morphology table spells the result. Scope: simple, progressive, perfect, and
-perfect-progressive; modal chains (`would have been going`) are handled as units; passive voice is
-shifted on the auxiliary only. The table ships with its source and licence.
+**5.1 Tips.** One sentence, ≤15 words, anchored to the taxonomy category so the tip matches the
+ledger entry. Generated only on an explicit click, cached per category, and never injected into the
+user's text. A tip that fails to improve its category is suppressed (see 5.3).
 
-Time adverbials are never rewritten. If the text contains a temporal reference that contradicts the
-requested tense, the UI surfaces a warning and requires confirmation. Shifting tense can change
-truth conditions; the product admits this instead of hiding it.
+**5.2 Slang explanations.** When the selection or the rewrite contains a lexicon term, LEARN adds one
+≤15-word line: meaning, register, and when to avoid it. Example: "rizz — charm or charisma; Gen Z
+slang, not for work email." Labelled Slang, sharing the taxonomy colour system.
 
-**5.4 Slang and phrase explanations.** LEARN carries task id 4 (`slang_explain`). When the selected
-text or the produced rewrite contains a lexicon term or a bank phrase, LEARN adds one ≤15-word line:
-meaning, register, and when to avoid it. Example: "rizz — charm or charisma; Gen Z slang, not for
-work email." The line is labelled `Slang` or `Phrase` and shares the taxonomy colour system, so it
-reads as a micro-lesson rather than a dictionary dump.
-
+**5.3 Habit and learning loop.** Every fix records an opportunity and, when wrong, an error per
+category. Mastery is a decayed Beta posterior; resolution needs three consecutive clean
+opportunities; reviews are scheduled at 1/3/7/16/35 days. Full design in
+docs/HABIT_AND_LEARNING.md; the audit that forced it is
+udit/2026-11-15_habit_learning_audit.md.
 ## 6. Execution providers and platforms
 
 Probe order: CUDA → DirectML → CoreML → NNAPI → CPU. A probe failure is logged and falls through;
@@ -233,5 +209,7 @@ Every step is observable in logs and reflected in the UI (no silent quality loss
 | Corrupt ledger | quarantined to `mistakes.db.corrupt`, fresh schema, user notified |
 | Selection target disappeared | action aborts, clipboard restored |
 | Disk full | ledger writes fail closed; corrections still work |
+
+
 
 

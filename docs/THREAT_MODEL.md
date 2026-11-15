@@ -44,7 +44,6 @@
 | T10 | Denial of service via huge selection | 1,000-word cap, 256-token windows, memory ceiling, timeouts | Low |
 | T11 | Malicious model input (adversarial text) | closed candidate sets in FIX; verifier in VIBE; no code paths from text to shell | Low |
 | T12 | Update channel hijack | store-signed updates only in v1; no self-updater | Low |
-| T13 | Phrase suggestion changes meaning or offends | closed bank, entailment check, sensitivity classes, density cap, per-sentence opt-in | Medium: an idiom can still read oddly to a specific reader |
 | T14 | Slang misfires (age, region, workplace) | opt-in with warning, closed lexicon, offensiveness gate, auto-off in professional and sensitive contexts | Medium: slang decays, so a stale term is possible between releases |
 | T15 | Swapped model or lexicons with a matching manifest | Ed25519 signature over the manifest, public key pinned in the binary; refusal is explicit | Low |
 | T16 | Temporary clipboard entry retained by clipboard-history tools | Windows exclude-from-history flag, 2 s wipe, direct UIA/AX preferred | Low |
@@ -78,5 +77,6 @@ listed so nobody assumes protection that does not exist.
 
 `docs/SECURITY.md` for the hardening programme: release signing, SBOM, fuzzing, reproducible builds,
 clipboard discipline, encrypted ledger, and the per-release security checklist.
+
 
 

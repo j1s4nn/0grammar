@@ -13,21 +13,19 @@ Total **16,384** ids.
 | 5 | `<FIX>` | 1 |
 | 6 | `<LEARN>` | 1 |
 | 7–13 | `<VIBE:PRO>` `<VIBE:ELEGANT>` `<VIBE:EMOTIONAL>` `<VIBE:FUNNY>` `<VIBE:ENERGETIC>` `<VIBE:CASUAL>` `<VIBE:GENZ>` | 7 |
-| 14–16 | `<TENSE:PRESENT>` `<TENSE:PAST>` `<TENSE:FUTURE>` | 3 |
-| 17–20 | `<THINK:1>` … `<THINK:4>` | 4 |
-| 21–25 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
-| 26–30 | `<PHRASE:IDIOM>` `<PHRASE:PROVERB>` `<PHRASE:VERB>` `<PHRASE:COLLOC>` `<PHRASE:FORMAL>` | 5 |
-| 31–49 | 19 status tones, `<TONE:*>` (catalog in `docs/TONES.md`) | 19 |
-| 50 | `<TONE:NAUGHTY>` (adult, opt-in) | 1 |
-| 51 | `<VIBE:ISLAMIC>` (eighth register) | 1 |
-| 52–127 | reserved (76) | 76 |
+| 14 | `<VIBE:ISLAMIC>` (eighth register) | 1 |
+| 15–18 | `<THINK:1>` … `<THINK:4>` | 4 |
+| 19–23 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
+| 24–42 | 19 status tones, `<TONE:*>` (catalog in `docs/TONES.md`) | 19 |
+| 43 | `<TONE:NAUGHTY>` (adult tone) | 1 |
+| 44–127 | reserved (84) | 84 |
 | 128–247 | 120 canonical emoji | 120 |
 | 248–16383 | byte-level BPE merges | 16,136 |
 
-128 control slots, of which 52 are used. The block is deliberately generous so future task tokens
-never force a vocabulary migration. The table is asserted in `zero_grammar_core::spec`: exactly 128
-entries, contiguous ids, unique names, all < 16,384, remaining slots named `<reserved:*>`, all 20
-tone names present, all 8 register vibes present, and the 16 pruned tones absent.
+128 control slots, of which 44 are used. Phrase and Tense were removed from v1, so their tokens are
+gone. The table is asserted in `zero_grammar_core::spec`: exactly 128 entries, contiguous ids, unique
+names, all < 16,384, all 20 tone names and 8 register vibes present, and the removed phrase/tense
+tokens absent.
 
 ### 1.1 Normalisation
 Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of

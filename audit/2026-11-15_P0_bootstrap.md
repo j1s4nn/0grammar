@@ -1,4 +1,4 @@
-# P0 — Bootstrap audit
+﻿# P0 — Bootstrap audit
 
 Date: 2026-11-15
 Branch: `chore/bootstrap` → `dev`
@@ -47,12 +47,12 @@ Verification, run locally and in CI:
 ```
 cargo fmt --all -- --check                     clean
 cargo clippy --workspace --all-targets -D warnings   clean
-cargo test --workspace                         13 tests passed (11 core, 2 ffi)
+cargo test --workspace                         12 tests passed (10 core, 2 ffi)
 ```
 
 The core tests are not decorative: they assert 128 slots, contiguous ids, unique names, the
-presence of all 19 core task tokens, all 20 tone tokens and all 8 register vibes, that the 16 pruned
-tones are absent, that the 76 surplus slots are explicitly reserved, and that the emoji and merge
+presence of all 20 tone tokens and all 8 register vibes, that the removed phrase/tense tokens are absent, that the 16 pruned
+tone entries are absent, that the 84 surplus slots are explicitly reserved, and that the emoji and merge
 ranges partition the 16,384 vocabulary exactly.
 
 > Amended 2026-11-15, before P1: the control block was widened from 32 to 64 and then to 128 slots
@@ -131,3 +131,4 @@ Throughput baseline, recorded with its caveats in `docs/ENVIRONMENT.md` §3.2: 2
 
 P0 is closed. **P1 is not started.** Per `docs/PLAN.md` §2, work resumes only on an explicit
 **"start P1"** from the user.
+

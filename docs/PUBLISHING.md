@@ -11,8 +11,6 @@ The app never depends on either at runtime; they exist for distribution, mirrors
 | `decoder_prefill.onnx` | ~2 MB | cross-attention KV prefill |
 | `decoder_step.onnx` | ~7 MB | single-token step with self-KV |
 | `tokenizer.json` | ~3 MB | 16,384 ids, 64 control, 120 emoji |
-| `phrase_bank.i8` | 0.4 MB | 800 × 512 int8 vectors |
-| `lexicon/phrase.json` | ~0.6 MB | 800 curated phrases |
 | `lexicon/slang.json` | ~0.2 MB | 400 curated terms |
 | `manifest.json` | < 8 KB | paths, sizes, SHA-256, versions, git commit |
 | `manifest.sig` | 64 B | Ed25519 over the manifest |
@@ -67,8 +65,7 @@ j1s4nn/0grammar-nano/
 ├── onnx/decoder_prefill.onnx
 ├── onnx/decoder_step.onnx
 ├── tokenizer/tokenizer.json
-├── bank/phrase_bank.i8
-└── lexicon/{phrase.json,slang.json}
+└── lexicon/slang.json
 ```
 
 ### Kaggle
@@ -101,4 +98,5 @@ first signed release, so that a half-trained checkpoint never becomes the thing 
 - Load the ONNX files with a stock `onnxruntime` install and run the contract test.
 - Confirm the app's repair path can consume the published bundle.
 - Record the run ids and hashes in `audit/<date>_P7_release.md`.
+
 

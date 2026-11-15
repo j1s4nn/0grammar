@@ -1,4 +1,4 @@
-﻿# 0grammar — Master Plan v11.0
+﻿# 0grammar — Master Plan v12.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -19,6 +19,7 @@ kept in a dedicated document so this file does not rot:
 | What performance is promised, and how is it measured? | `docs/SLO.md` |
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
 | What are the 20 status tones and how are they gated? | `docs/TONES.md` |
+| How are habits tracked and turned into a learning path? | `docs/HABIT_AND_LEARNING.md` |
 | Who made this, and how is the brand surfaced? | `docs/BRAND.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
@@ -41,8 +42,6 @@ keystroke capture, no network, no telemetry.
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
 | `VIBE:*` | Tone rewrite: 8 registers (including Islamic), a pinned row that never disappears, and 20 context-recommended status tones including the Naughty tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
-| `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
-| `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
 | `LEARN` | One-sentence colour-coded tip for the mistakes present | ≤15 words; lazy; writes to the mistake ledger |
 
 Non-negotiable rules:
@@ -110,13 +109,10 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 - [ ] Normalisation policy documented (NFC, quote/dash policy, whitespace)
 - [ ] Vocab-size ablation: 12k / 16k / 24k on a 2 B-token sample, bits-per-byte + GEC dev cost
 - [ ] Spelling lexicon (60k), gazetteer (names/places/brands), full-form table (300, register-tagged)
-- [ ] Morphology table for tense mode (verb inventory with source + licence)
-- [ ] Phrase bank: 800 curated entries (idiom, proverb, phrasal verb, collocation, connective) with register, region, connotation, sensitivity class, gloss, example, version
 - [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
-- [ ] Phrase guide content: three explainer pages plus browsable bank data
 - [ ] Tone catalog: 20 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
 - [ ] Tone dataset: 80k style-conditioned pairs, entailment-filtered, 100 evals per tone
-- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE, TONE
+- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TONE
 - [ ] Dedup (MinHash), contamination check (13-gram), split manifests
 - [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
 - [ ] Round-trip test: 100 % on the Unicode/emoji suite; no id ≥ 16,384
@@ -127,12 +123,11 @@ Audit: `audit/<date>_P1_tokenizer_data.md`.
 ### P2 — Architecture (`feat/0grammar-nano-arch`)
 
 - [ ] Encoder 8L / decoder 2L, d=512, GQA 8/4, SwiGLU 2048, RMSNorm, RoPE
-- [ ] Heads: edit tag (with `MERGE`), error probability, spell gate, full-form, name/case, vibe, topic, tense
+- [ ] Heads: edit tag (with `MERGE`), error probability, spell gate, full-form, name/case, vibe, topic
 - [ ] Encoder KV reuse and decoder KV cache
 - [ ] Param-count test asserting 49.0–51.0 M
 - [ ] KV-cache equivalence test (cached vs full forward, exact)
 - [ ] Verifier module: invariance checks + distilled entailment head (≤8 M, inside bundle budget)
-- [ ] Phrase span head + 800×512 int8 bank vector asset (0.4 MB) for retrieval ranking
 - [ ] Tone head: `tone_logits [B, 35]`, 18 K parameters, context gating in Rust
 - [ ] Export stub: `torch.onnx.export` with the P2 tensor contract, opset 17
 - [ ] Unit tests for masking, RoPE, GQA shape rules
@@ -144,7 +139,7 @@ Audit: `audit/<date>_P2_arch.md`.
 
 - [ ] Pre-train (MLM + denoising/copy), resumable, 500-step checkpoints to HF
 - [ ] **Keepalive every 8 minutes** against Colab idle disconnect; watchdog restarts a dead kernel and resumes from the last checkpoint
-- [ ] Multi-task SFT for FIX / VIBE / EMOJI / LEARN / TENSE
+- [ ] Multi-task SFT for FIX / VIBE / EMOJI / LEARN
 - [ ] QAT fine-tune, then static QDQ INT8 export
 - [ ] Parity test: ONNX vs PyTorch, `max|Δlogit| < 1e-3` fp32; task-metric drop < 0.3 pt
 - [ ] SHA-256 manifest, Ed25519 signature, HF release, model card
@@ -158,7 +153,7 @@ Audit: `audit/<date>_P3_training.md`.
 
 ### P4 — Rust inference core (`feat/rust-onnx-core`)
 
-- [ ] `zero_grammar_core`: tokenizer, sessions, FIX solver, VIBE decode, TENSE, LEARN
+- [ ] `zero_grammar_core`: tokenizer, sessions, FIX solver, VIBE decode, LEARN
 - [ ] Execution-provider probe: CUDA → DirectML → CoreML → NNAPI → CPU
 - [ ] Thread tuning, arena limits, mmap weights
 - [ ] `zero_grammar_ffi` C ABI + Android JNI / iOS static lib bindings
@@ -172,7 +167,12 @@ Audit: `audit/<date>_P4_core.md`.
 
 - [ ] `habit_state.bin` codec per `docs/MEMORY_FORMAT.md`, CRC32, atomic writes
 - [ ] Smart Mode fusion 70/30, < 0.1 ms, unit-tested
-- [ ] `mistakes.db` schema and migrations; 10 MB cap enforced under 200k synthetic events
+- [ ] `mistakes.db` schema v2 and migrations; 10 MB cap under 200k synthetic events
+- [ ] Opportunity accounting: opportunities and errors per category and day
+- [ ] Mastery posterior with 45-day decay and 3-consecutive resolution
+- [ ] Spaced review scheduler (1, 3, 7, 16, 35 days)
+- [ ] Tip lift measurement and suppression of failing tips
+- [ ] Learn opt-out: zero writes, Fix and Vibe unaffected
 - [ ] TTL sweeper: 259,200 s, at launch and every 6 h, < 20 ms
 - [ ] Manual Refresh: purge cache, zero habit state, archived-ledger confirmation flow
 - [ ] Corruption recovery: bad CRC / bad schema → clean state, no crash
@@ -205,14 +205,11 @@ Audit: `audit/<date>_P6_data_quality.md`.
 - [ ] Windows selection trigger: low-level mouse hook + UI Automation
 - [ ] Editable detection → `Insert`; read-only → `Copy`; clipboard snapshot/restore
 - [ ] Vibe pills, emoji toggle, full-form tri-state, Smart Mode, Refresh, Learn drawer, Insights
-- [ ] Phrase panel: per-sentence suggestions, type filters, density cap, apply-selected
-- [ ] Phrase guide screen with browsable bank
 - [ ] Gen Z vibe pill with first-use warning
 - [ ] Contextual tone chips: pinned row always visible, up to 4 recommended, `More` sheet, tone guide
 - [ ] Naughty tone in `More`, adult vocabulary handled everywhere without refusal
 - [ ] About me button: brand, name, verified links
 - [ ] LEARN slang explanation line (meaning + register)
-- [ ] Tense segmented control
 - [ ] Android app: `ACTION_PROCESS_TEXT` with read-only flag, Material 3 UI
 - [ ] iOS Share Extension (keyboard extension explicitly deferred)
 - [ ] Shortcuts: configurable, conflict-detected (no `Alt+Shift` chord)
@@ -250,15 +247,13 @@ Audit: `audit/<date>_P8_release.md`.
 | VIBE length | ≤120 words full rewrite; 121–200 span-edit only | `docs/UI_SPEC.md` §3 |
 | Tokenizer | 32 control ids + 120 emoji ids inside a 16,384 vocabulary | `docs/ONNX_CONTRACT.md` §1 |
 | Habit storage | `<512 B` binary for hot priors; SQLite ledger capped at 10 MB | `docs/adr/0002-two-store-memory.md` |
-| Tense | Model selects, deterministic morphology table spells | `docs/ARCH.md` §5 |
-| Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
 | Status tones | 20 tones (pruned from 36), pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
 | Adult mode | opt-in 18+, suggestive not explicit, hard blocks, never auto-recommended | `docs/TONES.md` §5.7 |
 | Islamic tone | 8th register: respectful, no slang, no emoji by default | `docs/TONES.md` §7.2 |
 | Brand | one About me button: brand, name, verified links; deterministic UI only | `docs/BRAND.md` §4 |
 | Platforms | Android, iOS, Windows only for v1 | §3 P7 |
-| Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
+| Slang learning | LEARN explains slang meaning and register | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
 | Publishing | HF + Kaggle from one manifest, private until launch | `docs/PUBLISHING.md` |
@@ -282,12 +277,8 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Audit gates require artifacts, not prose | two P0 gates were previously marked pass without execution |
 | 2026-11-15 | VIBE capped at 120 words for full rewrite | 300-word generation cannot meet a 120 ms budget on a 9.4 M decoder |
 | 2026-11-15 | FIX latency SLO raised to 25 ms @ 64 tokens | 5.8 GFLOP at 580 GFLOPS was not physically achievable |
-| 2026-11-15 | 32 control-token slots | 16 slots were already over-subscribed by FIX/LEARN/vibes/tense/think |
 | 2026-11-15 | iOS keyboard extension deferred | ~60 MB extension limit vs 90 MB core |
 | 2026-11-15 | Phase protocol requires an explicit "start P<n>" | prevents unreviewed scope creep |
-| 2026-11-15 | Control block widened from 32 to 64 slots | phrase and slang tokens would have exhausted the previous reserve |
-| 2026-11-15 | Phrase is retrieval + ranking over a curated bank | invented idioms are the highest-embarrassment failure mode |
-| 2026-11-15 | Phrase is per-sentence opt-in with density caps | converting every sentence into a proverb reads as parody |
 | 2026-11-15 | Gen Z is opt-in, warned, and closed-vocabulary | slang decays fast and misfires badly in the wrong register |
 | 2026-11-15 | Mobile soft cap 600 words for FIX (1,000 opt-in) | budget phones need 3–5 s at 1,000 words |
 | 2026-11-15 | Guarantees split into architectural, measured, excluded | "zero error / zero lag" is only credible when scoped |
@@ -324,4 +315,9 @@ language-agnostic. No Chinese data, tokens, or morphology enter this repository.
 As-you-type inline correction, autocomplete, passive monitoring, cloud inference, chat, account
 system, sync, telemetry, iOS keyboard extension, macOS and Linux builds, multi-language, and
 religious reading material.
+
+
+
+
+
 

@@ -36,26 +36,20 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-027 | Habit storage ≤ 10 MB, evict stale first | User, 2026-11-15 | `MEMORY_FORMAT.md` §5 | eviction policy | 200k event cap test | SPEC |
 | R-028 | Evict entries idle > 30 days that are resolved | User, 2026-11-15 | `MEMORY_FORMAT.md` §5.2 | eviction rule 1 | deterministic eviction test | SPEC |
 | R-029 | `habit_state.bin` < 512 B binary, CRC32, no raw text | Pillar 8 | `MEMORY_FORMAT.md` §2 | codec | size test; raw-text assertion | SPEC |
-| R-030 | Smart Mode: 70 % encoder context + 30 % priors, < 0.1 ms | Pillar 8 | `ARCH.md` §7 | fusion function | microbenchmark < 0.1 ms | SPEC |
+| R-030 | Smart Mode: 70 % encoder + 30 % priors, capped, with ε-exploration and 2 %/day decay | Pillar 8 | `ARCH.md` §7 | fusion function | < 0.1 ms; prior weight never exceeds 0.3 | SPEC |
 | R-031 | 3-day (259,200 s) TTL, sweep at launch and every 6 h | Pillar 8 | `MEMORY_FORMAT.md` §6 | hygiene task | clock-fixture tests | SPEC |
 | R-032 | Manual Refresh purges cache and zeroes habit state | Pillar 8 | `UI_SPEC.md` §3.5 | refresh command | filesystem assertion after click | SPEC |
 | R-033 | Strict selection trigger; never on click/typing/scroll | Pillar 7 | `UI_SPEC.md` §2 | trigger state machine | 12 negative-path UI tests | SPEC |
 | R-034 | Insert when editable, Copy when read-only | Pillar 7 | `ARCH.md` §8 | UIA / AX / PROCESS_TEXT flags | per-platform matrix, 10 apps each | SPEC |
 | R-035 | Restore clipboard after insert | Pillar 7 | `THREAT_MODEL.md` §5.2 | snapshot/restore | clipboard race test | SPEC |
-| R-036 | Tense mode: present / past / future after a fix | User, 2026-11-15 | `ARCH.md` §5 | `<TENSE:*>` + morphology table | verb accuracy ≥ 97 %; non-verb identity ≥ 99.5 % | SPEC |
-| R-037 | Tense never rewrites time adverbials | User, 2026-11-15 | `ARCH.md` §5.3 | conflict detector | conflict-warning precision ≥ 95 % | SPEC |
 | R-038 | Colour used to aid comprehension on the text itself | User, 2026-11-15 | `UI_SPEC.md` §5 | colour roles + non-colour redundancy | grayscale + CVD snapshot tests | SPEC |
 | R-039 | English only; Chinese is a separate project | User, 2026-11-15 | `PLAN.md` §7 | language-pack boundaries | no non-English assets in repo | DONE |
 | R-040 | Training runs on Colab A100, keepalive every 8 min | User, 2026-11-15 | `ENVIRONMENT.md` §3 | keepalive watchdog | 30-min run survives with ≤ 1 disconnect | SPEC |
 | R-041 | Phase-by-phase delivery with audit, then wait for approval | User, 2026-11-15 | `PLAN.md` §2 | audit files + tracker | protocol followed for every phase | DONE |
 | R-042 | No secrets in the repository | User, 2026-11-15 | `THREAT_MODEL.md` §4 | ignore rules + scanners | pre-commit + CI scan green | DONE |
-| R-043 | Suggest established phrases (idioms, proverbs, phrasal verbs, collocations, formal connectives) from a curated bank | User, 2026-11-15 | `ARCH.md` §3.7 | phrase bank (800) + retriever | per-type precision ≥ 0.90; zero invented phrases (closed bank) | SPEC |
-| R-044 | Phrase suggestions are per-sentence, opt-in, and density-capped | User, 2026-11-15 | `ARCH.md` §3.7 | panel with checkboxes | 1 per sentence, 3 per 1,000 words enforced in tests | SPEC |
-| R-045 | Never suggest a phrase in a sensitive context | User, 2026-11-15 | `ARCH.md` §3.7 | sensitivity classes | 0 suggestions on a 300-case sensitive corpus | SPEC |
-| R-046 | In-app phrase user guide | User, 2026-11-15 | `UI_SPEC.md` §3.9 | guide screens + bank browser | every bank entry reachable and explained | SPEC |
 | R-047 | Gen Z vibe, opt-in, with a one-time warning | User, 2026-11-15 | `ARCH.md` §4.5 | `<VIBE:GENZ>` | warning shown once; auto-off in professional | SPEC |
 | R-048 | Slang comes from a closed, versioned lexicon with offensiveness and decay metadata | User, 2026-11-15 | `ARCH.md` §4.5 | slang lexicon (400) | offensiveness ≥ 2 never suggested; dated/retired flags enforced | SPEC |
-| R-049 | LEARN explains slang and phrases: meaning + register, ≤15 words | User, 2026-11-15 | `ARCH.md` §5.4 | `slang_explain` task | length and label tests; 100 % of lexicon hits explainable | SPEC |
+| R-049 | LEARN explains slang: meaning + register, ≤15 words | User, 2026-11-15 | `ARCH.md` §5.4 | `slang_explain` task | length and label tests | SPEC |
 | R-050 | Mobile FIX soft cap 600 words, 1,000 by explicit opt-in | User, 2026-11-15 | `SLO.md` §4.1 | opt-in dialog | cap enforced; opt-in path measured on H7 | SPEC |
 | R-051 | Offline is guaranteed by construction, not policy | User, 2026-11-15 | `GUARANTEES.md` A1 | no network deps, no INTERNET permission | e2e suite under a network-disabled namespace | SPEC |
 | R-052 | Stays fast with multiple apps running | User, 2026-11-15 | `GUARANTEES.md` B2 | bounded worker pool, no polling | contention run: p95 ≤ 2× baseline at 80 % load | SPEC |
@@ -86,6 +80,14 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-086 | v1 platforms are Android, iOS and Windows | User, 2026-11-15 | `PLAN.md` §3 P7 | build targets | green build on all three | SPEC |
 | R-087 | Distribution is free and non-commercial; NC corpora used with attribution | User, 2026-11-15 | `DATA.md` §1 | licence register | every corpus has terms + attribution string | SPEC |
 
+| R-088 | Every category records opportunities and errors, never errors alone | User, 2026-11-15 | HABIT_AND_LEARNING.md §1 | counters in events/daily | rate = errors/opportunities exactness test | SPEC |
+| R-089 | Mastery uses a decayed Beta posterior; resolution needs 3 consecutive clean opportunities | User, 2026-11-15 | HABIT_AND_LEARNING.md §3 | mastery bytes + events | decay and resolution tests | SPEC |
+| R-090 | Spaced review at 1, 3, 7, 16, 35 days | User, 2026-11-15 | HABIT_AND_LEARNING.md §4 | eviews table | schedule advance/reset test | SPEC |
+| R-091 | Mistake signatures are keyed and truncated | User, 2026-11-15 | MEMORY_FORMAT.md §3 | keyed BLAKE3 | key-change and brute-force tests | SPEC |
+| R-092 | Tip effectiveness measured; failing tips suppressed | User, 2026-11-15 | HABIT_AND_LEARNING.md §5 | tip lift | negative-lift suppression test | SPEC |
+| R-093 | Learn can be disabled with no writes; Fix and Vibe unaffected | User, 2026-11-15 | HABIT_AND_LEARNING.md §10 | opt-out flag | filesystem assertion | SPEC |
+| R-094 | Learning path states: Cold, Diagnosing, Practicing, Maintaining | User, 2026-11-15 | HABIT_AND_LEARNING.md §4 | path engine | state-transition tests | SPEC |
+| R-095 | Daily aggregates retained 365 days and never evicted | User, 2026-11-15 | MEMORY_FORMAT.md §5 | eviction policy | 365-day fixture survives sweep | SPEC |
 ## Deferred (explicitly out of scope for v1)
 
 | Requirement | Why |
@@ -95,5 +97,7 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | Cloud sync of history | privacy decision not taken; not planned |
 | Wayland parity | protocol does not expose global selection reliably |
 | Additional languages | separate repository per `PLAN.md` §7 |
+
+
 
 
