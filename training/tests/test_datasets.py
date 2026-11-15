@@ -30,6 +30,7 @@ SENTENCES = [
     "The children play in the garden after school.",
 ]
 
+
 def test_every_template_category_exists_and_tip_is_short() -> None:
     pairs = template_pairs()
     assert len(pairs) == 40
