@@ -157,18 +157,16 @@ job application (`docs/BRAND.md` §5).
 ## 5. LEARN
 
 **5.1 Tips.** One sentence, ≤15 words, anchored to the taxonomy category so the tip matches the
-ledger entry. Generated only on an explicit click, cached per category, and never injected into the
-user's text. A tip that fails to improve its category is suppressed (see 5.3).
+ledger entry. Generated only on an explicit click, cached per category, and never injected into the user's text.
 
 **5.2 Slang explanations.** When the selection or the rewrite contains a lexicon term, LEARN adds one
 ≤15-word line: meaning, register, and when to avoid it. Example: "rizz — charm or charisma; Gen Z
 slang, not for work email." Labelled Slang, sharing the taxonomy colour system.
 
-**5.3 Habit and learning loop.** Every fix records an opportunity and, when wrong, an error per
-category. Mastery is a decayed Beta posterior; resolution needs three consecutive clean
-opportunities; reviews are scheduled at 1/3/7/16/35 days. Full design in
-docs/HABIT_AND_LEARNING.md; the audit that forced it is
-udit/2026-11-15_habit_learning_audit.md.
+**5.3 Mistake counting.** Each corrected token increments its category in counts and appends to
+ecent (last 100). The card shows this fix's count, the most frequent category, and the total; the
+total opens Top / Recent / All. No rates, no mastery, no scheduling. Full design in
+docs/HABIT_AND_LEARNING.md; audit in udit/2026-11-15_habit_learning_audit.md.
 ## 6. Execution providers and platforms
 
 Probe order: CUDA → DirectML → CoreML → NNAPI → CPU. A probe failure is logged and falls through;
@@ -209,6 +207,8 @@ Every step is observable in logs and reflected in the UI (no silent quality loss
 | Corrupt ledger | quarantined to `mistakes.db.corrupt`, fresh schema, user notified |
 | Selection target disappeared | action aborts, clipboard restored |
 | Disk full | ledger writes fail closed; corrections still work |
+
+
 
 
 

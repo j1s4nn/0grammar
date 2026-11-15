@@ -116,7 +116,7 @@ Extension; there is no iOS keyboard extension in v1.
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction |
 | [`docs/SLO.md`](docs/SLO.md) | hardware matrix, method, worst cases |
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
-| [`docs/HABIT_AND_LEARNING.md`](docs/HABIT_AND_LEARNING.md) | opportunity-aware habit tracking and the learning path |
+| [`docs/HABIT_AND_LEARNING.md`](docs/HABIT_AND_LEARNING.md) | mistake counting: counts, recent, top, full list |
 | [`docs/TONES.md`](docs/TONES.md) | 20 status tones, style profiles, context gates |
 | [`docs/BRAND.md`](docs/BRAND.md) | creator block, verified links, why branding is never trained |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
@@ -148,6 +148,7 @@ rather than guessed.
 ## Licence
 
 Proprietary. See [`LICENSE`](LICENSE).
+
 
 
 

@@ -59,6 +59,8 @@ Labelled **modeled** until P4 measures them; P4 rewrites this table with measure
 | VIBE Gen Z | same path as VIBE | 350 / 600 ms | 900 ms |
 | TONE selection | 20-vector context ranking, no extra decode | 0.1 ms added | 0.2 ms added |
 | Creator row | exact handle match over a 6-entry JSON | < 1 ms | < 1 ms |
+| Mistake counter write | one upsert + one insert | < 2 ms | < 4 ms |
+| Mistakes popup | local read of ≤41 rows | one frame | two frames |
 | LEARN | ≤16 generated tokens | 120 / 200 ms | 300 ms |
 | LEARN slang line | one lexicon lookup + one short line | 40 / 80 ms | 120 ms |
 | Cold start | process start → ready | ≤ 700 ms | ≤ 1,200 ms |
@@ -123,5 +125,6 @@ sample size.
 
 Battery life, thermal behaviour under sustained load, and GPU-provider latency are out of scope for
 v1 targets. GPU is an optimisation, never a requirement: every SLO must pass on CPU alone.
+
 
 

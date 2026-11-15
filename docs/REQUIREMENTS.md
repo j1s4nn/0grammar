@@ -56,7 +56,7 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-053 | Zero harmful edits, with a published bound | User, 2026-11-15 | `GUARANTEES.md` B4 | closed sets + abstain + verifier | ≤ 3/5,000, 95 % CI ≤ 0.2 % | SPEC |
 | R-054 | Signed releases and signed model artifacts | User, 2026-11-15 | `SECURITY.md` §2–3 | Authenticode, notarisation, Play signing, Ed25519 | signature verification on a clean machine | SPEC |
 | R-055 | SBOM, dependency and licence auditing | User, 2026-11-15 | `SECURITY.md` §4 | CycloneDX, cargo-deny, cargo-audit | CI job green; SBOM attached | SPEC |
-| R-056 | Mistake ledger encrypted at rest | User, 2026-11-15 | `SECURITY.md` §6 | AES-256-GCM, OS keychain key | ciphertext-on-disk test; key-loss recovery test | SPEC |
+| R-056 | Mistake ledger contains no text and no context; plaintext is acceptable | User, 2026-11-15 | `SECURITY.md` §6 | `counts` + `recent` | schema test; privacy grep | SPEC |
 | R-057 | Publish artifacts to Hugging Face and Kaggle | User, 2026-11-15 | `PUBLISHING.md` | `training/publish.py` | hash + signature verified after upload | SPEC |
 | R-058 | SEO and launch assets: social preview, description, topics, store copy | User, 2026-11-15 | `MARKETING.md` | `assets/social-preview.png`, repo metadata | asset exists at 1280×640; description and topics set | SPEC |
 | R-059 | 35 status tones with groups and style profiles | User, 2026-11-15 | `TONES.md` | 35 `<TONE:*>` tokens | catalog test; every tone has a profile | SPEC |
@@ -80,14 +80,14 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-086 | v1 platforms are Android, iOS and Windows | User, 2026-11-15 | `PLAN.md` §3 P7 | build targets | green build on all three | SPEC |
 | R-087 | Distribution is free and non-commercial; NC corpora used with attribution | User, 2026-11-15 | `DATA.md` §1 | licence register | every corpus has terms + attribution string | SPEC |
 
-| R-088 | Every category records opportunities and errors, never errors alone | User, 2026-11-15 | HABIT_AND_LEARNING.md §1 | counters in events/daily | rate = errors/opportunities exactness test | SPEC |
-| R-089 | Mastery uses a decayed Beta posterior; resolution needs 3 consecutive clean opportunities | User, 2026-11-15 | HABIT_AND_LEARNING.md §3 | mastery bytes + events | decay and resolution tests | SPEC |
-| R-090 | Spaced review at 1, 3, 7, 16, 35 days | User, 2026-11-15 | HABIT_AND_LEARNING.md §4 | eviews table | schedule advance/reset test | SPEC |
-| R-091 | Mistake signatures are keyed and truncated | User, 2026-11-15 | MEMORY_FORMAT.md §3 | keyed BLAKE3 | key-change and brute-force tests | SPEC |
-| R-092 | Tip effectiveness measured; failing tips suppressed | User, 2026-11-15 | HABIT_AND_LEARNING.md §5 | tip lift | negative-lift suppression test | SPEC |
-| R-093 | Learn can be disabled with no writes; Fix and Vibe unaffected | User, 2026-11-15 | HABIT_AND_LEARNING.md §10 | opt-out flag | filesystem assertion | SPEC |
-| R-094 | Learning path states: Cold, Diagnosing, Practicing, Maintaining | User, 2026-11-15 | HABIT_AND_LEARNING.md §4 | path engine | state-transition tests | SPEC |
-| R-095 | Daily aggregates retained 365 days and never evicted | User, 2026-11-15 | MEMORY_FORMAT.md §5 | eviction policy | 365-day fixture survives sweep | SPEC |
+| R-088 | Every corrected token increments its mistake category | User, 2026-11-15 | `HABIT_AND_LEARNING.md` §1 | counter code | 3 article errors in one fix → +3 | SPEC |
+| R-089 | Store counts and the last 100 recent events; no text, no hashes | User, 2026-11-15 | `MEMORY_FORMAT.md` §3 | `counts` + `recent` | privacy grep finds zero fragments | SPEC |
+| R-090 | Card strip shows this-fix count, most-frequent category and total | User, 2026-11-15 | `UI_SPEC.md` §3.1 | mistakes strip | values match the database | SPEC |eviews table | schedule advance/reset test | SPEC |
+| R-091 | Tapping the total opens the Mistakes section with Top / Recent / All | User, 2026-11-15 | `UI_SPEC.md` §3.5 | Mistakes screen | one tap opens it; tabs sort correctly | SPEC |
+| R-092 | Counts only: no rates, mastery, trends or streaks are displayed | User, 2026-11-15 | `HABIT_AND_LEARNING.md` §6 | UI copy | no derived metric in any string | SPEC |
+| R-093 | Resetting counts requires explicit confirmation | User, 2026-11-15 | `MEMORY_FORMAT.md` §5 | reset flow | decline leaves data untouched | SPEC |
+| R-094 | Counts persist; recent is capped at 100 | User, 2026-11-15 | `MEMORY_FORMAT.md` §5 | retention | 101st event prunes the oldest | SPEC |
+| R-095 | Count write < 2 ms; popup renders within one frame | User, 2026-11-15 | `SLO.md` | hot path | benchmark | SPEC |
 ## Deferred (explicitly out of scope for v1)
 
 | Requirement | Why |
@@ -97,6 +97,8 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | Cloud sync of history | privacy decision not taken; not planned |
 | Wayland parity | protocol does not expose global selection reliably |
 | Additional languages | separate repository per `PLAN.md` §7 |
+
+
 
 
 

@@ -24,8 +24,8 @@
 
 1. **OS surface** (selection, clipboard, accessibility APIs) — untrusted input and untrusted peers.
 2. **App process** — trusted, least privilege, no network capability.
-3. **Data directory** — user-private; the ledger is encrypted at rest with an OS-keychain key, the
-   habit file is non-sensitive by construction.
+3. **Data directory** — user-private; the mistake ledger contains category counts only, and the habit
+   file carries tone priors. Neither contains text.
 4. **Model artifact** — untrusted until hash-verified.
 
 ## 4. Threats and mitigations
@@ -47,7 +47,7 @@
 | T14 | Slang misfires (age, region, workplace) | opt-in with warning, closed lexicon, offensiveness gate, auto-off in professional and sensitive contexts | Medium: slang decays, so a stale term is possible between releases |
 | T15 | Swapped model or lexicons with a matching manifest | Ed25519 signature over the manifest, public key pinned in the binary; refusal is explicit | Low |
 | T16 | Temporary clipboard entry retained by clipboard-history tools | Windows exclude-from-history flag, 2 s wipe, direct UIA/AX preferred | Low |
-| T17 | Ledger read by another local process | AES-256-GCM with an OS-keychain key; no plaintext on disk | Low: a process with keychain access could still decrypt |
+| T17 | Ledger read by another local process | it contains category names, counts and timestamps only; no text, no context, no hash | Low |
 | T18 | A playful status tone lands in a serious message | hard context gates, sensitive-safe set, no auto-suggestion for Fighting/Broken, tone guide | Medium: context detection can miss sarcasm or a sensitive thread |
 | T19 | Adult content used to produce material involving minors or non-consent | narrow hard refusal, no partial output, tone never auto-recommended | Low: detection is imperfect, so refusal is the default |
 | T22 | A link in About leads somewhere unexpected or is swapped | allowlist, `enabled` flag, domain shown on hover, no shorteners, no tracking parameters, no in-app fetch | Low |
@@ -77,6 +77,8 @@ listed so nobody assumes protection that does not exist.
 
 `docs/SECURITY.md` for the hardening programme: release signing, SBOM, fuzzing, reproducible builds,
 clipboard discipline, encrypted ledger, and the per-release security checklist.
+
+
 
 
 
