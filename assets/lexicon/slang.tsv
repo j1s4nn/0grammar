@@ -1,0 +1,401 @@
+# term	meaning	example	offensiveness	region	status	first_seen
+slay	look excellent	you slayed that	0	us	current	2018
+bet	okay or agreed	bet, see you at 8	0	us	current	2016
+bussin	very good	this pizza is bussin	0	us	current	2021
+based	admirable or unbothered	that take is based	1	global	current	2020
+cap	a lie	that story is cap	0	us	current	2018
+no cap	no lie	no cap, it worked	0	us	current	2018
+finna	going to	I am finna leave	0	us	current	2014
+rizz	charm or flirtation	he has zero rizz	1	global	current	2022
+sigma	lone high-status male	sigma grindset	1	global	current	2021
+skibidi	absurd nonsense	that video is pure skibidi	0	global	current	2023
+gyat	exclamation about a body	gyat, look at that	2	us	current	2022
+sus	suspicious	that link looks sus	0	global	current	2018
+mid	mediocre	the film was mid	0	global	current	2020
+fire	excellent	that track is fire	0	us	current	2010
+lit	exciting	the party was lit	0	us	dated	2014
+GOAT	greatest of all time	she is the GOAT	0	global	current	2016
+W	a win	that is a W	0	global	current	2019
+L	a loss	taking an L	0	global	current	2019
+drip	stylish outfit	his drip is unmatched	0	us	current	2018
+flex	show off	stop flexing your watch	0	global	current	2014
+glow-up	major improvement	what a glow-up	0	global	current	2017
+ick	sudden romantic aversion	he gave me the ick	1	us	current	2021
+delulu	delusional	delulu but happy	0	global	current	2022
+situationship	undefined romance	we are in a situationship	1	global	current	2017
+ghosting	vanishing without reply	he ghosted me	0	global	current	2016
+soft launch	hint at a partner	she soft launched him	0	global	current	2021
+hard launch	announce a partner	they hard launched at dinner	0	global	current	2021
+vibe check	assess the mood	quick vibe check	0	global	current	2019
+touch grass	go outside	log off and touch grass	1	global	current	2020
+main character energy	self-focused confidence	she has main character energy	0	global	current	2020
+rent free	constantly in mind	that song lives rent free	0	global	current	2020
+let him cook	let someone proceed	let him cook	0	us	current	2023
+iykyk	if you know you know	iykyk	0	global	current	2019
+periodt	end of discussion	that is the rule, periodt	0	us	current	2018
+tea	gossip	spill the tea	0	us	current	2015
+spill the tea	share gossip	spill the tea about the trip	0	us	current	2015
+shade	indirect insult	she threw shade	1	us	current	2010
+snatched	flawless	that outfit is snatched	0	us	dated	2016
+wig	shock	my wig flew	0	us	dated	2017
+yas	enthusiastic yes	yas queen	0	us	dated	2013
+hunty	affectionate address	hey hunty	1	us	dated	2013
+sis	address to a friend	sis, same	0	us	current	2015
+bestie	best friend	my bestie said so	0	global	current	2016
+bruh	exasperation	bruh, really	0	global	current	2016
+blud	friend	wagwan blud	1	uk	current	2018
+fam	close group	love you fam	0	global	current	2012
+squad	friend group	the whole squad came	0	us	dated	2014
+lowkey	quietly	I lowkey agree	0	us	current	2015
+highkey	openly	I highkey need sleep	0	us	current	2016
+deadass	seriously	deadass, I forgot	1	us	current	2014
+ngl	not going to lie	ngl, it hurt	0	global	current	2014
+tbh	to be honest	tbh I agree	0	global	current	2009
+fr	for real	fr, no joke	0	global	current	2013
+smh	shaking my head	smh at that decision	0	global	current	2007
+fomo	fear of missing out	I have fomo	0	global	current	2012
+jomo	joy of missing out	staying in is jomo	0	global	current	2013
+yolo	you only live once	yolo, book the trip	0	global	dated	2011
+fye	excellent	that beat is fye	0	us	current	2020
+gas	excellent	that album is gas	0	us	current	2019
+heat	excellent	that verse is heat	0	us	current	2018
+hard	excellent	that line goes hard	0	global	current	2018
+cold	impressive or cruel	that was cold	0	global	current	2018
+sick	excellent	sick trick	0	global	dated	2005
+dope	excellent	dope jacket	0	us	dated	2008
+fresh	stylish	fresh kicks	0	us	dated	2005
+fly	stylish	fly outfit	0	us	dated	2000
+phat	excellent	phat beat	0	us	retired	2003
+wicked	very	wicked good	0	us	current	2000
+mint	excellent	mint condition	0	uk	current	2010
+peng	attractive	peng food	1	uk	current	2010
+bare	very or many	bare people	0	uk	current	2008
+peak	unfortunate	peak times	0	uk	current	2016
+long	tedious	that lecture was long	0	uk	current	2012
+par	average	the film was par	0	uk	current	2018
+dead	very	dead funny	0	uk	current	2010
+grim	unpleasant	grim weather	0	uk	current	2005
+sound	dependable	he is sound	0	uk	current	2008
+calm	fine or okay	it is calm	0	uk	current	2015
+safe	good or thanks	safe, mate	0	uk	current	2008
+bless	sympathy	bless, she tried	0	global	current	2010
+wagwan	what is going on	wagwan fam	1	uk	current	2005
+mandem	group of men	the mandem arrived	1	uk	current	2006
+galdem	group of women	the galdem are here	1	uk	current	2008
+innit	is it not	cold, innit	0	uk	current	2003
+bruv	brother or friend	listen, bruv	1	uk	current	2005
+cuz	cousin or friend	what up, cuz	1	us	current	2000
+ting	thing	that ting works	1	uk	current	2008
+yard	home	back to the yard	0	uk	current	2006
+ends	neighbourhood	man from the ends	1	uk	current	2008
+chav	lower-class stereotype	chav fashion	2	uk	current	2004
+roadman	street-oriented youth	roadman slang	2	uk	current	2010
+link	meet up	link me later	1	uk	current	2012
+allow it	leave it	allow it, man	0	uk	current	2008
+waste	useless person	he is waste	2	uk	current	2009
+moist	contemptible	moist behaviour	1	uk	current	2010
+neek	socially awkward person	do not be a neek	2	uk	current	2008
+wasteman	useless man	wasteman move	2	uk	current	2008
+batty	ass	batty	2	uk	current	2005
+blood	friend	safe, blood	1	uk	current	2005
+famalam	family or friends	famalam	1	uk	dated	2010
+gassed	excited	I am gassed for the trip	0	uk	current	2008
+peak times	bad situation	peak times	0	uk	current	2016
+asl	age sex location	asl?	1	global	dated	2005
+ily	I love you	ily bestie	0	global	current	2010
+idk	I do not know	idk yet	0	global	current	2005
+idc	I do not care	idc honestly	0	global	current	2007
+imo	in my opinion	imo it works	0	global	current	2005
+imho	in my humble opinion	imho, no	0	global	dated	2005
+af	very	tired af	1	global	current	2008
+atm	at the moment	busy atm	0	global	current	2005
+bbl	be back later	bbl	0	global	dated	2005
+bf	boyfriend	my bf	0	global	current	2005
+gf	girlfriend	my gf	0	global	current	2005
+brb	be right back	brb	0	global	current	2005
+btw	by the way	btw, I moved	0	global	current	2005
+dm	direct message	dm me	0	global	current	2008
+fyi	for your information	fyi, the plan changed	0	global	current	2005
+gg	good game	gg everyone	0	global	current	2005
+irl	in real life	we met irl	0	global	current	2005
+jk	just kidding	jk, it is fine	0	global	current	2005
+lmao	laughing hard	lmao same	0	global	current	2005
+lmfao	laughing very hard	lmfao	1	global	current	2005
+nvm	never mind	nvm, found it	0	global	current	2005
+omg	oh my god	omg really	0	global	current	2005
+omw	on my way	omw now	0	global	current	2005
+rn	right now	call me rn	0	global	current	2010
+tbf	to be fair	tbf, he tried	0	global	current	2010
+tfw	that feeling when	tfw you wake up late	0	global	current	2011
+tmi	too much information	tmi, honestly	0	global	current	2005
+wbu	what about you	I am good, wbu	0	global	current	2008
+wfh	working from home	wfh today	0	global	current	2020
+wtf	what the fuck	wtf happened	2	global	current	2005
+wyd	what are you doing	wyd tonight	0	global	current	2010
+yk	you know	yk how it is	0	global	current	2010
+yt	white	yt people	1	us	current	2018
+143	I love you	143	0	us	dated	2005
+304	promiscuous woman	304 behaviour	3	us	current	2021
+420	cannabis	420 plans	1	global	current	2005
+bop	catchy song	that song is a bop	0	global	current	2018
+banger	excellent song	every track is a banger	0	uk	current	2010
+jam	favourite song	this is my jam	0	global	current	2005
+slap	be excellent	these songs slap	0	us	current	2019
+vibes	mood	good vibes only	0	global	current	2016
+aesthetic	visual style	cottagecore aesthetic	0	global	current	2018
+cottagecore	rural nostalgic style	cottagecore dresses	0	global	current	2019
+goblin mode	unkempt indulgence	goblin mode weekend	0	global	current	2022
+rat race	pointless work competition	escaping the rat race	0	global	current	2005
+quiet quitting	doing only the minimum	quiet quitting at work	1	global	current	2022
+rage apply	apply for jobs angrily	rage applying all week	0	us	current	2023
+quiet firing	passive dismissal	quiet firing is real	1	global	current	2022
+coffee badging	brief office appearance	coffee badging again	0	us	current	2023
+career cushioning	preparing a backup job	career cushioning quietly	0	global	current	2023
+boomerang employee	returning employee	a boomerang employee	0	global	current	2022
+doomscrolling	compulsive bad news scrolling	doomscrolling at midnight	0	global	current	2020
+doomscroll	scroll bad news	I doomscroll too much	0	global	current	2020
+binge-watch	watch many episodes	we binge-watched it	0	global	current	2013
+subtweet	indirect post about someone	she subtweeted me	1	global	current	2014
+gaslight	manipulate reality	stop gaslighting me	1	global	current	2016
+gatekeep	restrict access	do not gatekeep the recipe	0	global	current	2021
+girlboss	aggressive female ambition	girlboss energy	1	global	dated	2014
+manifest	attract by belief	I manifested the job	0	global	current	2018
+trauma dump	unload trauma	that was a trauma dump	1	global	current	2020
+love bomb	overwhelm with affection	he love bombed her	1	global	current	2017
+breadcrumb	string someone along	he keeps breadcrumbing	1	global	current	2018
+benching	keep someone as backup	she benched him	1	global	current	2018
+orbiting	watch without contacting	he is orbiting my stories	1	global	current	2018
+cuffing season	winter relationship urge	cuffing season started	0	us	current	2015
+sneaky link	secret sexual partner	her sneaky link	2	us	current	2018
+talking stage	pre-relationship phase	we are in the talking stage	0	global	current	2019
+friend zone	platonic rejection zone	he put me in the friend zone	1	global	current	2005
+hobosexual	dating for housing	a hobosexual arrangement	2	us	current	2015
+roaching	hiding other partners	he was roaching	1	global	current	2018
+zombieing	returning after ghosting	she zombieed me	1	global	current	2018
+cloaking	hiding a partner	he cloaked her	1	global	current	2018
+ghostlighting	ghost then deny	ghostlighting is exhausting	1	global	current	2021
+catch and release	briefly date then leave	catch and release dating	1	global	current	2015
+DTR	define the relationship	we need to DTR	0	us	current	2015
+Netflix and chill	euphemism for sex	Netflix and chill	2	global	current	2015
+hookup culture	casual sex culture	hookup culture debate	2	global	current	2010
+body count	number of sexual partners	he asked my body count	2	global	current	2016
+no strings attached	without commitment	no strings attached	2	global	current	2005
+friends with benefits	platonic sexual partners	friends with benefits	2	global	current	2005
+soft boy	sensitive-seeming manipulator	a classic soft boy	1	global	current	2018
+fuckboy	manipulative casual dater	he is a fuckboy	2	global	current	2013
+e-girl	online-styled young woman	e-girl makeup	1	global	current	2019
+e-boy	online-styled young man	e-boy hair	1	global	current	2019
+simp	overattentive admirer	stop simping	1	global	current	2019
+stan	obsessive fan	I stan her	0	global	current	2016
+stan culture	fandom behaviour	stan culture is intense	0	global	current	2018
+cancel culture	public shunning	cancel culture debate	1	global	current	2018
+callout	public criticism	a callout post	1	global	current	2018
+receipts	evidence	show the receipts	0	global	current	2017
+ratio	replies outweigh likes	you got ratioed	1	global	current	2018
+reply guy	persistent commenter	a classic reply guy	1	global	current	2020
+thread	linked posts	read the whole thread	0	global	current	2010
+hot take	provocative opinion	hot take: it is overrated	0	global	current	2018
+cold take	unoriginal opinion	that is a cold take	0	global	current	2020
+unpopular opinion	contrarian claim	unpopular opinion time	0	global	current	2010
+sea lion	relentless bad-faith questioning	sea lioning the thread	1	global	current	2015
+concern troll	fake-worried critic	a concern troll arrived	1	global	current	2012
+shitpost	low-effort joke post	pure shitpost	2	global	current	2015
+copypasta	copied viral text	that is copypasta	1	global	current	2010
+meme	viral joke format	that meme is everywhere	0	global	current	2005
+viral	rapidly shared	it went viral	0	global	current	2008
+NPC	unoriginal person	NPC behaviour	1	global	current	2019
+Ohio	absurd or backwards place	only in Ohio	0	us	current	2022
+fanum tax	taking someone's food	fanum tax on your fries	0	us	current	2023
+griddy	dance move	hit the griddy	0	us	current	2022
+mewing	jawline posture trend	he is mewing	0	global	current	2023
+looksmaxxing	self-improvement for looks	looksmaxxing advice	1	global	current	2022
+mog	outclass someone	he mogs everyone	1	global	current	2023
+mogging	outclassing	stop mogging me	1	global	current	2023
+canthal tilt	eye-corner angle	positive canthal tilt	1	global	current	2022
+hunter eyes	deep-set eye look	hunter eyes	1	global	current	2020
+body tea	excellent figure	she is body tea	2	us	current	2023
+serving	looking excellent	she is serving	0	us	current	2018
+ate	did very well	she ate that performance	0	us	current	2021
+ate and left no crumbs	did perfectly	ate and left no crumbs	0	us	current	2021
+mother	admired woman	she is mother	0	us	current	2022
+camp	exaggerated theatrical style	so camp	0	global	current	2005
+kitsch	tacky art	kitsch decor	0	global	current	2005
+cheugy	unfashionably earnest	cheugy decor	1	us	current	2021
+granola	outdoorsy crunchy style	granola girl	0	us	current	2018
+crunchy	natural-living extreme	crunchy parenting	1	us	current	2018
+y2k	2000s revival style	y2k fashion	0	global	current	2018
+indie sleaze	messy 2000s indie style	indie sleaze revival	0	global	current	2022
+balletcore	ballet-inspired fashion	balletcore flats	0	global	current	2022
+barbiecore	bright pink fashion	barbiecore summer	0	global	current	2022
+coquette	flirtatious feminine style	coquette bows	0	global	current	2022
+clean girl	minimal polished style	clean girl makeup	0	global	current	2022
+that girl	aspirational disciplined woman	becoming that girl	0	global	current	2021
+lucky girl syndrome	belief brings luck	lucky girl syndrome	0	global	current	2022
+delulu is the solulu	delusion is the solution	delulu is the solulu	0	global	current	2023
+angel numbers	repeated number signs	seeing angel numbers	0	global	current	2021
+345	spiritual number sequence	345 means change	0	global	current	2021
+1111	manifestation number	1111 everywhere	0	global	current	2018
+synchronicity	meaningful coincidence	a synchronicity	0	global	current	2010
+aura points	imaginary coolness score	lost aura points	0	global	current	2023
+aura farming	deliberately gaining coolness	aura farming	0	global	current	2023
+sigma male	independent lone male	sigma male edit	1	global	current	2021
+alpha male	dominant male	alpha male podcast	1	global	current	2010
+beta male	subordinate male	beta male insult	2	global	current	2010
+omega male	outsider male	omega male	1	global	dated	2012
+incel	involuntary celibate	incel forum	2	global	current	2016
+volcel	voluntary celibate	volcel by choice	1	global	current	2018
+femcel	female incel	femcel memes	2	global	current	2019
+manosphere	male grievance web	manosphere content	2	global	current	2015
+red pill	harsh truth worldview	red pill moment	2	global	current	2010
+blue pill	naive worldview	blue pill thinking	1	global	current	2010
+black pill	fatalistic worldview	black pill despair	2	global	current	2018
+tradwife	traditional wife role	tradwife content	1	us	current	2019
+trad	traditionalist	trad lifestyle	1	global	current	2018
+homesteading	self-sufficient home life	homesteading vlog	0	us	current	2015
+farmcore	rural aesthetic	farmcore mood board	0	global	current	2020
+grandmacore	cozy older style	grandmacore cardigan	0	global	current	2021
+cluttercore	maximalist home style	cluttercore shelves	0	global	current	2021
+maximalist	more-is-more style	maximalist decor	0	global	current	2015
+minimalist	less-is-more style	minimalist desk	0	global	current	2010
+dopamine decor	colourful mood decor	dopamine decor	0	global	current	2022
+dopamine fasting	avoiding stimulation	dopamine fasting	1	global	current	2019
+dopamine menu	planned rewards list	my dopamine menu	0	global	current	2023
+brain rot	mental decline from low content	brain rot content	1	global	current	2023
+brainrot	low-quality addictive content	brainrot videos	1	global	current	2023
+chronically online	overexposed to internet	chronically online take	1	global	current	2020
+terminally online	extremely internet-absorbed	terminally online	1	global	current	2020
+very online	highly internet-focused	very online discourse	1	global	current	2018
+extremely online	obsessed with internet	extremely online	1	global	current	2018
+rizzler	person with charm	the rizzler	1	global	current	2023
+unspoken rizz	silent charm	unspoken rizz	1	global	current	2023
+W rizz	good flirting	W rizz	1	global	current	2023
+L rizz	bad flirting	L rizz	1	global	current	2023
+rizz god	expert flirt	rizz god	1	global	current	2023
+thicc	curvy	thicc	2	global	current	2015
+thirst trap	attention-seeking sexy post	a thirst trap photo	2	global	current	2011
+thirsty	desperate for attention	thirsty comment	1	global	current	2011
+down bad	desperately attracted	down bad for him	1	global	current	2020
+down horrendous	extremely desperate	down horrendous	2	global	current	2022
+down catastrophic	hopelessly desperate	down catastrophic	2	global	current	2023
+horny posting	suggestive posting	horny posting hours	2	global	current	2018
+post-nut clarity	clear thinking after sex	post-nut clarity	2	global	current	2010
+edging	delaying orgasm	edging joke	2	global	current	2010
+gooning	obsessive prolonged arousal	gooning meme	3	global	current	2023
+smash	have sex with	would you smash	2	global	current	2005
+smash or pass	sexual choice game	smash or pass	2	global	current	2018
+hot girl summer	confident carefree summer	hot girl summer	1	global	current	2019
+hot girl walk	confident walking trend	morning hot girl walk	0	global	current	2021
+revenge body	post-breakup fitness	revenge body	1	global	dated	2015
+revenge travel	post-restriction travel	revenge travel summer	0	global	current	2021
+revenge bedtime procrastination	late-night me-time	revenge bedtime procrastination	0	global	current	2020
+bed rotting	staying in bed all day	bed rotting Sunday	0	global	current	2023
+rot	do nothing	rotting at home	0	global	current	2023
+rotting	doing nothing	rotting in bed	0	global	current	2023
+girl dinner	snack plate meal	girl dinner tonight	0	global	current	2023
+boy dinner	bachelor snack meal	boy dinner	0	global	current	2023
+girl math	rationalising spending	girl math says it is free	0	global	current	2023
+boy math	self-serving logic	boy math	0	global	current	2023
+gaslight gatekeep girlboss	manipulative success phrase	gaslight gatekeep girlboss	1	global	current	2021
+boss babe	entrepreneurial woman	boss babe energy	1	global	dated	2015
+hustle culture	glorified overwork	hustle culture critique	1	global	current	2018
+grind culture	relentless work culture	grind culture	1	global	current	2019
+girl power	female empowerment	girl power	0	global	dated	1995
+main character	self-narrating person	main character moment	0	global	current	2020
+side character	supporting person	side character energy	0	global	current	2020
+background character	unnoticed person	background character	0	global	current	2020
+core memory	formative memory	a core memory	0	global	current	2021
+roman empire	recurring private obsession	my Roman Empire	0	global	current	2023
+my roman empire	personal fixation	that is my Roman Empire	0	global	current	2023
+canon event	unavoidable formative event	a canon event	0	global	current	2023
+multiverse	alternate realities	multiverse theory	0	global	current	2018
+plot armor	unearned safety	plot armor	0	global	current	2015
+era	distinct life phase	in my gym era	0	global	current	2022
+in my era	current phase	in my reading era	0	global	current	2022
+flop era	unsuccessful phase	flop era	0	global	current	2022
+villain era	assertive phase	villain era	0	global	current	2022
+healing era	recovery phase	healing era	0	global	current	2022
+ugly era	unpolished phase	ugly era	0	global	current	2022
+academic comeback	return to studying	academic comeback	0	global	current	2022
+academic weapon	highly effective student	academic weapon	0	global	current	2022
+studygram	study Instagram community	studygram notes	0	global	current	2018
+booktok	TikTok book community	booktok favourite	0	global	current	2020
+bookstagram	Instagram book community	bookstagram photo	0	global	current	2015
+cleantok	TikTok cleaning community	cleantok routine	0	global	current	2020
+fintok	TikTok finance community	fintok advice	0	global	current	2021
+gymtok	TikTok fitness community	gymtok trend	0	global	current	2020
+foodtok	TikTok food community	foodtok recipe	0	global	current	2020
+traveltok	TikTok travel community	traveltok spot	0	global	current	2020
+moneytok	TikTok money community	moneytok tips	0	global	current	2021
+side hustle	extra income work	my side hustle	0	global	current	2010
+bestie vibes	friendly mood	bestie vibes only	0	global	current	2020
+bestie behavior	loyal friend conduct	bestie behaviour	0	global	current	2020
+friend of the pod	podcast insider	friend of the pod	0	us	current	2017
+internet friend	online friend	an internet friend	0	global	current	2005
+moot	mutual follower	a moot tagged me	0	global	current	2019
+mutuals	mutual followers	my mutuals	0	global	current	2015
+oomf	one of my followers	oomf said	0	global	current	2015
+one of my followers	anonymised follower	one of my followers	0	global	current	2015
+influencer	paid online personality	beauty influencer	0	global	current	2015
+micro-influencer	small following creator	micro-influencer campaign	0	global	current	2018
+nano-influencer	tiny following creator	nano-influencer rate	0	global	current	2020
+deinfluencing	discouraging overconsumption	deinfluencing videos	0	global	current	2022
+influencer fatigue	tiredness with influencers	influencer fatigue	0	global	current	2022
+parasocial	one-sided attachment	a parasocial bond	0	global	current	2018
+parasocial relationship	one-sided relationship	parasocial relationship	0	global	current	2018
+stan account	fan account	a stan account	0	global	current	2018
+fan account	fan-run account	fan account edits	0	global	current	2010
+burner account	secret secondary account	a burner account	1	global	current	2015
+finsta	secret Instagram account	my finsta	1	global	current	2018
+spam account	casual secondary account	spam account posts	0	global	current	2015
+close friends	restricted story audience	close friends story	0	global	current	2018
+story	temporary social post	watch my story	0	global	current	2016
+reel	short vertical video	that reel is funny	0	global	current	2020
+reels	short video feed	reels algorithm	0	global	current	2020
+short-form	brief video content	short-form content	0	global	current	2020
+long-form	long content format	long-form video	0	global	current	2020
+algorithm	recommendation system	the algorithm loves it	0	global	current	2018
+shadowban	hidden without notice	I got shadowbanned	1	global	current	2018
+shadow banning	covert suppression	shadow banning accounts	1	global	current	2018
+engagement bait	posts begging interaction	engagement bait	1	global	current	2018
+clickbait	misleading headline	pure clickbait	1	global	current	2008
+rage bait	anger-baiting content	rage bait post	1	global	current	2018
+bait	provocative trap	that is bait	0	global	current	2010
+bait post	deliberately provocative post	a bait post	1	global	current	2018
+spam	unwanted bulk content	spam comments	0	global	current	2005
+spammy	like spam	spammy account	0	global	current	2010
+flooding	posting excessively	flooding the chat	0	global	current	2005
+ratioed	replies outweigh likes	he got ratioed	1	global	current	2018
+L plus ratio	loss plus ratio	L plus ratio	1	global	current	2020
+skill issue	user error	that is a skill issue	1	global	current	2021
+git gud	improve your skill	just git gud	1	global	current	2010
+ez	easy	ez win	0	global	current	2005
+no diff	no difficulty	won no diff	0	global	current	2018
+diff	difference in skill	huge diff	0	global	current	2018
+clutch	decisive under pressure	clutch play	0	global	current	2010
+tryhard	over-effort player	such a tryhard	1	global	current	2010
+sweaty	over-competitive player	sweaty lobby	1	global	current	2018
+sweat	over-competitive player	a sweat	1	global	current	2018
+camping	staying in one spot	camping in the corner	0	global	current	2005
+smurf	skilled player on new account	a smurf lobby	1	global	current	2010
+smurfing	playing below skill level	he is smurfing	1	global	current	2010
+nerf	weaken a game element	they nerfed it	0	global	current	2005
+buff	strengthen a game element	big buff	0	global	current	2005
+meta	dominant strategy	the current meta	0	global	current	2010
+tier list	ranked quality list	tier list video	0	global	current	2015
+waifu	fictional romantic character	his waifu	1	global	current	2010
+husbando	male fictional crush	her husbando	1	global	current	2015
+isekai	transported-world genre	isekai anime	0	global	current	2015
+otaku	anime enthusiast	otaku shelf	1	global	current	2005
+weeb	non-Japanese anime fan	weeb merch	1	global	current	2010
+normie	mainstream person	normie opinion	1	global	current	2010
+degenerate	shameful enthusiast	degenerate taste	2	global	current	2010
+gacha	random-reward game	gacha addiction	1	global	current	2015
+gacha life	dress-up game	gacha life edit	0	global	current	2018
+VTuber	virtual YouTuber	VTuber stream	0	global	current	2018
+pick me	approval-seeking person	pick me energy	1	global	current	2018
+pick me girl	woman seeking male approval	pick me girl	2	global	current	2018
+pick me boy	man seeking approval	pick me boy	2	global	current	2021
+NLOG	not like other girls	NLOG phase	1	global	current	2018
+cool girl	low-maintenance persona	cool girl trope	1	global	current	2014
+manic pixie dream girl	quirky plot device woman	manic pixie dream girl	1	global	dated	2007
+gold digger	partner seeking money	gold digger stereotype	2	global	dated	2005

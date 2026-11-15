@@ -59,7 +59,7 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-056 | Mistake ledger contains no text and no context; plaintext is acceptable | User, 2026-11-15 | `SECURITY.md` §6 | `counts` + `recent` | schema test; privacy grep | SPEC |
 | R-057 | Publish artifacts to Hugging Face and Kaggle | User, 2026-11-15 | `PUBLISHING.md` | `training/publish.py` | hash + signature verified after upload | SPEC |
 | R-058 | SEO and launch assets: social preview, description, topics, store copy | User, 2026-11-15 | `MARKETING.md` | `assets/social-preview.png`, repo metadata | asset exists at 1280×640; description and topics set | SPEC |
-| R-059 | 35 status tones with groups and style profiles | User, 2026-11-15 | `TONES.md` | 35 `<TONE:*>` tokens | catalog test; every tone has a profile | SPEC |
+| R-059 | 20 status tones with groups and style profiles | User, 2026-11-15 | `TONES.md` | 20 `<TONE:*>` tokens | catalog test; every tone has a profile | DONE (P1) |
 | R-060 | Tones are contextual: at most 4 chips, never the full menu inline | User, 2026-11-15 | `TONES.md` §1 | surfacing ranker | 4-chip cap test; low-confidence → no chips | SPEC |
 | R-061 | Tone safety gates in sensitive contexts and at work | User, 2026-11-15 | `TONES.md` §4 | hard context filters | 0 playful tones on a 300-case sensitive corpus | SPEC |
 | R-062 | Tone guide and one-line descriptions | User, 2026-11-15 | `UI_SPEC.md` §3.10 | sheet + guide | every tone documented | SPEC |

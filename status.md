@@ -7,10 +7,10 @@ human-readable summary and must never contradict it.
 
 | Field | Value |
 |---|---|
-| Active phase | none |
-| Last completed | P0 bootstrap |
-| Next phase | P1 tokenizer and data |
-| Blocking action | user must say **"start P1"** |
+| Active phase | P2 architecture |
+| Last completed | P1 tokenizer and data (16 / 16) |
+| Next phase | P3 A100 training |
+| Blocking action | none |
 | Repository | `j1s4nn/0grammar` (private), branches `main`, `dev`, `chore/bootstrap` |
 
 ## What exists today
@@ -27,6 +27,14 @@ human-readable summary and must never contradict it.
 - Tooling: pinned toolchain, rustfmt, clippy `-D warnings`, CI (fmt/clippy/test + gitleaks),
   pre-commit secret and size guard, Dependabot, PR and issue templates.
 - Colab runbooks with the 8-minute keepalive and 500-step resumable checkpoints.
+- P1 artifacts: 16,384-id BPE tokenizer (artifact + manifest), 120-entry emoji table, 100 %
+  round-trip report, 12k/16k/24k ablation, 60k spelling lexicon, gazetteer (7,777 first names,
+  120,000 surnames, 30,000 places, 20,335 brands), 321 full forms, 400-term slang lexicon, 20-tone
+  catalog, 40-category taxonomy and coverage matrix, five hashed datasets with cards:
+  16,059 GEC, 16,000 VIBE, 79,926 TONE, 4,968 EMOJI, 16,520 LEARN rows, plus 2,000
+  tone-eval rows at 100 per tone.
+- P1 reports: `audit/metrics/P1_tokenizer_training.json`, `P1_tokenizer_roundtrip.json`,
+  `P1_tokenizer_ablation.json`; `data/manifest.json`.
 
 ## Verified facts
 
@@ -42,7 +50,7 @@ human-readable summary and must never contradict it.
 | Risk | Mitigation | Phase |
 |---|---|---|
 | Desktop total RAM may exceed 120 MB with WebView2 | core ≤ 90 MB committed; total measured; lean mode; native shell fallback | P6 |
-| Most GEC corpora are non-commercial | shipping mix is synthetic; licence register in `docs/DATA.md` | P1 |
+| Most GEC corpora are non-commercial | 30-entry licence register complete; shipping mix is synthetic; P6 re-checks | P6 |
 | Meaning verifier costs parameters | distilled 8 M entailment head inside the bundle | P2 |
 | Colab sessions die | 8-minute keepalive, 500-step HF checkpoints | P3 |
 | iOS has no global selection hook | Share Extension only, stated in onboarding | P6 |

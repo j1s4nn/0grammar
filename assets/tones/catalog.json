@@ -1,0 +1,209 @@
+{
+  "schema": "zero_grammar.tone_catalog/1",
+  "version": "1.0.0",
+  "count": 20,
+  "register_vibes": [
+    "professional", "elegant", "emotional", "funny", "energetic", "casual", "genz", "islamic"
+  ],
+  "pinned_registers": ["professional", "genz", "energetic", "casual", "funny"],
+  "personal_pin_unlock_after": 20,
+  "max_recommendations": 4,
+  "recommendation_floor": 0.55,
+  "sensitive_safe": [
+    "happy", "wegotthis", "exhausted", "lowmood", "thinking", "busy", "dnd"
+  ],
+  "contexts": {
+    "general": {
+      "allowed": ["*"],
+      "blocked": ["naughty"],
+      "note": "Naughty is never auto-recommended."
+    },
+    "professional": {
+      "allowed": ["thinking", "hardworking", "studying", "busy", "dnd", "wegotthis"],
+      "blocked": ["fun", "parent", "gaming", "naughty", "coffee", "chill", "music"],
+      "note": "Work and study voices only; playful tones are removed, not hidden behind an error."
+    },
+    "casual_chat": {
+      "allowed": ["*"],
+      "blocked": [],
+      "note": "All tones except Naughty, which remains opt-in behind More."
+    },
+    "condolence_apology": {
+      "allowed": ["happy", "wegotthis", "exhausted", "lowmood", "thinking", "busy", "dnd"],
+      "blocked": ["fun", "gaming", "naughty", "coffee", "music", "workout"],
+      "note": "Sensitive-safe set only; playful tones are gated."
+    },
+    "legal_medical_complaint": {
+      "allowed": ["thinking", "busy", "dnd"],
+      "blocked": ["fun", "parent", "gaming", "naughty", "coffee", "chill", "music", "workout", "wegotthis"],
+      "note": "Maximum restraint."
+    },
+    "food_drink": {
+      "allowed": ["coffee", "chill", "checkin"],
+      "blocked": ["dnd"],
+      "note": "Coffee and small warm ritual."
+    },
+    "fitness": {
+      "allowed": ["workout", "wegotthis", "hardworking"],
+      "blocked": ["sleeping", "coffee"],
+      "note": "Physical, short bursts."
+    },
+    "late_night": {
+      "allowed": ["sleeping", "lowmood", "chill", "music"],
+      "blocked": ["workout", "hardworking", "studying"],
+      "note": "Wind-down voices only."
+    },
+    "adult": {
+      "allowed": ["naughty"],
+      "blocked": ["h*"],
+      "note": "Only after the adult toggle; never combined with Islamic register or professional context."
+    }
+  },
+  "hard_blocks": {
+    "naughty_disabled_with": ["islamic register", "professional context", "minor reference", "non-consent", "coercion", "incest"],
+    "strip_emoji_when_register": ["islamic"]
+  },
+  "tones": [
+    {
+      "key": "happy", "control": "<TONE:HAPPY>", "control_id": 24, "label": "Happy", "group": "feelings",
+      "voice": "bright, simple, genuine",
+      "style": {"brevity": 3, "warmth": 5, "formality": 2, "energy": 4, "emoji": "low", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Honestly,", "Good news:"], "closers": ["Really glad about this."], "emoji_candidates": ["😊", "🙂"], "contractions": true}
+    },
+    {
+      "key": "wegotthis", "control": "<TONE:WEGOTTHIS>", "control_id": 25, "label": "We Got This", "group": "feelings",
+      "voice": "encouraging, steady",
+      "style": {"brevity": 2, "warmth": 5, "formality": 2, "energy": 5, "emoji": "yes", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["We've got this.", "One step at a time:"], "closers": ["We'll get there."], "emoji_candidates": ["💪", "🙌", "✨"], "contractions": true}
+    },
+    {
+      "key": "exhausted", "control": "<TONE:EXHAUSTED>", "control_id": 26, "label": "Exhausted", "group": "feelings",
+      "voice": "flat, honest, clipped",
+      "style": {"brevity": 2, "warmth": 3, "formality": 1, "energy": 1, "emoji": "none", "caps": "lower", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Long day.", "Barely awake, but:"], "closers": ["That's all I have today."], "emoji_candidates": [], "contractions": true}
+    },
+    {
+      "key": "lowmood", "control": "<TONE:LOWMOOD>", "control_id": 27, "label": "Low Mood", "group": "feelings",
+      "voice": "soft, understated",
+      "style": {"brevity": 3, "warmth": 4, "formality": 2, "energy": 1, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Quiet day.", "Trying to keep it simple:"], "closers": ["Taking it slowly."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "thinking", "control": "<TONE:THINKING>", "control_id": 28, "label": "Thinking", "group": "feelings",
+      "voice": "measured, provisional",
+      "style": {"brevity": 3, "warmth": 2, "formality": 3, "energy": 2, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Still thinking this through:", "Tentatively,"], "closers": ["Open to another view."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "hardworking", "control": "<TONE:HARDWORKING>", "control_id": 29, "label": "Hardworking", "group": "work_study",
+      "voice": "focused, concrete",
+      "style": {"brevity": 3, "warmth": 2, "formality": 4, "energy": 4, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Focused update:", "Head down on this:"], "closers": ["Back to it."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "studying", "control": "<TONE:STUDYING>", "control_id": 30, "label": "Studying", "group": "work_study",
+      "voice": "quiet, methodical",
+      "style": {"brevity": 3, "warmth": 2, "formality": 3, "energy": 2, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Study note:", "Working through this carefully:"], "closers": ["One section at a time."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "busy", "control": "<TONE:BUSY>", "control_id": 31, "label": "Busy", "group": "work_study",
+      "voice": "clipped, efficient, no small talk",
+      "style": {"brevity": 5, "warmth": 2, "formality": 4, "energy": 3, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Quick note:", "Short version:"], "closers": ["More later."], "emoji_candidates": [], "contractions": true}
+    },
+    {
+      "key": "dnd", "control": "<TONE:DND>", "control_id": 32, "label": "Do Not Disturb", "group": "work_study",
+      "voice": "minimal, polite, final",
+      "style": {"brevity": 5, "warmth": 1, "formality": 3, "energy": 1, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": true, "adult": false,
+      "generation": {"openers": ["Do not disturb:", "Please hold."], "closers": ["I will reply when I can."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "fun", "control": "<TONE:FUN>", "control_id": 33, "label": "Having Fun", "group": "activities",
+      "voice": "loose, upbeat",
+      "style": {"brevity": 2, "warmth": 5, "formality": 1, "energy": 5, "emoji": "yes", "caps": "lower", "slang": 1},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Okay this is fun:", "Cannot stop laughing:"], "closers": ["Best time."], "emoji_candidates": ["😂", "🎉", "😄"], "contractions": true}
+    },
+    {
+      "key": "checkin", "control": "<TONE:CHECKIN>", "control_id": 34, "label": "Checking-In", "group": "activities",
+      "voice": "brief status update",
+      "style": {"brevity": 2, "warmth": 4, "formality": 2, "energy": 4, "emoji": "low", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Quick check-in:", "Status:"], "closers": ["Talk soon."], "emoji_candidates": ["👋", "🙂"], "contractions": true}
+    },
+    {
+      "key": "workout", "control": "<TONE:WORKOUT>", "control_id": 35, "label": "Workout", "group": "activities",
+      "voice": "physical, short bursts",
+      "style": {"brevity": 2, "warmth": 3, "formality": 2, "energy": 4, "emoji": "low", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Set done.", "Post-workout:"], "closers": ["One more round."], "emoji_candidates": ["💪", "🔥", "🏃"], "contractions": true}
+    },
+    {
+      "key": "coffee", "control": "<TONE:COFFEE>", "control_id": 36, "label": "Coffee", "group": "activities",
+      "voice": "small, warm ritual",
+      "style": {"brevity": 2, "warmth": 4, "formality": 1, "energy": 3, "emoji": "low", "caps": "lower", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Coffee first:", "With a warm cup:"], "closers": ["Slow morning."], "emoji_candidates": ["☕", "🍰"], "contractions": true}
+    },
+    {
+      "key": "parent", "control": "<TONE:PARENT>", "control_id": 37, "label": "Super Parent", "group": "activities",
+      "voice": "proud, patient, practical",
+      "style": {"brevity": 2, "warmth": 5, "formality": 2, "energy": 4, "emoji": "low", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Proud parent note:", "Family update:"], "closers": ["Small wins count."], "emoji_candidates": ["❤", "🥰", "🙌"], "contractions": true}
+    },
+    {
+      "key": "meditating", "control": "<TONE:MEDITATING>", "control_id": 38, "label": "Meditating", "group": "breaks",
+      "voice": "slow, even, spacious",
+      "style": {"brevity": 3, "warmth": 3, "formality": 2, "energy": 1, "emoji": "none", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Breathing through this:", "Present, quietly:"], "closers": ["Letting it settle."], "emoji_candidates": [], "contractions": false}
+    },
+    {
+      "key": "chill", "control": "<TONE:CHILL>", "control_id": 39, "label": "Chillin' at Home", "group": "breaks",
+      "voice": "relaxed, lowercase-friendly",
+      "style": {"brevity": 2, "warmth": 4, "formality": 1, "energy": 2, "emoji": "low", "caps": "lower", "slang": 1},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Chilling at home:", "Low-key update:"], "closers": ["No plans, honestly."], "emoji_candidates": ["🏠", "🌙", "🍵"], "contractions": true}
+    },
+    {
+      "key": "sleeping", "control": "<TONE:SLEEPING>", "control_id": 40, "label": "Sleeping", "group": "breaks",
+      "voice": "minimal, winding down",
+      "style": {"brevity": 2, "warmth": 2, "formality": 1, "energy": 1, "emoji": "none", "caps": "lower", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Winding down:", "Almost asleep:"], "closers": ["Goodnight."], "emoji_candidates": [], "contractions": true}
+    },
+    {
+      "key": "gaming", "control": "<TONE:GAMING>", "control_id": 41, "label": "Gaming", "group": "breaks",
+      "voice": "brisk, in-group",
+      "style": {"brevity": 2, "warmth": 3, "formality": 1, "energy": 4, "emoji": "low", "caps": "normal", "slang": 1},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["Queueing up:", "One more match:"], "closers": ["GG."], "emoji_candidates": ["🎮", "🔥", "🎉"], "contractions": true}
+    },
+    {
+      "key": "music", "control": "<TONE:MUSIC>", "control_id": 42, "label": "Music", "group": "breaks",
+      "voice": "ambient, sensory",
+      "style": {"brevity": 2, "warmth": 3, "formality": 2, "energy": 3, "emoji": "low", "caps": "normal", "slang": 0},
+      "sensitive_safe": false, "adult": false,
+      "generation": {"openers": ["On repeat:", "This track fits:"], "closers": ["Volume up."], "emoji_candidates": ["🎵", "🎧", "✨"], "contractions": true}
+    },
+    {
+      "key": "naughty", "control": "<TONE:NAUGHTY>", "control_id": 43, "label": "Naughty", "group": "adult",
+      "voice": "playful, flirtatious, suggestive but never explicit",
+      "style": {"brevity": 2, "warmth": 5, "formality": 1, "energy": 4, "emoji": "low", "caps": "lower", "slang": 0},
+      "sensitive_safe": false, "adult": true,
+      "auto_recommend": false,
+      "generation": {"openers": ["Being honest with you:", "You already know:"], "closers": ["Your move."], "emoji_candidates": ["😏", "😘"], "contractions": true}
+    }
+  ]
+}

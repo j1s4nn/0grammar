@@ -32,6 +32,9 @@ data/raw/
 data/interim/
 data/processed/
 data/synthetic/
+data/eval/
+data/telegram_state.json
+data/telegram_inbox.jsonl
 
 # Rust
 target/

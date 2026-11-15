@@ -3,7 +3,7 @@
 Date: 2026-11-15
 Owner: j1s4nn
 Repository: https://github.com/j1s4nn/0grammar (private)
-Status: P0 complete — **awaiting explicit start of P1**
+Status: P1 complete — 16 / 16 TODOs; P2 starting
 Language scope: English only (§7)
 
 This document holds **decisions and phase contracts only**. Every fact that can change is
@@ -100,25 +100,28 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 
 ### P1 — Tokenizer and data (`feat/custom-tokenizer-and-data`)
 
-- [ ] Deep corpus research: every public GEC and learner corpus, its size, licence, domain, L1 mix
-- [ ] Licence register for free non-commercial distribution, with attribution per source
-- [ ] Error-taxonomy coverage matrix: 40 categories × sources, gaps named explicitly
-- [ ] Byte-level BPE, 16,384 total ids: 128 control + 120 emoji + 16,136 merges
-- [ ] Explicit control-token ID table (no over-subscription; tested)
-- [ ] Emoji canonicalisation table (VS16, ZWJ, skin tone) with round-trip tests
-- [ ] Normalisation policy documented (NFC, quote/dash policy, whitespace)
-- [ ] Vocab-size ablation: 12k / 16k / 24k on a 2 B-token sample, bits-per-byte + GEC dev cost
-- [ ] Spelling lexicon (60k), gazetteer (names/places/brands), full-form table (300, register-tagged)
-- [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
-- [ ] Tone catalog: 20 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
-- [ ] Tone dataset: 80k style-conditioned pairs, entailment-filtered, 100 evals per tone
-- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TONE
-- [ ] Dedup (MinHash), contamination check (13-gram), split manifests
-- [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
-- [ ] Round-trip test: 100 % on the Unicode/emoji suite; no id ≥ 16,384
+- [x] Deep corpus research: every public GEC and learner corpus, its size, licence, domain, L1 mix
+- [x] Licence register for free non-commercial distribution, with attribution per source
+- [x] Error-taxonomy coverage matrix: 40 categories × sources, gaps named explicitly
+- [x] Byte-level BPE, 16,384 total ids: 128 control + 120 emoji + 16,136 byte-level ids (256 bytes + 15,880 merges)
+- [x] Explicit control-token ID table (no over-subscription; tested)
+- [x] Emoji canonicalisation table (VS16, ZWJ, skin tone) with round-trip tests
+- [x] Normalisation policy documented (NFC, quote/dash policy, whitespace)
+- [x] Vocab-size ablation: 12k / 16k / 24k on a 2 B-token sample, bits-per-byte + GEC dev cost
+- [x] Spelling lexicon (60k), gazetteer (names/places/brands), full-form table (300, register-tagged)
+- [x] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
+- [x] Tone catalog: 20 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
+- [x] Tone dataset: 80k style-conditioned pairs, entailment-filtered, 100 evals per tone
+- [x] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TONE
+- [x] Dedup (MinHash), contamination check (13-gram), split manifests
+- [x] `docs/DATA.md` completed with per-corpus licence and permitted use
+- [x] Round-trip test: 100 % on the Unicode/emoji suite; no id ≥ 16,384
 
 Gate: tokenizer round-trip 100 %, ablation recorded, every dataset has a card and a hash.
 Audit: `audit/<date>_P1_tokenizer_data.md`.
+
+2 B-token run recorded on Wikipedia (1.979 B tokens, 30 MB held-out) in
+`audit/metrics/P1_tokenizer_ablation_2b.json`. The local feasibility run is kept as calibration.
 
 ### P2 — Architecture (`feat/0grammar-nano-arch`)
 
@@ -244,7 +247,7 @@ Audit: `audit/<date>_P8_release.md`.
 | Meaning verification | Invariance rules + distilled 8 M entailment head | `docs/ARCH.md` §4 |
 | Latency model | FLOP-derived, measured on a fixed hardware matrix, labelled measured/modeled | `docs/SLO.md` |
 | VIBE length | ≤120 words full rewrite; 121–200 span-edit only | `docs/UI_SPEC.md` §3 |
-| Tokenizer | 32 control ids + 120 emoji ids inside a 16,384 vocabulary | `docs/ONNX_CONTRACT.md` §1 |
+| Tokenizer | 128 control slots (44 used) + 120 emoji ids inside a 16,384 vocabulary | `docs/ONNX_CONTRACT.md` §1 |
 | Habit storage | `<512 B` binary for hot priors; SQLite ledger capped at 10 MB | `docs/adr/0002-two-store-memory.md` |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
 | Status tones | 20 tones (pruned from 36), pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
@@ -286,7 +289,7 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Model artifacts signed with Ed25519, public key pinned | hash alone does not stop a swapped manifest |
 | 2026-11-15 | Dual publishing to HF and Kaggle from one manifest | mirrors, audit trail, and no drift between sources |
 | 2026-11-15 | Contention test is part of the SLO gate | "fast on an idle machine" is not the product claim |
-| 2026-11-15 | Control block widened to 128 slots (66 used) | 35 status tones plus 31 task tokens need a single resize before training |
+| 2026-11-15 | Control block widened to 128 slots (44 used) | 20 status tones plus task and vibe tokens need headroom without a second resize |
 | 2026-11-15 | Status tones are contextual, max 4 inline | a 35-chip menu is unusable in a floating card |
 | 2026-11-15 | Pinned tones are disabled, never removed, in unsafe contexts | hiding a familiar control is worse than explaining why it is off |
 | 2026-11-15 | Adult mode is opt-in, suggestive not explicit, hard-blocked on minors/non-consent | handles adult users without becoming an explicit-content generator |

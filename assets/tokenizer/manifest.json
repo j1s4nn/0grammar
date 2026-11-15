@@ -1,0 +1,14 @@
+{
+  "artifact": "assets/tokenizer/zero_grammar_bpe_16384.json",
+  "sha256": "eb864c91c5fcfebf725ea3e683d538219108980be3f5cd3e2e3249581c314064",
+  "bytes": 1164257,
+  "vocab_size": 16384,
+  "control_tokens": 128,
+  "control_slots_used": 44,
+  "emoji_tokens": 120,
+  "byte_tokens": 256,
+  "bpe_merges": 15880,
+  "normalisation": "NFC + quote/dash/ellipsis/whitespace canonicalisation",
+  "emoji_canonicalisation": "strip VS16, fold skin tones, resolve ZWJ to table entry",
+  "contract": "docs/ONNX_CONTRACT.md \u00a71"
+}

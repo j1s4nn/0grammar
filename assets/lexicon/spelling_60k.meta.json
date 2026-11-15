@@ -1,0 +1,20 @@
+{
+  "schema": "zero_grammar.spelling_lexicon/1",
+  "count": 60000,
+  "order": "descending OpenSubtitles frequency, lowercased, alphabetic only",
+  "min_length": 2,
+  "max_length": 20,
+  "sha256": "96880abef46c6c94324b148c9ac16e72b44e2b41db1da0ffb5e63d63727cf4ed",
+  "sources": [
+    {
+      "source": "hermitdave/FrequencyWords (2018 English), repository MIT",
+      "data_note": "Frequency list derived from OpenSubtitles; no subtitle text is redistributed",
+      "url": "https://github.com/hermitdave/FrequencyWords"
+    },
+    {
+      "source": "dwyl/english-words",
+      "licence": "Unlicense / public domain",
+      "url": "https://github.com/dwyl/english-words"
+    }
+  ]
+}

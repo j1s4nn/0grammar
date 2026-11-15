@@ -1,0 +1,215 @@
+{
+  "schema": "zero_grammar.data_manifest/1",
+  "generated": "2026-11-15",
+  "seed": 20261115,
+  "dataset_count": 6,
+  "datasets": [
+    {
+      "name": "synthetic_gec",
+      "card": "data/cards/synthetic_gec.md",
+      "path": "data/synthetic/synthetic_gec.jsonl",
+      "rows": 16059,
+      "bytes": 5417710,
+      "sha256": "272719c728df6315aa939daf2d8db8d80d5b12370e22aea21e02f4f91c41b575",
+      "splits": {
+        "train": 14440,
+        "dev": 816,
+        "test": 803,
+        "eval": 0
+      },
+      "dedup": {
+        "input_rows": 41934,
+        "kept_rows": 16059,
+        "removed": 25875,
+        "groups": 40,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by category"
+      },
+      "contamination": {
+        "checked_rows": 16059,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "216c5a9d8e5bd8e652f5fff9156d665f1ba65ae7139bbe219a49a83f9fe6fc95",
+      "split_manifest": "data/splits/synthetic_gec.json"
+    },
+    {
+      "name": "vibe",
+      "card": "data/cards/vibe.md",
+      "path": "data/synthetic/vibe.jsonl",
+      "rows": 16000,
+      "bytes": 6977278,
+      "sha256": "446ed128f53c15ea5d8994373170d6166219a902aff3594f0bb0a1d6f0b7457f",
+      "splits": {
+        "train": 14490,
+        "dev": 781,
+        "test": 729,
+        "eval": 0
+      },
+      "dedup": {
+        "input_rows": 16000,
+        "kept_rows": 16000,
+        "removed": 0,
+        "groups": 8,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by register"
+      },
+      "contamination": {
+        "checked_rows": 16000,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "ef33ddf8672a5455b02666c2ca818d2a89976cfb59563f3738ac6d9e5c8d377b",
+      "split_manifest": "data/splits/vibe.json"
+    },
+    {
+      "name": "tone",
+      "card": "data/cards/tone.md",
+      "path": "data/synthetic/tone.jsonl",
+      "rows": 79926,
+      "bytes": 50435970,
+      "sha256": "b85b206559589cd2ffca3aa5ed458afb79676d59ebdcaed8eb2807063113cfd6",
+      "splits": {
+        "train": 71904,
+        "dev": 4010,
+        "test": 4012,
+        "eval": 0
+      },
+      "dedup": {
+        "input_rows": 80000,
+        "kept_rows": 79926,
+        "removed": 74,
+        "groups": 20,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by tone"
+      },
+      "contamination": {
+        "checked_rows": 79926,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "042d31d84345cd7e325fe42195801ca5a6790ae0175a179aa8be90d9b4a33384",
+      "split_manifest": "data/splits/tone.json"
+    },
+    {
+      "name": "emoji",
+      "card": "data/cards/emoji.md",
+      "path": "data/synthetic/emoji.jsonl",
+      "rows": 4968,
+      "bytes": 1218648,
+      "sha256": "3af8a01ad4dd71cccc61b30917f58c2e4f61a2e5e6e50aa925680ae520f5f077",
+      "splits": {
+        "train": 4440,
+        "dev": 275,
+        "test": 253,
+        "eval": 0
+      },
+      "dedup": {
+        "input_rows": 5000,
+        "kept_rows": 4968,
+        "removed": 32,
+        "groups": 2,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by label"
+      },
+      "contamination": {
+        "checked_rows": 4968,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "b4972b42fbcc572256b674c3d2bfdd5df15c81a6be3da172963a79c7290e7bc4",
+      "split_manifest": "data/splits/emoji.json"
+    },
+    {
+      "name": "learn",
+      "card": "data/cards/learn.md",
+      "path": "data/synthetic/learn.jsonl",
+      "rows": 16520,
+      "bytes": 4646818,
+      "sha256": "dcbed089e6cf5ba2edfa13665cc20ddd9db17ec5f8feb104ee88b817797ddde3",
+      "splits": {
+        "train": 14857,
+        "dev": 822,
+        "test": 841,
+        "eval": 0
+      },
+      "dedup": {
+        "input_rows": 42334,
+        "kept_rows": 16520,
+        "removed": 25814,
+        "groups": 2,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by source"
+      },
+      "contamination": {
+        "checked_rows": 16520,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "33864fdc9268582069f3cb9ac5b0965c0ea01bbb92dcc7798e0df9149f4c741a",
+      "split_manifest": "data/splits/learn.json"
+    },
+    {
+      "name": "tone_eval",
+      "card": "data/cards/tone_eval.md",
+      "path": "data/eval/tone_eval.jsonl",
+      "rows": 2000,
+      "bytes": 1436354,
+      "sha256": "d955b68a2f738638a9461ec4e6a51792dc02d538f739a17ff702e417ff267e9a",
+      "splits": {
+        "train": 0,
+        "dev": 0,
+        "test": 0,
+        "eval": 2000
+      },
+      "dedup": {
+        "input_rows": 2000,
+        "kept_rows": 2000,
+        "removed": 0,
+        "groups": 20,
+        "strategy": "minhash-32, 8 bands, 5-word shingles, grouped by tone"
+      },
+      "contamination": {
+        "checked_rows": 2000,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "seed": 20261115,
+      "card_sha256": "19a9b2be50312dcd177adde364e47fa9902b881697a387b041f6863c44069f5b",
+      "split_manifest": "data/splits/tone_eval.json"
+    }
+  ],
+  "corpus": {
+    "source": "Project Gutenberg, public domain in the United States",
+    "hash_record": "data/raw/gutenberg_manifest.json"
+  },
+  "registries": {
+    "error_taxonomy": "data/registry/error_taxonomy.json",
+    "taxonomy_coverage": "data/registry/taxonomy_coverage.json",
+    "corpus_register": "assets/data/corpus_register.json"
+  },
+  "tokenizer": "assets/tokenizer/manifest.json",
+  "tones": "assets/tones/catalog.json",
+  "slang": "assets/lexicon/slang.json",
+  "note": "Raw and derived rows live outside git; this manifest and the cards are versioned.",
+  "ablation_2b": "audit/metrics/P1_tokenizer_ablation_2b.json",
+  "ablation_local": "audit/metrics/P1_tokenizer_ablation.json"
+}

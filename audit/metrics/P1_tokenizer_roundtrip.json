@@ -1,0 +1,17 @@
+{
+  "schema": "zero_grammar.tokenizer_roundtrip/1",
+  "artifact": "assets/tokenizer/zero_grammar_bpe_16384.json",
+  "artifact_sha256": "eb864c91c5fcfebf725ea3e683d538219108980be3f5cd3e2e3249581c314064",
+  "vocab_size": 16384,
+  "cases": 917,
+  "failures": [],
+  "pass": true,
+  "round_trip_percent": 100.0,
+  "suites": {
+    "text": 15,
+    "emoji_variants": 13,
+    "normalisation": 6,
+    "emoji_table": 120,
+    "random_unicode": 500
+  }
+}

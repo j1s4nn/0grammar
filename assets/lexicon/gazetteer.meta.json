@@ -1,0 +1,51 @@
+{
+  "schema": "zero_grammar.gazetteer/1",
+  "counts": {
+    "first_names": 7777,
+    "surnames": 120000,
+    "places": 30000,
+    "countries": 252,
+    "brands": 20335
+  },
+  "files": {
+    "first_names.txt": "d3308526a1f496f89619b00acc5c1aec1d439eccb9bf8ade509b71b3126b75fb",
+    "surnames.txt": "dca8e5525a7433973b62c57ba2b4b3dcbc7526671ba6e846d2de7eb0325003a9",
+    "places.txt": "e40ce98d43854311abc4d8b395c73d92a2011c620237faec2c29d3dcf5d2e2e5",
+    "countries.txt": "4922c944a2feb30b3a711a392ab998843df857ef4c1ecd64c3afe91f40adace5",
+    "brands.txt": "e937971491f732396c8416c0f074e8c59c7420704b0fd43e6c8e2552c2dba5db"
+  },
+  "sources": [
+    {
+      "source": "US Census Bureau 1990 surname and first-name lists",
+      "licence": "US Government work, public domain",
+      "url": "https://www2.census.gov/topics/genealogy/1990surnames/"
+    },
+    {
+      "source": "GeoNames cities15000 and countryInfo",
+      "licence": "CC BY 4.0",
+      "attribution": "GeoNames, https://www.geonames.org/",
+      "url": "https://download.geonames.org/export/dump/"
+    },
+    {
+      "source": "original curated list",
+      "licence": "project licence",
+      "note": "Names only, no logos or trade dress"
+    },
+    {
+      "source": "dominictarr/random-name",
+      "licence": "MIT",
+      "url": "https://raw.githubusercontent.com/dominictarr/random-name/master/first-names.txt"
+    },
+    {
+      "source": "smashew/NameDatabases",
+      "licence": "Unlicense / public domain",
+      "url": "https://raw.githubusercontent.com/smashew/NameDatabases/master/NamesDatabases/first%20names/us.txt"
+    },
+    {
+      "source": "Wikidata brand instances (Q431289 and subclasses)",
+      "licence": "CC0 1.0",
+      "url": "https://www.wikidata.org/"
+    }
+  ],
+  "known_gap": "Counts meet the ARCH targets; the brand list is labels only, no logos."
+}

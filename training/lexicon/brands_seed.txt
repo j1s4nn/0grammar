@@ -1,0 +1,418 @@
+# Curated brand gazetteer seed: names only, no logos. Expanded in P6.
+Apple
+Microsoft
+Google
+Amazon
+Meta
+Netflix
+Nvidia
+Intel
+AMD
+Qualcomm
+Samsung
+Sony
+Nintendo
+Adobe
+Oracle
+Salesforce
+SAP
+IBM
+Cisco
+Dell
+HP
+Lenovo
+Asus
+Acer
+Xiaomi
+Huawei
+OnePlus
+Oppo
+Vivo
+Motorola
+Nokia
+Ericsson
+TSMC
+Broadcom
+Arm
+OpenAI
+Anthropic
+DeepMind
+Hugging Face
+GitHub
+GitLab
+Bitbucket
+Docker
+Kubernetes
+Red Hat
+Canonical
+Ubuntu
+Debian
+Fedora
+Linux
+Windows
+macOS
+iOS
+Android
+Chrome
+Firefox
+Safari
+Edge
+Opera
+Brave
+Slack
+Zoom
+Teams
+Discord
+Telegram
+WhatsApp
+Signal
+WeChat
+Line
+Snapchat
+TikTok
+YouTube
+Instagram
+Facebook
+Threads
+LinkedIn
+Pinterest
+Reddit
+Tumblr
+Twitch
+Spotify
+SoundCloud
+Apple Music
+Deezer
+Tidal
+Pandora
+Audible
+Kindle
+Kobo
+Dropbox
+Box
+OneDrive
+iCloud
+Notion
+Evernote
+Trello
+Asana
+Monday
+Jira
+Confluence
+Figma
+Canva
+Sketch
+Photoshop
+Illustrator
+Lightroom
+Figma
+Miro
+Airtable
+Zapier
+Stripe
+PayPal
+Square
+Shopify
+Etsy
+eBay
+Alibaba
+AliExpress
+Taobao
+JD
+Walmart
+Target
+Costco
+IKEA
+Home Depot
+Lowe's
+Best Buy
+Argos
+Tesco
+Sainsbury's
+Aldi
+Lidl
+Carrefour
+Walgreens
+CVS
+Boots
+Kmart
+Sears
+Macy's
+Nordstrom
+Zara
+H&M
+Uniqlo
+Gap
+Levi's
+Nike
+Adidas
+Puma
+Reebok
+Under Armour
+New Balance
+ASICS
+Converse
+Vans
+Timberland
+Dr. Martens
+Gucci
+Prada
+Chanel
+Dior
+Louis Vuitton
+Hermès
+Burberry
+Versace
+Armani
+Calvin Klein
+Tommy Hilfiger
+Ralph Lauren
+Coach
+Michael Kors
+Rolex
+Omega
+Casio
+Seiko
+Swatch
+Cartier
+Tiffany
+Coca-Cola
+Pepsi
+Sprite
+Fanta
+Dr Pepper
+Red Bull
+Monster
+Starbucks
+Dunkin'
+Costa
+Pret
+McDonald's
+Burger King
+KFC
+Subway
+Domino's
+Pizza Hut
+Papa John's
+Wendy's
+Taco Bell
+Chipotle
+Nando's
+Greggs
+Nestlé
+Unilever
+P&G
+Kraft
+Heinz
+Kellogg's
+Quaker
+Danone
+Ferrero
+Lindt
+Cadbury
+Mars
+Snickers
+KitKat
+Oreo
+Lay's
+Pringles
+Doritos
+Haribo
+Ben & Jerry's
+Häagen-Dazs
+Hellmann's
+Hellmann
+Colgate
+Oral-B
+Gillette
+Nivea
+Dove
+L'Oréal
+Maybelline
+Sephora
+ULTA
+Aveda
+Head & Shoulders
+Pantene
+Axe
+Old Spice
+Vaseline
+Johnson & Johnson
+Pfizer
+Moderna
+AstraZeneca
+GSK
+Novartis
+Roche
+Sanofi
+Bayer
+Merck
+Eli Lilly
+Johnson Controls
+Siemens
+Bosch
+Philips
+Panasonic
+Toshiba
+Hitachi
+Mitsubishi
+Honda
+Toyota
+Nissan
+Mazda
+Subaru
+Suzuki
+Hyundai
+Kia
+Ford
+Chevrolet
+Cadillac
+Buick
+GMC
+Jeep
+Dodge
+Chrysler
+Tesla
+BMW
+Mercedes-Benz
+Audi
+Porsche
+Volkswagen
+Volvo
+Jaguar
+Land Rover
+Mini
+Ferrari
+Lamborghini
+Maserati
+Bentley
+Rolls-Royce
+Aston Martin
+McLaren
+Bugatti
+Boeing
+Airbus
+Emirates
+Qatar Airways
+British Airways
+Lufthansa
+Delta
+United
+American Airlines
+Southwest
+Ryanair
+easyJet
+Virgin Atlantic
+FedEx
+UPS
+DHL
+Royal Mail
+USPS
+Maersk
+Shell
+BP
+ExxonMobil
+Chevron
+TotalEnergies
+Equinor
+Saudi Aramco
+Visa
+Mastercard
+American Express
+HSBC
+Barclays
+Lloyds
+NatWest
+Santander
+Chase
+Bank of America
+Wells Fargo
+Goldman Sachs
+Morgan Stanley
+BlackRock
+Vanguard
+Fidelity
+Reuters
+Bloomberg
+Associated Press
+BBC
+CNN
+The Guardian
+The Times
+The Economist
+Forbes
+Fortune
+Wired
+The Verge
+TechCrunch
+Ars Technica
+National Geographic
+Disney
+Pixar
+Marvel
+Lucasfilm
+Warner Bros
+Universal
+Paramount
+HBO
+Hulu
+Prime Video
+Sky
+ESPN
+NBA
+NFL
+FIFA
+UEFA
+Premier League
+Formula 1
+Olympics
+Red Bull Racing
+Manchester United
+Real Madrid
+Barcelona
+Liverpool
+Arsenal
+Chelsea
+Duolingo
+Coursera
+Udemy
+Khan Academy
+edX
+Brilliant
+Notion Labs
+Grammarly
+GrammarlyGO
+DeepL
+Google Translate
+Wikipedia
+Wiktionary
+Stack Overflow
+Quora
+Medium
+Substack
+Patreon
+Kickstarter
+GoFundMe
+Airbnb
+Booking.com
+Expedia
+Tripadvisor
+Uber
+Lyft
+Bolt
+Grab
+Ola
+Deliveroo
+Just Eat
+DoorDash
+Instacart
+TaskRabbit
+Fiverr
+Upwork
+Freelancer
+Toptal
+Glassdoor
+Indeed
+LinkedIn Learning
+Coursera
+Udacity

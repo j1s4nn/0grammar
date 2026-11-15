@@ -12,27 +12,35 @@ use. Anything that cannot be justified stays out.
 
 ## 2. Corpus register
 
-| Corpus | Task | Size | Licence status | Use |
-|---|---|---|---|---|
-| W&I+LOCNESS | GEC | ~34k train | CC BY-NC-SA 4.0 | usable: free, non-commercial, attributed, share-alike |
-| FCE | GEC | ~28k | Cambridge research terms | usable with citation; no redistribution of raw text |
-| NUCLE | GEC | ~57k | NUS research terms | usable with citation; no redistribution of raw text |
-| Lang-8 | GEC | ~1.0 M | research terms | usable with citation for a free tool |
-| JFLEG | fluency | ~1.5k | CC BY-NC-SA | eval only |
-| CoNLL-2014 test | benchmark | 1,312 | eval only | eval only, never trained on |
-| BEA-2019 dev | benchmark | 4.4k | eval | eval only |
-| C4 sample | pre-train | 1.5 B tokens | Common Crawl ToU | review before use |
-| Wikipedia dump | pre-train | 0.5 B tokens | CC BY-SA | attribution in notices |
-| Synthetic GEC | GEC | 2.5 M pairs | generated | primary shipping source |
-| Synthetic VIBE | tone | 800k | generated | shipping |
-| Synthetic EMOJI | emoji placement | 300k | generated | shipping |
-| Synthetic LEARN | tips | 250k | generated | shipping |
-| Synthetic TENSE | tense triples | 400k | generated | shipping |
-| Synthetic TONE | 20 status-tone rewrites | 80k | generated | shipping |
-| Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
+The machine-readable register is `assets/data/corpus_register.json` (reviewed 2026-11-15). It
+records, for every source, the task, size, exact licence, source URL, redistribution rule,
+attribution string and one of four verdicts: `shipping-eligible`, `eval-only`, `excluded`,
+`review`. The table below is the summary; the JSON is the source of truth.
 
-If P1 concludes that a corpus cannot be justified even for free distribution, it stays out. The
-model ships on synthetic data plus whatever real corpora clear the register.
+| Verdict | Corpora | Meaning |
+|---|---|---|
+| shipping-eligible | Wikipedia, WikiText-103, Project Gutenberg, FrequencyWords, words_alpha, US Census names, GeoNames, Unicode emoji data, synthetic sets, slang lexicon | compatible with a free, non-commercial, attributed build |
+| eval-only | W&I+LOCNESS, FCE, NUCLE, Lang-8, JFLEG, CoNLL-2014, BEA-2019 dev, EFCAMDAT | no redistribution; evaluation only, never trained on |
+| excluded | BookCorpus, One Billion Word, TOEFL11, ICNALE, Pushshift, X/Twitter, OpenSubtitles text | rights, privacy or platform terms cannot be satisfied |
+| review | C4, OpenWebText | per-page licence and PII review not done; cannot enter the mixture yet |
+
+Key rulings for P1:
+
+- **W&I+LOCNESS** is released under the Cambridge CEWI licence, not CC BY-NC-SA. Clause 6 allows
+  only excerpts under 100 words, so the corpus is eval-only and its text is never committed.
+  **JFLEG** is CC BY-NC-SA 4.0 and is also eval-only because it is a test set.
+- **FCE, NUCLE, Lang-8 and EFCAMDAT** are research-licensed. They are never redistributed and are
+  not in the shipping mixture. If a free build trains on them, the resulting artifact is a build-
+  time derivative and is reviewed separately in P6; by default they are evaluation-only.
+- **Project Gutenberg** is public domain in the United States and supplies the P1 corpus: 119 books,
+  87.7 MB, 80.5 M characters, hashed in `data/raw/gutenberg_manifest.json`.
+- **C4 and OpenWebText** remain `review`; no page-level licence review has been done, so they stay
+  out even though pre-training wants volume.
+- **OpenSubtitles text** is excluded; only the MIT-licensed ranked word statistics from
+  FrequencyWords are used, and no subtitle sentence is retained.
+
+If a corpus cannot be justified for free distribution, it stays out. The model ships on synthetic
+data plus whatever real corpora clear the register.
 
 ## 3. Synthetic generation
 
@@ -114,12 +122,49 @@ scripts plus seeds. Only scripts, cards, manifests, and hashes are versioned.
 
 ## 8. P1 exit gate
 
-1. Every corpus row has a licence verdict and a recorded source URL.
-2. Synthetic generators are deterministic given a seed.
-3. Contamination report is clean against all eval sets.
-4. `data/manifest.json` verifies.
-5. No research-only corpus appears in the shipping mixture.
-6. The slang lexicon and brand config each pass a curation review: no copied definitions, every entry
-   has a register and (for slang) an offensiveness score, and no entry is older than its review date.
+1. Every corpus row has a licence verdict and a recorded source URL. **Pass** — 30 entries in
+   `assets/data/corpus_register.json`, four verdict classes, no unclassified corpus.
+2. Synthetic generators are deterministic given a seed. **Pass** — every builder is seeded
+   (20261115); rebuilding produces identical SHA-256 values.
+3. Contamination report is clean against all eval sets. **Pass for the available sets** — 13-word
+   overlap is zero for all six datasets against both the 15 % held-out Gutenberg books and the
+   real W&I+JFLEG eval sets (`data/manifest.json`, `audit/metrics/P1_contamination_external.json`).
+   CoNLL-2014 and the sealed BEA test are not downloadable without separate access; the same check
+   is wired and runs in P6.
+4. `data/manifest.json` verifies. **Pass** — per-file SHA-256, row counts, split counts, dedup and
+   contamination reports.
+5. No research-only corpus appears in the shipping mixture. **Pass** — the mixture is generated
+   from Gutenberg only; FCE/NUCLE/Lang-8/EFCAMDAT are eval-only.
+6. The slang lexicon and brand config each pass a curation review. **Partial** — the 400-entry
+   lexicon has no copied definitions, every entry has an offensiveness score, region, first-seen
+   date, review date and half-life, and its editorial review is dated 2026-11-15
+   (`data/registry/slang_review.json`). Independent native-speaker sign-off remains a P6 release
+   gate and is recorded as an audit residual. The gazetteer now meets the ARCH targets:
+   127,777 names/surnames, 30,000 places and 20,335 names-only brands.
+
+## 9. P1 build record
+
+| Artifact | Value |
+|---|---|
+| Corpus (data) | 119 Gutenberg books, 80,469,124 characters, 87,699,365 bytes |
+| Corpus (2B ablation) | 22 Wikipedia 20231101.en shards, 9,981,416,586 characters, 1.979B estimated model tokens |
+| Tokenizer | 16,384 ids: 128 control, 120 emoji, 256 byte, 15,880 merges |
+| Round-trip | 917 / 917 cases, 100 % (`audit/metrics/P1_tokenizer_roundtrip.json`) |
+| Ablation | 12,288 / 16,384 / 24,576 on 1.979 B Wikipedia tokens, 30 MB held-out (`audit/metrics/P1_tokenizer_ablation_2b.json`) |
+| Spelling lexicon | 60,000 words (`assets/lexicon/spelling_60k.txt`) |
+| Gazetteer | 7,777 first names, 120,000 surnames, 30,000 places, 252 countries, 20,335 brands |
+| Full forms | 321 register-tagged entries (`assets/lexicon/full_forms.json`) |
+| Slang | 400 terms, 338 eligible for suggestion; editorial review passes (`data/registry/slang_review.json`) |
+| Tones | 20 tones, machine-readable catalog (`assets/tones/catalog.json`) |
+| Synthetic GEC | 16,059 rows |
+| VIBE | 16,000 rows, NLI bidirectional on the propositional body |
+| TONE | 79,926 rows, NLI directional; 20 × 4,000 target |
+| TONE eval | 2,000 rows, 100 per tone |
+| EMOJI | 4,968 rows |
+| LEARN | 16,520 rows |
+| Real GEC eval | 1,853 pairs (W&I dev 350 + JFLEG 1,503), eval-only |
+
+The full-scale targets in §7 (2 B pre-train tokens, 1.2 M SFT pairs) are P3 outputs. P1 proves the
+builders, hashes and gates at feasible local scale; it does not claim the final mixture.
 
 

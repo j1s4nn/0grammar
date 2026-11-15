@@ -1,0 +1,57 @@
+{
+  "schema": "zero_grammar.progress/1",
+  "updated": "2026-11-15T16:32:00+08:00",
+  "active_phase": "P1",
+  "phases": {
+    "P1": {
+      "title": "Tokenizer and data",
+      "started": "2026-11-15T12:00:00+08:00",
+      "tasks": {
+        "corpus_research": 1,
+        "licence_register": 1,
+        "taxonomy_matrix": 1,
+        "bpe_16384": 1,
+        "control_table": 1,
+        "emoji_canonicalisation": 1,
+        "normalisation_policy": 1,
+        "ablation_2b": 1,
+        "spelling_gazetteer_fullforms": 1,
+        "slang_400": 1,
+        "tone_catalog": 1,
+        "tone_dataset_80k": 1,
+        "dataset_builders": 1,
+        "dedup_contamination_splits": 1,
+        "docs_data": 1,
+        "roundtrip_100": 1
+      },
+      "completed": "2026-11-15T16:32:00+08:00"
+    },
+    "P2": {
+      "title": "Architecture",
+      "started": null,
+      "tasks": {
+        "encoder_decoder": 0,
+        "heads": 0,
+        "kv_cache": 0,
+        "param_count": 0,
+        "kv_equivalence": 0,
+        "verifier": 0,
+        "tone_head": 0,
+        "onnx_stub": 0,
+        "unit_tests": 0
+      }
+    }
+  },
+  "jobs": {
+    "ablation_2b": {
+      "label": "2 B-token vocabulary ablation",
+      "status": "complete",
+      "heartbeat": "data/raw/2b_heartbeat.json",
+      "units": "words",
+      "total_units": 1510000000,
+      "started": "2026-11-15T16:11:00+08:00",
+      "weight": 1,
+      "completed": "2026-11-15T16:32:00+08:00"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "zero_grammar.tokenizer_training/1",
+  "artifact": "assets/tokenizer/zero_grammar_bpe_16384.json",
+  "artifact_sha256": "eb864c91c5fcfebf725ea3e683d538219108980be3f5cd3e2e3249581c314064",
+  "artifact_bytes": 1164257,
+  "vocab_size": 16384,
+  "byte_tokens": 256,
+  "bpe_merges": 15880,
+  "control_ids": 128,
+  "emoji_ids": 120,
+  "min_frequency": 2,
+  "limit_lines": null,
+  "corpus": {
+    "files": 119,
+    "lines": 1314229,
+    "characters": 80469124,
+    "bytes": 87699365,
+    "approx_tokens": 20117281
+  },
+  "training_seconds": 72.66,
+  "probe_round_trip": "8/8",
+  "probes": [
+    "The quick brown fox jumps over the lazy dog.",
+    "I can't believe it's already Friday.",
+    "email me at name@example.com or see https://example.com/a?b=1",
+    "\u201cWhere are we going?\u201d she asked \u2014 quietly\u2026",
+    "Caf\u00e9 na\u00efve r\u00e9sum\u00e9 \u2014 d\u00e9j\u00e0 vu.",
+    "\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645",
+    "\u65e5\u672c\u8a9e\u306e\u30c6\u30b9\u30c8",
+    "\ud83d\ude00\ud83d\udc4d\ud83c\udffd\u2764\ufe0f\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\ud83c\uddfa\ud83c\uddf8"
+  ],
+  "source_digest": "f7fd57f07f5bbe20d40224c7a40ed591e536f073bd498fbc8d68bfcf76f74002"
+}

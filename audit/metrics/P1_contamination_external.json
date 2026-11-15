@@ -1,0 +1,104 @@
+{
+  "schema": "zero_grammar.contamination_external/1",
+  "eval_sets": {
+    "gutenberg_held_out": 24959,
+    "real_gec_wi_jfleg": 140588
+  },
+  "datasets": {
+    "emoji": {
+      "rows": 4968,
+      "gutenberg": {
+        "checked_rows": 4968,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "real_gec": {
+        "checked_rows": 4968,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 140588,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      }
+    },
+    "learn": {
+      "rows": 16520,
+      "gutenberg": {
+        "checked_rows": 16520,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "real_gec": {
+        "checked_rows": 16520,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 140588,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      }
+    },
+    "synthetic_gec": {
+      "rows": 16059,
+      "gutenberg": {
+        "checked_rows": 16059,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "real_gec": {
+        "checked_rows": 16059,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 140588,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      }
+    },
+    "tone": {
+      "rows": 79926,
+      "gutenberg": {
+        "checked_rows": 79926,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "real_gec": {
+        "checked_rows": 79926,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 140588,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      }
+    },
+    "vibe": {
+      "rows": 16000,
+      "gutenberg": {
+        "checked_rows": 16000,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 24959,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      },
+      "real_gec": {
+        "checked_rows": 16000,
+        "flagged_rows": 0,
+        "flagged_rate": 0.0,
+        "eval_grams": 140588,
+        "rule": "13-word overlap against 15 % held-out Gutenberg books",
+        "sample_flagged": []
+      }
+    }
+  }
+}
