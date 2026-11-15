@@ -77,3 +77,4 @@ tmp/
 *.local
 audit/onnx_p2/
 data/train/
+data/train_sft/
