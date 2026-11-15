@@ -1,6 +1,6 @@
 {
   "schema": "zero_grammar.progress/1",
-  "updated": "2026-11-15T17:18:00+08:00",
+  "updated": "2026-11-15T21:40:00+08:00",
   "active_phase": "P3",
   "phases": {
     "P1": {
@@ -59,7 +59,8 @@
         "audit_commit": 0,
         "pipeline_smoke": 1,
         "sft_pipeline": 1,
-        "pretrain_running": 1
+        "pretrain_running": 1,
+        "hf_persistence": 1
       }
     }
   },
@@ -76,11 +77,12 @@
     },
     "pretrain_2b": {
       "label": "2B pre-train",
-      "status": "running",
+      "status": "paused",
       "heartbeat": "data/train/p3_heartbeat.json",
       "units": "steps",
       "total_units": 241600,
-      "started": "2026-11-15T17:47:00+08:00"
+      "started": "2026-11-15T18:43:00+08:00"
     }
-  }
+  },
+  "paused": true
 }

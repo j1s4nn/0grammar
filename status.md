@@ -7,10 +7,10 @@ human-readable summary and must never contradict it.
 
 | Field | Value |
 |---|---|
-| Active phase | P3 A100 training (2 / 12) |
+| Active phase | P3 paused (20.7% pre-train) |
 | Last completed | P2 architecture (10 / 10) |
 | Next phase | P3 A100 training |
-| Blocking action | A100 40GB capacity; retrying every 5 min |
+| Blocking action | owner paused; resume with `docs/RESUME.md` |
 | Repository | `j1s4nn/0grammar` (private), branches `main`, `dev`, `chore/bootstrap` |
 
 ## What exists today
