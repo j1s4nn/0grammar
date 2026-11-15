@@ -1,0 +1,66 @@
+# Threat model
+
+## 1. Assets
+
+| Asset | Why it matters |
+|---|---|
+| Selected text | potentially private: messages, email drafts, documents |
+| Clipboard contents | briefly holds user text during insert; other apps can read it |
+| Mistake ledger | behavioural profile, even though it stores no sentences |
+| Habit file | tone/topic tendencies |
+| Model artifacts | tampering could change output or exfiltrate via crafted inputs |
+
+## 2. Adversaries
+
+| Adversary | Capability |
+|---|---|
+| Malicious local app | reads clipboard, may expose a hostile accessibility tree |
+| Malware with user-level access | reads app data directory |
+| Network attacker | irrelevant unless a network path exists; none does |
+| Curious coworker | shoulder-surfs the floating card |
+| Supply chain | compromised dependency or model artifact |
+
+## 3. Trust boundaries
+
+1. **OS surface** (selection, clipboard, accessibility APIs) — untrusted input and untrusted peers.
+2. **App process** — trusted, least privilege, no network capability.
+3. **Data directory** — user-private, not encrypted at rest (documented limitation).
+4. **Model artifact** — untrusted until hash-verified.
+
+## 4. Threats and mitigations
+
+| ID | Threat | Mitigation | Residual |
+|---|---|---|---|
+| T1 | Clipboard race: another app reads the text during insert | clipboard hold ≤ 120 ms; snapshot and restore; prefer UIA/AX direct set over clipboard; warn in onboarding | Low. A clipboard monitor can still sample during the window |
+| T2 | Malicious accessibility tree returns hostile text or hangs | timeouts on every UIA/AX call (150 ms), size caps, no code execution from returned strings, process isolation | Low |
+| T3 | App reads more than the selection | only the selected range is queried; no document-wide pattern access; no keystroke hooks | Low, auditable in code review |
+| T4 | Ledger exfiltration | no raw text; only category ids, counts, timestamps, 8-byte hashes; 10 MB cap | Medium: behavioural metadata remains |
+| T5 | Model tampering | SHA-256 manifest, refuse to load on mismatch, bundled default | Low |
+| T6 | Dependency compromise | pinned lockfiles, Dependabot, `cargo audit`, minimal dependency surface | Medium (ecosystem-wide) |
+| T7 | Secrets in repository | `.gitignore`, pre-commit scanner, gitleaks CI, no secrets in code or notebooks | Low |
+| T8 | Shoulder surfing | card is compact and dismissible; no history in the card; blur option in Settings | Medium |
+| T9 | Elevation mismatch (target app runs elevated) | detect and refuse with an explanation; never silently fail | Low |
+| T10 | Denial of service via huge selection | 1,000-word cap, 256-token windows, memory ceiling, timeouts | Low |
+| T11 | Malicious model input (adversarial text) | closed candidate sets in FIX; verifier in VIBE; no code paths from text to shell | Low |
+| T12 | Update channel hijack | store-signed updates only in v1; no self-updater | Low |
+
+## 5. Permission design (optics matter)
+
+- Windows: UI Automation requires no prompt, but the app must not request more than `TextPattern`
+  and `ValuePattern`.
+- macOS: Accessibility permission is required and intrusive. The app explains exactly why, deep-links
+  to System Settings, and works in reduced mode (copy-only, no insert) if denied.
+- Android: no accessibility service is used; `ACTION_PROCESS_TEXT` needs no dangerous permission.
+- iOS: Share Extension only; no full-access keyboard, hence no network and no keystroke access.
+
+## 6. Data handling rules
+
+1. No network permission in the desktop manifest. Android has no `INTERNET` permission.
+2. No analytics SDK, no crash reporter that transmits content. Local crash logs are content-free.
+3. Logs never contain selected text, only lengths, task ids, timings, and error codes.
+4. The data directory is documented and user-openable; deleting it returns the app to a clean state.
+
+## 7. Out of scope for v1
+
+Encryption at rest, multi-user OS account isolation, enterprise policy management, and remote
+attestation. These are listed so nobody assumes protection that does not exist.

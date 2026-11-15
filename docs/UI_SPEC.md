@@ -1,0 +1,164 @@
+# UI specification
+
+This is a build contract, not a mood board. Every screen has states, copy, and acceptance criteria.
+
+## 1. Stack and shell
+
+Tauri v2, TypeScript, Tailwind. Single window for the desktop app; the floating card is a
+transparent, always-on-top window (360 × 132 compact, 420 × 360 expanded). Mobile has no floating
+window: entry is the OS text action (Android) or Share Extension (iOS).
+
+## 2. Trigger state machine (strict)
+
+```
+IDLE ──selection release, non-empty──► ARMED
+IDLE ──click / keypress / scroll / empty selection──► IDLE   (never ARMED)
+ARMED ──selection cleared or 4 s idle──► IDLE
+ARMED ──click trigger──► ACTION
+ACTION ──result / dismiss──► IDLE
+```
+
+Rules enforced in code and covered by tests:
+
+1. Selection length must be ≥ 1 visible grapheme after trimming; whitespace-only selections never
+   arm the trigger.
+2. Trigger appears only after the drag release event or a keyboard selection commit, never during
+   the drag.
+3. Clicking inside the selection, typing, scrolling, or switching windows without a selection never
+   arms it.
+4. The trigger is positioned 12 px right/below the selection end, clamped to the screen with an 8 px
+   margin; it follows the active monitor's DPI.
+5. Escape anywhere returns to `IDLE` and restores focus to the source app.
+
+Negative-path tests (all mandatory): click, double-click word, triple-click paragraph, ctrl+A in an
+empty field, scroll, hover, typing, right-click, drag with no movement, drag ending on the trigger,
+selection in an elevated window.
+
+## 3. Screens
+
+### 3.1 Floating card
+
+| Element | Behaviour |
+|---|---|
+| Header | product mark, `Refresh` icon, `×` close |
+| Diff body | word-level diff, colour roles in §5, original and corrected in the same reading position |
+| Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
+| Vibe pills | 6 pills; selected pill persists for the session |
+| Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
+| Toggles | emoji on/off, full form `Off/Smart/Always`, Smart Mode |
+| Secondary | `Learn` |
+| Footer | legend toggle, shortcut hint |
+
+States: `loading`, `result`, `abstain`, `error`, `model-missing`, `limit-exceeded`, `confirmed`.
+Skeleton appears within one frame; no layout shift when the result arrives.
+
+### 3.2 Diff rendering
+
+- Word-level, original order preserved; insertions inline, deletions struck and dimmed, never a
+  side-by-side column that forces eye jumps.
+- At most 3 lines in compact mode with a fade; expansion shows the full text.
+- Very long selections render windowed; the first window paints before the rest arrive.
+- Each changed span is addressable for keyboard review (`Tab` walks changes, `Shift+Tab` reverses).
+
+### 3.3 Vibe result
+
+Same diff view. The "Thinking · N ms" chip appears only while deliberation runs and disappears on
+result. If the verifier downgraded the result, a quiet note states the rung ("lighter edit applied").
+
+### 3.4 Learn drawer
+
+- One sentence, ≤15 words, large type, category colour rail on the left.
+- "You have made this mistake N times" with the trend (improving / steady / stuck).
+- "Practice this" re-runs LEARN on the stored pattern.
+- Never auto-opens. Only a click opens it.
+
+### 3.5 Insights
+
+- Top 5 mistake categories with counts, 30 / 90 / 365-day trend, colour rail.
+- Empty state explains how data accumulates, with a link to the privacy statement.
+- `Clear history` lives here, behind confirmation.
+
+### 3.6 Settings
+
+Model status (provider, artifact hash, memory), Smart Mode, full-form default, emoji default,
+shortcuts (with conflict detection), reduced motion, lean mode, data folder, privacy statement.
+
+### 3.7 Onboarding (3 steps)
+
+1. What it does, with the selection-only rule stated plainly.
+2. Deliberation and privacy disclosure (exact text in §4).
+3. Permissions: Accessibility/UIA where required, with a deep link and a plain-language reason.
+
+## 4. Copy strings (canonical)
+
+| Key | Text |
+|---|---|
+| `disclosure.deliberation` | Tone rewrites use a brief on-device deliberation (max 4 steps, about 10 ms). Everything runs locally. Nothing is uploaded. Nothing is generated unless you select text and press an action. |
+| `error.abstain` | No confident fix. |
+| `error.limit.fix` | Select up to 1,000 words. |
+| `error.limit.vibe` | Tone rewrite supports up to 200 words. |
+| `error.model_missing` | Model unavailable. Repair? |
+| `tense.conflict` | This text refers to a time that conflicts with the tense you chose. Switch anyway? |
+| `refresh.confirm` | Reset cache and habits? Your mistake history is kept unless you also clear it. |
+| `refresh.done` | Clean. |
+| `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
+
+Tone: plain, short, no exclamation marks, no marketing.
+
+## 5. Colour roles
+
+Colour carries meaning on the text itself, and is never the only signal.
+
+| Role | Visual | Non-colour redundancy |
+|---|---|---|
+| Error | red `#DC2626`, wavy underline | wavy underline, strikethrough for deletions |
+| Fix | green `#15803D`, medium weight | weight change, subtle pill background |
+| Protected | blue `#2563EB` | lock glyph on hover/focus |
+| Tense-shifted verb | violet `#7C3AED`, dotted underline | dotted underline |
+| Category rail | 6 Okabe–Ito-derived hues | rail icon + label |
+| Focus | 2 px outline, offset 2 px | visible in high-contrast mode |
+
+Contrast ≥ 4.5:1 in light and dark. Dark mode uses its own tuned values, never an inversion.
+Grayscale and deuteranopia snapshots are part of the visual test suite.
+
+## 6. Motion
+
+| Interaction | Duration | Easing |
+|---|---|---|
+| Trigger appear | 120 ms | `cubic-bezier(.2,.8,.2,1)`, scale .9 → 1 |
+| Card enter | 160 ms | same, translateY 8 → 0 |
+| Card exit | 120 ms | reverse |
+| Diff highlight | 140 ms | background fade |
+| Refresh confirmation | 300 ms | checkmark draw |
+| Drawer | 180 ms | height + opacity |
+
+Only `transform` and `opacity` animate. Layout-affecting properties never animate. Under
+`prefers-reduced-motion`, durations become 0 ms and the checkmark becomes a static icon.
+
+## 7. Shortcuts
+
+Defaults: `Ctrl/Cmd + Alt/Option + G` fix; `Ctrl/Cmd + Alt/Option + 1..6` vibes; `+L` learn;
+`+E` emoji; `Esc` dismiss; `Enter` apply. `Alt+Shift` is explicitly avoided because Windows uses it
+for input-language switching.
+
+Every accelerator is configurable, and registration failure (OS or app conflict) surfaces a visible
+warning with the conflicting chord named. No silent no-op shortcuts.
+
+## 8. Accessibility (target WCAG 2.2 AA)
+
+- Full keyboard operation, logical focus order, no focus traps, focus returns to the source app.
+- Screen-reader announcements: "3 corrections proposed. Press Enter to insert." Diff changes are
+  exposed as a list of edits, not as colour.
+- 200 % zoom without loss of function; text scales with OS settings.
+- Reduced motion honoured; high-contrast theme provided; no text in images.
+- Test matrix: NVDA + Firefox, Narrator + Edge, VoiceOver + Safari, TalkBack + Chrome.
+
+## 9. Acceptance criteria (per screen, mandatory)
+
+1. Every state in §3 has a rendering test.
+2. Every string in §4 appears exactly once in the bundle and is referenced by key.
+3. No screen has a layout shift after the first paint (CLS = 0 in the test harness).
+4. The card is operable end to end with keyboard only.
+5. Grayscale and deuteranopia renders keep all distinctions.
+6. The trigger never appears in any of the negative-path tests.
+7. Refresh, tense, and learn actions are reversible or explicitly confirmed.

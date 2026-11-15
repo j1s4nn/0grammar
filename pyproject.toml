@@ -1,0 +1,37 @@
+[project]
+name = "zero-grammar-training"
+version = "0.1.0"
+description = "Tokenizer, data, model, training, export and evaluation for 0grammar"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.6",
+  "tokenizers>=0.20",
+  "onnx>=1.17",
+  "onnxruntime>=1.20",
+  "numpy>=1.26",
+  "datasets>=3.0",
+  "huggingface-hub>=0.26",
+  "sentencepiece>=0.2",
+  "wandb>=0.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.7", "mypy>=1.11"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["training"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["training/tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

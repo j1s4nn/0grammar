@@ -1,21 +1,35 @@
 #!/bin/sh
-# 0grammar pre-commit secret scan.
-# Blocks commits that introduce credential-shaped strings.
+# 0grammar pre-commit guard: secret-shaped strings, secret files, oversized blobs.
 set -eu
 
 PATTERNS='ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC|DSA|PRIVATE)'
+MAX_BYTES=5242880
 
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+# 1. Credential-shaped strings in added lines.
 if git diff --cached -U0 -- . ':(exclude).githooks/*' \
   | grep -E '^\+' \
+  | grep -v '^+++' \
   | grep -Eq "$PATTERNS"; then
   echo "secret-scan: blocked — credential-shaped string in staged changes" >&2
-  echo "Remove it, or rotate the key and use an environment variable." >&2
+  echo "Remove it, or rotate the value and load it from the environment at runtime." >&2
   exit 1
 fi
 
-if git diff --cached --name-only | grep -Eq '(^|/)\.env($|\.)|\.jsonc$|secrets/'; then
+# 2. Files that must never be committed.
+if printf '%s\n' "$staged" | grep -Eq '(^|/)\.env($|\.)|\.jsonc$|(^|/)secrets/'; then
   echo "secret-scan: blocked — secret-bearing file staged" >&2
   exit 1
 fi
+
+# 3. Oversized blobs (models, datasets, accidental binaries).
+for f in $staged; do
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    echo "size-check: blocked — $f is $size bytes (limit $MAX_BYTES)" >&2
+    exit 1
+  fi
+done
 
 exit 0
