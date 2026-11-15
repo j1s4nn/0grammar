@@ -19,6 +19,7 @@ class TrainConfig:
     weight_decay: float = 0.1
     warmup_steps: int = 2_000
     max_steps: int = 200_000
+    max_hours: float = 18.0
     checkpoint_every: int = 500
     milestone_every: int = 5_000
     log_every: int = 10

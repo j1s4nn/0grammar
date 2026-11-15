@@ -59,7 +59,7 @@ def run(config: TrainConfig) -> dict[str, object]:
     last_loss = float("nan")
     optimizer.zero_grad(set_to_none=True)
 
-    while step < config.max_steps:
+    while step < config.max_steps and (time.time() - started) < config.max_hours * 3600:
         micro: list = []
         for _ in range(config.grad_accum):
             batch = batcher.batch()
