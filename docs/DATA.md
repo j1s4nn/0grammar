@@ -1,28 +1,29 @@
-# Data
+﻿# Data
 
-## 1. The licensing problem, stated first
+## 1. The licensing question, stated first
 
-Most public GEC corpora are **research-only or non-commercial**. W&I+LOCNESS, FCE, NUCLE, Lang-8 and
-JFLEG all carry restrictions that would block a commercial release. Treating them as freely usable
-would create a legal problem discovered at launch, after the model was trained.
+0grammar is **free and non-commercial**: no price, no ads, no paid tier, no company. That changes the
+licence analysis in a useful way — non-commercial corpora become usable with attribution, and
+share-alike terms can be honoured by licensing the model and data cards under the same terms.
 
-Rule: **no corpus enters the shipping mixture until its licence has a recorded commercial-use
-grant.** The table below is therefore a licence register as much as a data plan.
+It does **not** make every corpus fair game. "Research-only" is not the same as "free app". Each
+source is recorded with its exact terms, its attribution string, and the clause that permits this
+use. Anything that cannot be justified stays out.
 
 ## 2. Corpus register
 
-| Corpus | Task | Size | Licence status (verify in P1) | Shipping use |
+| Corpus | Task | Size | Licence status | Use |
 |---|---|---|---|---|
-| W&I+LOCNESS | GEC | ~34k train | CC BY-NC-SA 4.0 (non-commercial) | **dev only** unless a commercial grant is obtained |
-| FCE | GEC | ~28k | Cambridge, research | **dev only** |
-| NUCLE | GEC | ~57k | NUS, research | excluded |
-| Lang-8 | GEC | ~1.0 M | research | excluded |
-| JFLEG | fluency | ~1.5k | CC BY-NC-SA | **eval only** |
-| CoNLL-2014 test | benchmark | 1,312 | eval only | **eval only, never trained on** |
-| BEA-2019 dev | benchmark | 4.4k | eval | **eval only** |
-| C4 sample | pre-train | 1.5 B tokens | Common Crawl ToU review | pending review |
+| W&I+LOCNESS | GEC | ~34k train | CC BY-NC-SA 4.0 | usable: free, non-commercial, attributed, share-alike |
+| FCE | GEC | ~28k | Cambridge research terms | usable with citation; no redistribution of raw text |
+| NUCLE | GEC | ~57k | NUS research terms | usable with citation; no redistribution of raw text |
+| Lang-8 | GEC | ~1.0 M | research terms | usable with citation for a free tool |
+| JFLEG | fluency | ~1.5k | CC BY-NC-SA | eval only |
+| CoNLL-2014 test | benchmark | 1,312 | eval only | eval only, never trained on |
+| BEA-2019 dev | benchmark | 4.4k | eval | eval only |
+| C4 sample | pre-train | 1.5 B tokens | Common Crawl ToU | review before use |
 | Wikipedia dump | pre-train | 0.5 B tokens | CC BY-SA | attribution in notices |
-| Synthetic GEC | GEC | 2.5 M pairs | generated | **primary shipping source** |
+| Synthetic GEC | GEC | 2.5 M pairs | generated | primary shipping source |
 | Synthetic VIBE | tone | 800k | generated | shipping |
 | Synthetic EMOJI | emoji placement | 300k | generated | shipping |
 | Synthetic LEARN | tips | 250k | generated | shipping |
@@ -30,12 +31,9 @@ grant.** The table below is therefore a licence register as much as a data plan.
 | Synthetic TONE | 20 status-tone rewrites | 80k | generated | shipping |
 | Phrase bank | idioms, proverbs, phrasal verbs, collocations, connectives | 800 entries | original curation; proverbs public domain, definitions written in-house | shipping |
 | Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
-| Quran pack (Arabic) | Uthmani text | 6,236 verses | Tanzil.net, CC BY 3.0 — verify in P1 | shipping, attributed |
-| Quran translation | English | 6,236 verses | Pickthall 1930, public domain | shipping, attributed |
 
-If P1 concludes that no licensed human GEC corpus is available for shipping, the model ships on
-synthetic data plus evaluation on research benchmarks. That is a legitimate, defensible position:
-benchmarks are for measuring, not for training.
+If P1 concludes that a corpus cannot be justified even for free distribution, it stays out. The
+model ships on synthetic data plus whatever real corpora clear the register.
 
 ## 3. Synthetic generation
 
@@ -88,17 +86,6 @@ against three absolute exclusions: minors, non-consent, and coercion. No scraped
 used, so there is no licence or victim-consent problem to inherit. The eval split for `Naughty` is
 reviewed twice — once for tone, once for safety — and a single policy violation blocks the release.
 
-**3.11 Quran pack.** 114 surahs, 6,236 verses. Arabic from Tanzil.net (CC BY 3.0, attribution shown
-in-app; verify the current terms at P1). English default is Pickthall (1930, public domain in most
-jurisdictions). Modern translations such as Sahih International or Abdel Haleem are copyrighted and
-are **never bundled**; the app may import a file the user has rights to. Every verse is stored with
-a checksum, the pack is Ed25519-signed, and a build-time test compares all 6,236 verses against the
-source hash. Hadith is out of scope for v1: authenticity grading and translation rights deserve
-their own review.
-
-Both banks are shipped offline and versioned with the app; there is no live fetch, so a stale bank
-is visible and honest rather than silently wrong.
-
 ## 4. Splits and contamination
 
 | Split | Purpose | Rule |
@@ -141,3 +128,4 @@ scripts plus seeds. Only scripts, cards, manifests, and hashes are versioned.
 5. No research-only corpus appears in the shipping mixture.
 6. The phrase bank and slang lexicon each pass a curation review: no copied definitions, every entry
    has a register and (for slang) an offensiveness score, and no entry is older than its review date.
+

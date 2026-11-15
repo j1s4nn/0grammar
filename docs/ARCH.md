@@ -1,4 +1,4 @@
-# Architecture
+﻿# Architecture
 
 ## 1. Shape of the system
 
@@ -8,7 +8,7 @@
 └──────────────▲─────────────────────────────────────▲───────────────────┘
                │ typed IPC (batched, ≤1 ms)          │ events
 ┌──────────────┴─────────────────────────────────────┴───────────────────┐
-│ crates/zero_grammar_core — one implementation, five platforms          │
+│ crates/zero_grammar_core — one implementation, three v1 platforms (Android, iOS, Windows)          │
 │  spec/        token ids, taxonomy, config parsing                      │
 │  tokenizer/   BPE + canonicalisation + special tokens                  │
 │  engine/fix/  encoder pass → heads → candidate solver → verifier        │
@@ -166,18 +166,9 @@ logged; the UI shows which rung produced the result.
 - Outside adult mode, FIX still corrects adult text normally and **preserves profanity** rather than
   censoring it. Moralising is a correctness bug.
 
-**4.8 Islamic tone and the Muslim library.** Two separate things that must not be confused:
-
-- **Tone** (`<VIBE:ISLAMIC>`, id 67) is style only: respectful, warm, no slang, no emoji by default,
-  verse spans locked, adult mode mutually exclusive. It styles the user's own sentence and never
-  produces scripture or rulings.
-- **Library** (`docs/MUSLIM.md`) is a signed retrieval pack: 114 surahs, 6,236 verses with Arabic and
-  English, plus Basics, Living, History, Contributions and a Glossary. The model has no role inside
-  it. Verse blocks are read-only, checksummed per verse, and verified character-for-character in the
-  build.
-
-The reason is not modesty, it is risk: generative recall of scripture is the one place where
-"usually correct" is worthless. Retrieval is exact, instant, and auditable.
+**4.8 Islamic tone.** `<VIBE:ISLAMIC>` (id 51) is style only: respectful, warm, no slang, no emoji by
+default, never mock-heroic, never flirtatious. It styles the user's own sentence and never produces
+scripture or rulings. It is never combined with `Naughty`.
 
 **4.9 Brand surface.** The About block and the creator row are deterministic UI over
 `assets/brand.json`: zero parameters, zero training, sub-millisecond lookup, and no ability to touch
@@ -211,9 +202,9 @@ arena.
 | Platform | Trigger | Editable signal | Insert mechanism |
 |---|---|---|---|
 | Windows | low-level mouse hook + UIA | `ValuePattern.IsReadOnly`, `TextPattern` | UIA `SetValue` / clipboard paste |
-| macOS | AX selection | `AXTextArea` settable attribute | AX set value / `CGEvent` paste |
-| Linux X11 | `PRIMARY` owner | AT-SPI editable state | clipboard paste |
-| Linux Wayland | portal / global shortcut only | best effort | clipboard paste |
+| macOS (post-v1) | AX selection | `AXTextArea` settable attribute | AX set value / `CGEvent` paste |
+| Linux X11 (post-v1) | `PRIMARY` owner | AT-SPI editable state | clipboard paste |
+| Linux Wayland (post-v1) | portal / global shortcut only | best effort | clipboard paste |
 | Android | `ACTION_PROCESS_TEXT` | `EXTRA_PROCESS_TEXT_READONLY` | return replacement text |
 | iOS | Share Extension | extension context | return replacement text |
 
@@ -242,3 +233,5 @@ Every step is observable in logs and reflected in the UI (no silent quality loss
 | Corrupt ledger | quarantined to `mistakes.db.corrupt`, fresh schema, user notified |
 | Selection target disappeared | action aborts, clipboard restored |
 | Disk full | ledger writes fail closed; corrections still work |
+
+

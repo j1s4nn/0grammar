@@ -139,12 +139,23 @@ time, which is the only reason to do it.
    which one wins and remembers the answer for the session.
 5. Every chip has a one-line voice description on hover/focus.
 
-### 7.1 Adult mode
+### 7.1 Adult language and the Naughty tone
 
-Opt-in, 18+, off by default. Suggestive, not explicit. Hard refusal on any reference to minors,
-non-consent, coercion, or incest, with no partial output. Never recommended. Suppressed in
-professional and sensitive contexts. Mutually exclusive with the Muslim library and the Islamic
-register.
+Adult vocabulary is **handled by default, everywhere**. If someone writes to a partner or a friend
+group about their body, their relationship, or their night, FIX corrects the grammar like any other
+text. It does not refuse, censor, flag, or moralise. A writing tool that goes quiet when the topic
+gets human is a broken writing tool.
+
+`Naughty` is a tone, not a filter. When the text already carries adult or flirty language, it makes
+the phrasing more playful and flirtatious. It does not inject new explicit content, and it never
+invents sexual material the user did not write.
+
+Hard limits, narrow and absolute: any reference to minors, non-consent, coercion, or incest disables
+the tone and the rewrite refuses with no partial output. Everything else is fair game.
+
+`Naughty` sits under `More`, is never auto-recommended, and is never combined with the Islamic
+register or a professional context. There is no age gate on grammar correction; a one-time note
+explains what the tone does.
 
 ### 7.2 Islamic register
 

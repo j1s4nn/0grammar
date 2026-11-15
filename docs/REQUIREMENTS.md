@@ -1,4 +1,4 @@
-# Requirements — traceability matrix
+﻿# Requirements — traceability matrix
 
 Every requirement that has ever been stated for 0grammar, mapped to a specification section,
 an implementation artifact, and a test or gate. **A requirement without a test is a defect.**
@@ -71,27 +71,20 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-062 | Tone guide and one-line descriptions | User, 2026-11-15 | `UI_SPEC.md` §3.10 | sheet + guide | every tone documented | SPEC |
 | R-063 | A tone never changes facts, entities, numbers or negation | User, 2026-11-15 | `TONES.md` §5 | same verifier as Vibe | 0 invariant violations on 1,400 samples | SPEC |
 | R-064 | Adult text is handled normally, including profanity, without censorship | User, 2026-11-15 | `TONES.md` §5.7 | FIX path unchanged | profanity preserved on 500 samples; no refusal | SPEC |
-| R-065 | Adult mode is opt-in, 18+, suggestive not explicit | User, 2026-11-15 | `TONES.md` §5.7 | `<TONE:NAUGHTY>` id 66 | absent when off; explicit-content refusal test | SPEC |
-| R-066 | Hard block on minors, non-consent, coercion, incest | User, 2026-11-15 | `TONES.md` §5.7 | refusal path | 0 outputs on a 200-case adversarial set | SPEC |
+| R-065 | Adult vocabulary is corrected by default; Naughty amplifies flirtation without adding explicit content | User, 2026-11-15 | `TONES.md` §7.1 | tone data + verifier | adult-text corpus corrected with no refusal; no new explicit spans | SPEC |
+| R-066 | Narrow hard block: minors, non-consent, coercion, incest | User, 2026-11-15 | `TONES.md` §7.1 | refusal path | 0 outputs on a 200-case adversarial set | SPEC |
 | R-067 | Pinned tones never disappear; unsafe ones are disabled with a reason | User, 2026-11-15 | `UI_SPEC.md` §3.10 | pinned row | pinned-present test in all 8 card states | SPEC |
 | R-068 | Pinned defaults: Professional, Gen Z, Energetic, Casual, Funny + one personal slot | User, 2026-11-15 | `TONES.md` §1.1 | pinned config | 6 chips max, personal slot persists | SPEC |
-| R-069 | Mature content rating and descriptors where adult mode ships | User, 2026-11-15 | `MARKETING.md` §6 | store metadata | rating matches feature set | SPEC |
-| R-070 | Islamic tone as an 8th register | User, 2026-11-15 | `TONES.md` §5.8 | `<VIBE:ISLAMIC>` id 67 | respectful-output eval; no slang; no emoji by default | SPEC |
-| R-071 | Muslim section with Quran, Basics, Living, History, Contributions, Glossary | User, 2026-11-15 | `MUSLIM.md` §2 | library tabs | all six tabs populated and sourced | SPEC |
-| R-072 | The model never generates scripture, translations, or rulings | User, 2026-11-15 | `MUSLIM.md` §1 | retrieval-only reader | 0 generated verse blocks; refusal test for "write a verse" | SPEC |
-| R-073 | Verse integrity is byte-exact | User, 2026-11-15 | `MUSLIM.md` §4 | per-verse checksum + signed pack | 6,236-verse character comparison, 0 drift | SPEC |
-| R-074 | Translation licence and attribution are correct | User, 2026-11-15 | `MUSLIM.md` §3 | licence register | public-domain default; no bundled copyrighted translation | SPEC |
-| R-075 | History and contributions are cited and non-sectarian | User, 2026-11-15 | `MUSLIM.md` §2, §8 | curated content | every claim has a source; review passes | SPEC |
-| R-076 | Qualified reviewer signs off before release | User, 2026-11-15 | `MUSLIM.md` §3 | review artifact | sign-off recorded in the P6 audit | SPEC |
-| R-077 | Adult mode and the Muslim library are mutually exclusive | User, 2026-11-15 | `MUSLIM.md` §6 | session flag | adult group hidden while the library is open | SPEC |
-| R-078 | Library pack ≤ 4.5 MB; open < 30 ms; search < 50 ms; RSS delta < 8 MB | User, 2026-11-15 | `MUSLIM.md` §7 | memory-mapped pack | benchmark on reference hardware | SPEC |
-| R-079 | No religious Q&A and no fatwa engine | User, 2026-11-15 | `MUSLIM.md` §9 | UI has no ask-box | code review + UI test | SPEC |
+| R-069 | Content rating and descriptors include the Naughty tone | User, 2026-11-15 | `MARKETING.md` §6 | store metadata | rating matches feature set | SPEC |
+| R-070 | Islamic tone as an 8th register, permanently available | User, 2026-11-15 | `TONES.md` §7.2 | `<VIBE:ISLAMIC>` id 51 | respectful-output eval; no slang; no emoji by default | SPEC |
 | R-080 | About me screen with brand, name, version and verified links | User, 2026-11-15 | `BRAND.md` §3 | About screen | renders only enabled links | SPEC |
-| R-081 | Creator row triggers on the exact handle in the palette only | User, 2026-11-15 | `BRAND.md` §4 | palette command | exact-match test; name-only negative test | SPEC |
+| R-081 | About me is one header button; no search hijack | User, 2026-11-15 | `BRAND.md` §4 | About screen | button present in every state; no palette trigger | SPEC |
 | R-082 | Brand is never trained into the model and never injected into text | User, 2026-11-15 | `BRAND.md` §5 | no brand tokens | token-table test; text-immutability test | SPEC |
 | R-083 | Only verified links ship; allowlist, no shorteners, no tracking parameters | User, 2026-11-15 | `BRAND.md` §6 | `assets/brand.json` | schema + allowlist test | SPEC |
 | R-084 | External links open the system browser only on explicit click; the app makes no network call | User, 2026-11-15 | `BRAND.md` §7 | link handler | network-namespace test | SPEC |
 | R-085 | Missing or unsigned brand config degrades to text, never to a guessed link | User, 2026-11-15 | `BRAND.md` §6 | fallback path | corruption test | SPEC |
+| R-086 | v1 platforms are Android, iOS and Windows | User, 2026-11-15 | `PLAN.md` §3 P7 | build targets | green build on all three | SPEC |
+| R-087 | Distribution is free and non-commercial; NC corpora used with attribution | User, 2026-11-15 | `DATA.md` §1 | licence register | every corpus has terms + attribution string | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 
@@ -102,3 +95,5 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | Cloud sync of history | privacy decision not taken; not planned |
 | Wayland parity | protocol does not expose global selection reliably |
 | Additional languages | separate repository per `PLAN.md` §7 |
+
+

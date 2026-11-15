@@ -1,4 +1,4 @@
-# Security
+﻿# Security
 
 Security here is mostly subtraction: no network, no telemetry, no keystrokes, no raw text, no
 elevation. What remains is protected with signing, auditing and hardening.
@@ -35,7 +35,6 @@ Reproducible builds: pinned toolchain (`rust-toolchain.toml`), locked dependenci
   is itself signature-verified.
 - The phrase bank and slang lexicon are covered by the same manifest, so a tampered bank cannot
   smuggle text into the UI.
-- The Quran pack is signed and immutable. Verse text is never regenerated, never edited, and never
   passed through the model; a manifest mismatch closes the reader instead of showing altered
   scripture.
 
@@ -108,3 +107,4 @@ are asked not to attach user text.
 - [ ] Secret scan clean on the release tag
 - [ ] No debug symbols, no dev tools, no test keys in the bundle
 - [ ] Store listings and privacy labels match actual behaviour
+

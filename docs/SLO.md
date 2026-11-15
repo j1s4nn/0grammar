@@ -1,4 +1,4 @@
-# Service level objectives and measurement method
+﻿# Service level objectives and measurement method
 
 Every number here is labelled **measured**, **modeled**, or **assumed**. A modeled number is a
 commitment to measure, not a result. Publishing the label prevents the earlier mistake of quoting
@@ -59,8 +59,6 @@ Labelled **modeled** until P4 measures them; P4 rewrites this table with measure
 | VIBE Gen Z | same path as VIBE | 350 / 600 ms | 900 ms |
 | TONE selection | 20-vector context ranking, no extra decode | 0.1 ms added | 0.2 ms added |
 | Creator row | exact handle match over a 6-entry JSON | < 1 ms | < 1 ms |
-| Muslim reader: open surah | memory-mapped pack, no inference | < 30 ms | < 80 ms |
-| Muslim reader: full-text search | local index over 6,236 verses | < 50 ms | < 120 ms |
 | PHRASE | reuses the FIX encoder pass | 30 / 60 ms | 100 ms |
 | TENSE | re-render of a shown fix | 60 / 100 ms | 150 ms |
 | LEARN | ≤16 generated tokens | 120 / 200 ms | 300 ms |
@@ -129,3 +127,4 @@ sample size.
 
 Battery life, thermal behaviour under sustained load, and GPU-provider latency are out of scope for
 v1 targets. GPU is an optimisation, never a requirement: every SLO must pass on CPU alone.
+

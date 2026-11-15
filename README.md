@@ -1,11 +1,11 @@
-# 0grammar
+﻿# 0grammar
 
 **Grammar and tone fixes in about 25 milliseconds, entirely on your device.**
 No cloud, no account, no subscription, no telemetry. 56 MB. Works with the network off.
 
 [![CI](https://github.com/j1s4nn/0grammar/actions/workflows/ci.yml/badge.svg)](https://github.com/j1s4nn/0grammar/actions/workflows/ci.yml)
 [![Security](https://github.com/j1s4nn/0grammar/actions/workflows/security.yml/badge.svg)](https://github.com/j1s4nn/0grammar/actions/workflows/security.yml)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-2b2b2b)
+![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Windows-2b2b2b)
 ![Model](https://img.shields.io/badge/model-50M%20INT8-2b2b2b)
 ![Bundle](https://img.shields.io/badge/bundle-56%20MB-2b2b2b)
 
@@ -37,7 +37,6 @@ Select text in any app, click the trigger, choose an action:
 | **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
-| **Muslim** | a verified offline library: Quran in Arabic and English, Basics, Living, History, Contributions, Glossary |
 
 ## Performance targets
 
@@ -91,8 +90,7 @@ selection -> trigger -> encoder (8L, 512d, INT8) -> edit tags + closed candidate
 
 ## Install
 
-Not yet. P8 produces signed installers for Windows (MSI), macOS (DMG, notarised), Linux
-(AppImage/deb), Android (AAB) and iOS (IPA).
+Not yet. P8 produces a Windows MSI, an Android AAB and an iOS IPA.
 
 ## FAQ
 
@@ -127,7 +125,6 @@ Extension; there is no iOS keyboard extension in v1.
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
 | [`docs/TONES.md`](docs/TONES.md) | 20 status tones, style profiles, context gates |
 | [`docs/BRAND.md`](docs/BRAND.md) | creator block, verified links, why branding is never trained |
-| [`docs/MUSLIM.md`](docs/MUSLIM.md) | Quran library, licensing, verse integrity, Islamic tone |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | 17 threats with mitigations |
 | [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | HF and Kaggle release process |
@@ -157,3 +154,4 @@ rather than guessed.
 ## Licence
 
 Proprietary. See [`LICENSE`](LICENSE).
+

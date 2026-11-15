@@ -1,14 +1,21 @@
-Copyright (c) 2026 j1s4nn. All rights reserved.
+Copyright (c) 2026 j1s4nn (Md Jisan Hossen). All rights reserved.
 
-This software and its model artifacts, documentation and training code are proprietary.
-No permission is granted to use, copy, modify, merge, publish, distribute, sublicense or
-sell copies of this software without prior written permission from the copyright holder.
+0grammar is free to use. It is not sold, licensed for a fee, or offered as a paid service.
 
-THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
-INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES
-OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
-OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+You may:
+- use the application and model for personal, educational and other non-commercial purposes;
+- share the unmodified installer or APK with attribution to j1s4nn;
+- read the source and learn from it.
 
-Third-party components keep their own licences; see THIRD_PARTY_NOTICES.md (added in P7).
-Third-party training corpora are not distributed with this repository.
+You may not:
+- sell the software, bundle it into a paid product, or offer it behind a paywall;
+- redistribute modified model weights without attribution and without the same terms;
+- remove attribution to the author.
+
+This software is provided "as is", without warranty of any kind, express or implied, including
+merchantability, fitness for a particular purpose and noninfringement. In no event shall the author
+be liable for any claim, damages or other liability arising from the use of the software.
+
+Training data and third-party components keep their own licences. Non-commercial corpora are used
+with attribution, and the model is distributed under the same non-commercial terms. See
+`docs/DATA.md` for the register and `THIRD_PARTY_NOTICES.md` (added in P8) for attributions.

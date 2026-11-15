@@ -1,4 +1,4 @@
-# Marketing, SEO and launch assets
+﻿# Marketing, SEO and launch assets
 
 The product wins on three words: **offline, instant, private**. Every asset says one of them, with a
 number attached. No claim appears here that is not measured in `docs/SLO.md` or guaranteed in
@@ -22,7 +22,7 @@ write your essay.
 
 ### Repository description (≤350 characters)
 
-> Offline grammar, spelling and tone checker that runs in ~25 ms on your device. 50M-parameter model, 56 MB, no cloud, no account, no telemetry. Windows, macOS, Linux, Android, iOS. Rust + ONNX.
+> Offline grammar, spelling and tone checker that runs in ~25 ms on your device. 50M-parameter model, 56 MB, no cloud, no account, no telemetry. Android, iOS, Windows. Rust + ONNX.
 
 ### Topics
 
@@ -62,7 +62,7 @@ reviews.
 | Generator | `scripts/render_social_preview.ps1` (reproducible, no external assets) |
 | Headline | "Grammar fixes in 25 ms." |
 | Subhead | "100% offline. Nothing leaves your device." |
-| Chips | `Offline` · `25 ms` · `56 MB` · `5 platforms` |
+| Chips | `Offline` · `25 ms` · `56 MB` · `3 platforms` |
 | Visual | a dark glass card with a real red→green correction and an `Insert` button |
 | Contrast | white on `#0B1020`–`#1B1F3B` gradient, all text ≥ 7:1 |
 | Legibility | headline readable at 320 px wide |
@@ -108,7 +108,7 @@ choose, one per sentence." · "See the mistakes you repeat." · "Works with the 
 | "56 MB" | the signed bundle size |
 | "offline" | A1 test passing |
 | "zero harmful edits" | the published gate with its confidence bound |
-| "5 platforms" | a green build for each |
+| "3 platforms" | a green build for each |
 
 If a measurement regresses, the asset changes. Marketing does not get to keep a number the build no
 longer produces.
@@ -123,3 +123,4 @@ longer produces.
 - [ ] Benchmarks reproduced on a clean machine
 - [ ] Support address and security contact live
 - [ ] Launch post written: problem, demo, numbers, limits, link
+

@@ -1,4 +1,4 @@
-# Brand and creator
+﻿# Brand and creator
 
 ## 1. Identity
 
@@ -41,30 +41,18 @@ entries, so an unconfirmed profile cannot leak into a release.
 
 Nothing is injected into the user's text. Not once, not ever.
 
-## 4. Creator card — how the trigger actually works
+## 4. About me button
 
-The request was: if someone searches or types `jisan` or `j1s4nn`, suggest the profile. The
-implementation that is safe and useful:
+One button, in the header and in Settings. It opens one screen:
 
-```
-trigger:  exact, case-insensitive match of "j1s4nn" or "@j1s4nn"
-where:    the in-app command palette and the About search only
-result:   one "Creator — j1s4nn" row with a link to the profile hub
-never:    inside the writing card, the diff, the ledger, or any message text
-```
+- brand mark and the handle j1s4nn;
+- the name, Md Jisan Hossen, once;
+- one line about the product;
+- the verified links, each opening the system browser on an explicit click;
+- version and licence line.
 
-Why the exact handle and not the name:
-
-- "Jisan" is a common given name in Bangladesh and elsewhere. Auto-linking a name to one person is
-  wrong for every other Jisan, and it is exactly the kind of feature people call spam.
-- A handle is unambiguous and self-identifying.
-
-Why the command palette and not the text:
-
-- A suggestion that appears in the editor is indistinguishable from the product editing your message.
-  The contract says the product never adds content you did not write.
-- The card is for writing. The palette is for navigation. Keeping them separate keeps both honest.
-
+No palette trigger, no search interception, no suggestions inside the editor. The simplest version
+is also the least intrusive one, and it cannot be mistaken for the product editing your text.
 ## 5. Why the model is not trained on this
 
 The request mentioned training the brand into the model. It is deliberately not done, for four
@@ -96,3 +84,4 @@ disabled in Settings, and cannot hallucinate.
 Clicking a profile link leaves the app and opens a browser. That is the only network action the
 product can cause, and it is always user-initiated. The editor itself never touches the network,
 which is the point of the product and the reason this section exists in the documentation at all.
+
