@@ -9,7 +9,7 @@ No cloud, no account, no subscription, no telemetry. 56 MB. Works with the netwo
 ![Model](https://img.shields.io/badge/model-50M%20INT8-2b2b2b)
 ![Bundle](https://img.shields.io/badge/bundle-56%20MB-2b2b2b)
 
-> **Status: pre-release.** P0 (bootstrap) is complete; P1 (tokenizer and data) has not started.
+> **Status: pre-release.** P0 (bootstrap) is complete; P1 (tokenizer and data) is in progress at 15 / 16 TODOs, blocked on the 2 B-token ablation run.
 > Nothing here is installable yet. Benchmarks below are engineering targets, labeled as such.
 
 ---

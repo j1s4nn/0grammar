@@ -1,0 +1,19 @@
+{
+  "schema": "zero_grammar.slang_review/1",
+  "reviewed": "2026-11-15",
+  "reviewer": "0grammar editorial pass (assistant); independent native-speaker sign-off not claimed",
+  "entries": 400,
+  "checks": [
+    "unique term",
+    "1-3 senses",
+    "meaning 1-8 words",
+    "example uses the term",
+    "review due after 2026-11-15",
+    "offensiveness < 2 iff suggestion-eligible",
+    "retired terms have no half-life",
+    "LEARN explanation at most 15 words"
+  ],
+  "issues": [],
+  "pass": true,
+  "residual": "Senses remain an initial curation. A native-speaker panel must still read all 400 entries before P3; this report cannot substitute for that panel."
+}

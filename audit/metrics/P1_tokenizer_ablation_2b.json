@@ -1,0 +1,64 @@
+{
+  "schema": "zero_grammar.tokenizer_ablation_2b/1",
+  "corpus": {
+    "source": "Wikipedia 20231101.en",
+    "licence": "CC BY-SA 4.0",
+    "train_shards": "0..20",
+    "eval_shard": 21,
+    "trained_words": 1522639951,
+    "estimated_model_tokens": 1979431936,
+    "training_seconds": 691.07,
+    "manifest": "data/raw/wikipedia/manifest.json"
+  },
+  "method": {
+    "base_24k_training": "one pass over ~2 B tokens, raw documents",
+    "derivation": "12k/16k are merge-prefix truncations of the 24k model",
+    "eval": "30 MB held-out Wikipedia shard 21",
+    "unigram_alpha": 0.1
+  },
+  "results": [
+    {
+      "vocab_size": 12288,
+      "byte_tokens": 256,
+      "bpe_merges": 11784,
+      "eval_sentences": 255766,
+      "eval_bytes": 30000316,
+      "eval_tokens": 7699543,
+      "bytes_per_token": 3.8964,
+      "unigram_bits_per_token": 11.0399,
+      "unigram_bpb": 2.8334,
+      "tokens_per_sentence": 30.104,
+      "build_seconds": 59.82
+    },
+    {
+      "vocab_size": 16384,
+      "byte_tokens": 256,
+      "bpe_merges": 15880,
+      "eval_sentences": 255766,
+      "eval_bytes": 30000316,
+      "eval_tokens": 7374222,
+      "bytes_per_token": 4.0683,
+      "unigram_bits_per_token": 11.222,
+      "unigram_bpb": 2.7584,
+      "tokens_per_sentence": 28.832,
+      "build_seconds": 69.31
+    },
+    {
+      "vocab_size": 24576,
+      "byte_tokens": 256,
+      "bpe_merges": 24072,
+      "eval_sentences": 255766,
+      "eval_bytes": 30000316,
+      "eval_tokens": 7006242,
+      "bytes_per_token": 4.2819,
+      "unigram_bits_per_token": 11.4319,
+      "unigram_bpb": 2.6698,
+      "tokens_per_sentence": 27.393,
+      "build_seconds": 69.16
+    }
+  ],
+  "best_by_unigram_bpb": 24576,
+  "selected_shipping_vocab": 16384,
+  "selected_reason": "frozen ONNX contract; the 24k advantage in bpb must be weighed against 40% more embedding rows and logits within the 90 MB core budget",
+  "base_sha256": "fcf88027f84a23fa8758c460e9b6d498a41f8764a2fb15983602babac7ae778c"
+}

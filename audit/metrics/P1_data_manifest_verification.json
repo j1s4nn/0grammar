@@ -1,0 +1,68 @@
+{
+  "schema": "zero_grammar.data_manifest_verification/1",
+  "manifest": "data/manifest.json",
+  "datasets": 6,
+  "pass": true,
+  "results": [
+    {
+      "name": "synthetic_gec",
+      "rows": 16059,
+      "expected_sha256": "272719c728df6315aa939daf2d8db8d80d5b12370e22aea21e02f4f91c41b575",
+      "actual_sha256": "272719c728df6315aa939daf2d8db8d80d5b12370e22aea21e02f4f91c41b575",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    },
+    {
+      "name": "vibe",
+      "rows": 16000,
+      "expected_sha256": "446ed128f53c15ea5d8994373170d6166219a902aff3594f0bb0a1d6f0b7457f",
+      "actual_sha256": "446ed128f53c15ea5d8994373170d6166219a902aff3594f0bb0a1d6f0b7457f",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    },
+    {
+      "name": "tone",
+      "rows": 79926,
+      "expected_sha256": "b85b206559589cd2ffca3aa5ed458afb79676d59ebdcaed8eb2807063113cfd6",
+      "actual_sha256": "b85b206559589cd2ffca3aa5ed458afb79676d59ebdcaed8eb2807063113cfd6",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    },
+    {
+      "name": "emoji",
+      "rows": 4968,
+      "expected_sha256": "3af8a01ad4dd71cccc61b30917f58c2e4f61a2e5e6e50aa925680ae520f5f077",
+      "actual_sha256": "3af8a01ad4dd71cccc61b30917f58c2e4f61a2e5e6e50aa925680ae520f5f077",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    },
+    {
+      "name": "learn",
+      "rows": 16520,
+      "expected_sha256": "dcbed089e6cf5ba2edfa13665cc20ddd9db17ec5f8feb104ee88b817797ddde3",
+      "actual_sha256": "dcbed089e6cf5ba2edfa13665cc20ddd9db17ec5f8feb104ee88b817797ddde3",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    },
+    {
+      "name": "tone_eval",
+      "rows": 2000,
+      "expected_sha256": "d955b68a2f738638a9461ec4e6a51792dc02d538f739a17ff702e417ff267e9a",
+      "actual_sha256": "d955b68a2f738638a9461ec4e6a51792dc02d538f739a17ff702e417ff267e9a",
+      "bytes_match": true,
+      "rows_match": true,
+      "card_exists": true,
+      "card_sha256_match": true
+    }
+  ]
+}

@@ -49,46 +49,46 @@ lives behind `More` (20 entries, five groups).
 
 | id | Label | Voice | brev | warm | formal | energy | emoji |
 |---|---|---|---|---|---|---|---|
-| 31 | Happy | bright, simple, genuine | 3 | 5 | 2 | 4 | low |
-| 32 | We Got This | encouraging, steady | 2 | 5 | 2 | 5 | yes |
-| 33 | Exhausted | flat, honest, clipped | 2 | 3 | 1 | 1 | none |
-| 34 | Low Mood | soft, understated | 3 | 4 | 2 | 1 | none |
-| 35 | Thinking | measured, provisional | 3 | 2 | 3 | 2 | none |
+| 24 | Happy | bright, simple, genuine | 3 | 5 | 2 | 4 | low |
+| 25 | We Got This | encouraging, steady | 2 | 5 | 2 | 5 | yes |
+| 26 | Exhausted | flat, honest, clipped | 2 | 3 | 1 | 1 | none |
+| 27 | Low Mood | soft, understated | 3 | 4 | 2 | 1 | none |
+| 28 | Thinking | measured, provisional | 3 | 2 | 3 | 2 | none |
 
 ### Work & Study (4)
 
 | id | Label | Voice | brev | warm | formal | energy | emoji |
 |---|---|---|---|---|---|---|---|
-| 36 | Hardworking | focused, concrete | 3 | 2 | 4 | 4 | none |
-| 37 | Studying | quiet, methodical | 3 | 2 | 3 | 2 | none |
-| 38 | Busy | clipped, efficient, no small talk | 5 | 2 | 4 | 3 | none |
-| 39 | Do Not Disturb | minimal, polite, final | 5 | 1 | 3 | 1 | none |
+| 29 | Hardworking | focused, concrete | 3 | 2 | 4 | 4 | none |
+| 30 | Studying | quiet, methodical | 3 | 2 | 3 | 2 | none |
+| 31 | Busy | clipped, efficient, no small talk | 5 | 2 | 4 | 3 | none |
+| 32 | Do Not Disturb | minimal, polite, final | 5 | 1 | 3 | 1 | none |
 
 ### Activities (5)
 
 | id | Label | Voice | brev | warm | formal | energy | emoji |
 |---|---|---|---|---|---|---|---|
-| 40 | Having Fun | loose, upbeat | 2 | 5 | 1 | 5 | yes |
-| 41 | Checking-In | brief status update | 2 | 4 | 2 | 4 | low |
-| 42 | Workout | physical, short bursts | 2 | 3 | 2 | 4 | low |
-| 43 | Coffee | small, warm ritual | 2 | 4 | 1 | 3 | low |
-| 44 | Super Parent | proud, patient, practical | 2 | 5 | 2 | 4 | low |
+| 33 | Having Fun | loose, upbeat | 2 | 5 | 1 | 5 | yes |
+| 34 | Checking-In | brief status update | 2 | 4 | 2 | 4 | low |
+| 35 | Workout | physical, short bursts | 2 | 3 | 2 | 4 | low |
+| 36 | Coffee | small, warm ritual | 2 | 4 | 1 | 3 | low |
+| 37 | Super Parent | proud, patient, practical | 2 | 5 | 2 | 4 | low |
 
 ### Breaks (5)
 
 | id | Label | Voice | brev | warm | formal | energy | emoji |
 |---|---|---|---|---|---|---|---|
-| 45 | Meditating | slow, even, spacious | 3 | 3 | 2 | 1 | none |
-| 46 | Chillin' at Home | relaxed, lowercase-friendly | 2 | 4 | 1 | 2 | low |
-| 47 | Sleeping | minimal, winding down | 2 | 2 | 1 | 1 | none |
-| 48 | Gaming | brisk, in-group | 2 | 3 | 1 | 4 | low |
-| 49 | Music | ambient, sensory | 2 | 3 | 2 | 3 | low |
+| 38 | Meditating | slow, even, spacious | 3 | 3 | 2 | 1 | none |
+| 39 | Chillin' at Home | relaxed, lowercase-friendly | 2 | 4 | 1 | 2 | low |
+| 40 | Sleeping | minimal, winding down | 2 | 2 | 1 | 1 | none |
+| 41 | Gaming | brisk, in-group | 2 | 3 | 1 | 4 | low |
+| 42 | Music | ambient, sensory | 2 | 3 | 2 | 3 | low |
 
 ### Adult (1)
 
 | id | Label | Voice | brev | warm | formal | energy | emoji |
 |---|---|---|---|---|---|---|---|
-| 50 | Naughty | playful, flirtatious, suggestive but never explicit | 2 | 5 | 1 | 4 | low |
+| 43 | Naughty | playful, flirtatious, suggestive but never explicit | 2 | 5 | 1 | 4 | low |
 
 ## 5. Pruned from the catalog (16)
 

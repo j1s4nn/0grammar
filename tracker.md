@@ -8,7 +8,7 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | Phase | Branch | TODOs | Gate | Status | Started | Finished | Audit |
 |---|---|---|---|---|---|---|---|
 | P0 | `chore/bootstrap` | 11 / 11 | fmt + clippy + tests green, CI green, no secrets | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
-| P1 | `feat/custom-tokenizer-and-data` | 0 / 16 | tokenizer round-trip 100 %, corpus survey, licence register | TODO | — | — | — |
+| P1 | `feat/custom-tokenizer-and-data` | 16 / 16 | round-trip 100 %, 2 B-token ablation, every dataset carded and hashed | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P1_tokenizer_data.md` |
 | P2 | `feat/0grammar-nano-arch` | 0 / 9 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
 | P3 | `feat/a100-training-pipeline` | 0 / 10 | precision gate with CI bounds, parity < 1e-3, artifacts published | TODO | — | — | — |
 | P4 | `feat/rust-onnx-core` | 0 / 6 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
@@ -19,8 +19,8 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 
 ## Current
 
-- Active phase: **none**
-- Blocking action: **user must say "start P1"**
+- Active phase: **P2 — architecture**
+- Blocking action: none
 
 ## Phase protocol (enforced)
 

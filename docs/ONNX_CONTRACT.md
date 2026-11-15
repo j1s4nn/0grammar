@@ -28,9 +28,16 @@ names, all < 16,384, all 20 tone names and 8 register vibes present, and the rem
 tokens absent.
 
 ### 1.1 Normalisation
-Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of
-whitespace collapse except inside protected spans. Byte fallback covers anything outside the merge
-table, so no character is unrepresentable.
+Input is NFC-normalised. Typographic single quotes (U+2018, U+2019, U+201A, U+201B, U+2032) become
+`'`; double quotes (U+201C–U+201F, U+2033) become `"`; horizontal bar, figure dash, en dash, em dash
+and minus (U+2010–U+2015, U+2212) become `-`; ellipsis (U+2026) becomes `...`; no-break and other
+Unicode spaces become U+0020. Runs of whitespace collapse to one space and the string is trimmed,
+**except** inside protected spans (URL, e-mail, inline code), which are copied byte-for-byte. Byte
+fallback covers anything outside the merge table, so no character is unrepresentable.
+
+The mapping is implemented once in `training/tokenizer/normalise.py` and tested against the
+normalisation suite in `training/tokenizer/verify.py`. Normalisation is applied to model input only;
+the user's original string is preserved for output and undo.
 
 ### 1.2 Emoji canonicalisation
 Order: strip VS16 (U+FE0F), fold skin-tone modifiers to base, map ZWJ sequences to their base entry,
@@ -38,8 +45,23 @@ then look up the 120-entry table. An emoji outside the table is tokenised as byt
 eligible for insertion. Round-trip test covers VS16, ZWJ, skin tones, and flags.
 
 ### 1.3 Added tokens vs merges
-The 32 control ids and 120 emoji ids are added tokens: atomic, never produced by merging natural
+The 128 control ids and 120 emoji ids are added tokens: atomic, never produced by merging natural
 text. The decoder can only emit an emoji id when the emoji slot is enabled for the active task.
+
+### 1.4 Byte tokens inside the merge block
+The 16,136 ids in `[248, 16384)` are the byte-level model, not 16,136 learned merges. They contain
+the mandatory 256 single-byte tokens that byte-level BPE starts from, followed by 15,880 learned
+merges:
+
+```
+248 .. 503    256 byte tokens
+504 .. 16383  15,880 learned merges
+```
+
+The total is unchanged at 128 + 120 + 16,136 = 16,384. This is an accounting clarification, not a
+contract change: no id moved, and the byte tokens are required by the algorithm rather than an
+implementation choice. The trained artifact is `assets/tokenizer/zero_grammar_bpe_16384.json`,
+with the SHA-256 in `assets/tokenizer/manifest.json` and the P1 audit.
 
 ## 2. Graphs
 

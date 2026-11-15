@@ -1,0 +1,11 @@
+{
+  "dataset": "tone_eval",
+  "seed": 20261115,
+  "rule": "blake2b-64(id) mod 1000: <900 train, <950 dev, else test",
+  "counts": {
+    "train": 0,
+    "dev": 0,
+    "test": 0,
+    "eval": 2000
+  }
+}

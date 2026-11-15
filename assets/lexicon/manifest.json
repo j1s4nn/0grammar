@@ -1,0 +1,67 @@
+{
+  "schema": "zero_grammar.lexicon_manifest/1",
+  "generated": "2026-11-15",
+  "counts": {
+    "spelling": 60000,
+    "full_forms": 321,
+    "slang": 400,
+    "first_names": 7777,
+    "surnames": 120000,
+    "places": 30000,
+    "countries": 252,
+    "brands": 20335
+  },
+  "files": {
+    "spelling_60k.txt": {
+      "path": "assets/lexicon/spelling_60k.txt",
+      "bytes": 572309,
+      "sha256": "96880abef46c6c94324b148c9ac16e72b44e2b41db1da0ffb5e63d63727cf4ed"
+    },
+    "spelling_60k.meta.json": {
+      "path": "assets/lexicon/spelling_60k.meta.json",
+      "bytes": 702,
+      "sha256": "86d255341ba977f249394d8fb7a84d468f204a5b5e24d2b3cd4c418d19884aef"
+    },
+    "full_forms.json": {
+      "path": "assets/lexicon/full_forms.json",
+      "bytes": 82116,
+      "sha256": "f1f2888f0a3b89032dc32f3f5adf6d015a4011d54a82404ad7739e1c74012725"
+    },
+    "slang.json": {
+      "path": "assets/lexicon/slang.json",
+      "bytes": 236072,
+      "sha256": "f5277c429a0fcafbe06fd97c648fa88013b30d22ec794a158a7f191aabab85aa"
+    },
+    "slang.tsv": {
+      "path": "assets/lexicon/slang.tsv",
+      "bytes": 26211,
+      "sha256": "59e97e1fc2446955361a604405a1bee404f4affa3396a1728ac333f3b0d5e2df"
+    },
+    "gazetteer/first_names.txt": {
+      "path": "assets/lexicon/gazetteer/first_names.txt",
+      "bytes": 62813,
+      "sha256": "d3308526a1f496f89619b00acc5c1aec1d439eccb9bf8ade509b71b3126b75fb"
+    },
+    "gazetteer/surnames.txt": {
+      "path": "assets/lexicon/gazetteer/surnames.txt",
+      "bytes": 1063770,
+      "sha256": "dca8e5525a7433973b62c57ba2b4b3dcbc7526671ba6e846d2de7eb0325003a9"
+    },
+    "gazetteer/places.txt": {
+      "path": "assets/lexicon/gazetteer/places.txt",
+      "bytes": 608496,
+      "sha256": "e40ce98d43854311abc4d8b395c73d92a2011c620237faec2c29d3dcf5d2e2e5"
+    },
+    "gazetteer/countries.txt": {
+      "path": "assets/lexicon/gazetteer/countries.txt",
+      "bytes": 3013,
+      "sha256": "4922c944a2feb30b3a711a392ab998843df857ef4c1ecd64c3afe91f40adace5"
+    },
+    "gazetteer/brands.txt": {
+      "path": "assets/lexicon/gazetteer/brands.txt",
+      "bytes": 297541,
+      "sha256": "e937971491f732396c8416c0f074e8c59c7420704b0fd43e6c8e2552c2dba5db"
+    }
+  },
+  "licences": "see assets/lexicon/gazetteer.meta.json, spelling_60k.meta.json, and assets/data/corpus_register.json"
+}

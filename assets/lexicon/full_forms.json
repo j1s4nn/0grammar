@@ -1,0 +1,3217 @@
+{
+  "schema": "zero_grammar.full_forms/1",
+  "count": 321,
+  "notes": "Expansion is case-aware; sentence-initial forms capitalise the first letter.",
+  "entries": [
+    {
+      "source": "don't",
+      "ambiguous": false,
+      "expansion": "do not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "doesn't",
+      "ambiguous": false,
+      "expansion": "does not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "didn't",
+      "ambiguous": false,
+      "expansion": "did not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "can't",
+      "ambiguous": false,
+      "expansion": "cannot",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "couldn't",
+      "ambiguous": false,
+      "expansion": "could not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "won't",
+      "ambiguous": false,
+      "expansion": "will not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "wouldn't",
+      "ambiguous": false,
+      "expansion": "would not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "shouldn't",
+      "ambiguous": false,
+      "expansion": "should not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "isn't",
+      "ambiguous": false,
+      "expansion": "is not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "aren't",
+      "ambiguous": false,
+      "expansion": "are not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "wasn't",
+      "ambiguous": false,
+      "expansion": "was not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "weren't",
+      "ambiguous": false,
+      "expansion": "were not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "haven't",
+      "ambiguous": false,
+      "expansion": "have not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "hasn't",
+      "ambiguous": false,
+      "expansion": "has not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "hadn't",
+      "ambiguous": false,
+      "expansion": "had not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "I'm",
+      "ambiguous": false,
+      "expansion": "I am",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "I've",
+      "ambiguous": false,
+      "expansion": "I have",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "I'll",
+      "ambiguous": false,
+      "expansion": "I will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "I'd",
+      "ambiguous": false,
+      "expansion": "I would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "you're",
+      "ambiguous": false,
+      "expansion": "you are",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "you've",
+      "ambiguous": false,
+      "expansion": "you have",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "you'll",
+      "ambiguous": false,
+      "expansion": "you will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "you'd",
+      "ambiguous": false,
+      "expansion": "you would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "he's",
+      "ambiguous": false,
+      "expansion": "he is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "he'll",
+      "ambiguous": false,
+      "expansion": "he will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "he'd",
+      "ambiguous": false,
+      "expansion": "he would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "she's",
+      "ambiguous": false,
+      "expansion": "she is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "she'll",
+      "ambiguous": false,
+      "expansion": "she will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "she'd",
+      "ambiguous": false,
+      "expansion": "she would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "it's",
+      "ambiguous": false,
+      "expansion": "it is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "it'll",
+      "ambiguous": false,
+      "expansion": "it will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "it'd",
+      "ambiguous": false,
+      "expansion": "it would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "we're",
+      "ambiguous": false,
+      "expansion": "we are",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "we've",
+      "ambiguous": false,
+      "expansion": "we have",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "we'll",
+      "ambiguous": false,
+      "expansion": "we will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "we'd",
+      "ambiguous": false,
+      "expansion": "we would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "they're",
+      "ambiguous": false,
+      "expansion": "they are",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "they've",
+      "ambiguous": false,
+      "expansion": "they have",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "they'll",
+      "ambiguous": false,
+      "expansion": "they will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "they'd",
+      "ambiguous": false,
+      "expansion": "they would",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "that's",
+      "ambiguous": false,
+      "expansion": "that is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "that'll",
+      "ambiguous": false,
+      "expansion": "that will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "there's",
+      "ambiguous": false,
+      "expansion": "there is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "there'll",
+      "ambiguous": false,
+      "expansion": "there will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "what's",
+      "ambiguous": false,
+      "expansion": "what is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "what'll",
+      "ambiguous": false,
+      "expansion": "what will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "who's",
+      "ambiguous": false,
+      "expansion": "who is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "who'll",
+      "ambiguous": false,
+      "expansion": "who will",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "where's",
+      "ambiguous": false,
+      "expansion": "where is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "when's",
+      "ambiguous": false,
+      "expansion": "when is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "why's",
+      "ambiguous": false,
+      "expansion": "why is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "how's",
+      "ambiguous": false,
+      "expansion": "how is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "here's",
+      "ambiguous": false,
+      "expansion": "here is",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "let's",
+      "ambiguous": false,
+      "expansion": "let us",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mustn't",
+      "ambiguous": false,
+      "expansion": "must not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "needn't",
+      "ambiguous": false,
+      "expansion": "need not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "shan't",
+      "ambiguous": false,
+      "expansion": "shall not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ain't",
+      "ambiguous": false,
+      "expansion": "is not",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "y'all",
+      "ambiguous": false,
+      "expansion": "you all",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "gonna",
+      "ambiguous": false,
+      "expansion": "going to",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "wanna",
+      "ambiguous": false,
+      "expansion": "want to",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "gotta",
+      "ambiguous": false,
+      "expansion": "have got to",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "kinda",
+      "ambiguous": false,
+      "expansion": "kind of",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "sorta",
+      "ambiguous": false,
+      "expansion": "sort of",
+      "category": "contraction",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "lemme",
+      "ambiguous": false,
+      "expansion": "let me",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gimme",
+      "ambiguous": false,
+      "expansion": "give me",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "dunno",
+      "ambiguous": false,
+      "expansion": "do not know",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "coulda",
+      "ambiguous": false,
+      "expansion": "could have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "shoulda",
+      "ambiguous": false,
+      "expansion": "should have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "woulda",
+      "ambiguous": false,
+      "expansion": "would have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "mighta",
+      "ambiguous": false,
+      "expansion": "might have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "musta",
+      "ambiguous": false,
+      "expansion": "must have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "hafta",
+      "ambiguous": false,
+      "expansion": "have to",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "oughta",
+      "ambiguous": false,
+      "expansion": "ought to",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gotcha",
+      "ambiguous": false,
+      "expansion": "got you",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "betcha",
+      "ambiguous": false,
+      "expansion": "bet you",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "c'mon",
+      "ambiguous": false,
+      "expansion": "come on",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "y'know",
+      "ambiguous": false,
+      "expansion": "you know",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "'cause",
+      "ambiguous": false,
+      "expansion": "because",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "'em",
+      "ambiguous": false,
+      "expansion": "them",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "'til",
+      "ambiguous": false,
+      "expansion": "until",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "'round",
+      "ambiguous": false,
+      "expansion": "around",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "somethin'",
+      "ambiguous": false,
+      "expansion": "something",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "nothin'",
+      "ambiguous": false,
+      "expansion": "nothing",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "anythin'",
+      "ambiguous": false,
+      "expansion": "anything",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "everythin'",
+      "ambiguous": false,
+      "expansion": "everything",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "goin'",
+      "ambiguous": false,
+      "expansion": "going",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "doin'",
+      "ambiguous": false,
+      "expansion": "doing",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "comin'",
+      "ambiguous": false,
+      "expansion": "coming",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "makin'",
+      "ambiguous": false,
+      "expansion": "making",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "takin'",
+      "ambiguous": false,
+      "expansion": "taking",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "givin'",
+      "ambiguous": false,
+      "expansion": "giving",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gettin'",
+      "ambiguous": false,
+      "expansion": "getting",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "kiddin'",
+      "ambiguous": false,
+      "expansion": "kidding",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "talkin'",
+      "ambiguous": false,
+      "expansion": "talking",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "lookin'",
+      "ambiguous": false,
+      "expansion": "looking",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tryin'",
+      "ambiguous": false,
+      "expansion": "trying",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "workin'",
+      "ambiguous": false,
+      "expansion": "working",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "playin'",
+      "ambiguous": false,
+      "expansion": "playing",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "lovin'",
+      "ambiguous": false,
+      "expansion": "loving",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "feelin'",
+      "ambiguous": false,
+      "expansion": "feeling",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "thinkin'",
+      "ambiguous": false,
+      "expansion": "thinking",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "waitin'",
+      "ambiguous": false,
+      "expansion": "waiting",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "wonderin'",
+      "ambiguous": false,
+      "expansion": "wondering",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ya",
+      "ambiguous": false,
+      "expansion": "you",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "yer",
+      "ambiguous": false,
+      "expansion": "your",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "yers",
+      "ambiguous": false,
+      "expansion": "yours",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "alright",
+      "ambiguous": false,
+      "expansion": "all right",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "anyways",
+      "ambiguous": false,
+      "expansion": "anyway",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "anywheres",
+      "ambiguous": false,
+      "expansion": "anywhere",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "everywheres",
+      "ambiguous": false,
+      "expansion": "everywhere",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "somewheres",
+      "ambiguous": false,
+      "expansion": "somewhere",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "nowheres",
+      "ambiguous": false,
+      "expansion": "nowhere",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "irregardless",
+      "ambiguous": false,
+      "expansion": "regardless",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "could of",
+      "ambiguous": false,
+      "expansion": "could have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "should of",
+      "ambiguous": false,
+      "expansion": "should have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "would of",
+      "ambiguous": false,
+      "expansion": "would have",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "use to",
+      "ambiguous": false,
+      "expansion": "used to",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "suppose to",
+      "ambiguous": false,
+      "expansion": "supposed to",
+      "category": "informal_reduction",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "u",
+      "ambiguous": true,
+      "expansion": "you",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ur",
+      "ambiguous": false,
+      "expansion": "your",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "r",
+      "ambiguous": true,
+      "expansion": "are",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "pls",
+      "ambiguous": false,
+      "expansion": "please",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "plz",
+      "ambiguous": false,
+      "expansion": "please",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "thx",
+      "ambiguous": false,
+      "expansion": "thanks",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "thnx",
+      "ambiguous": false,
+      "expansion": "thanks",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ty",
+      "ambiguous": false,
+      "expansion": "thank you",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tyvm",
+      "ambiguous": false,
+      "expansion": "thank you very much",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "np",
+      "ambiguous": false,
+      "expansion": "no problem",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "yw",
+      "ambiguous": false,
+      "expansion": "you are welcome",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "brb",
+      "ambiguous": false,
+      "expansion": "be right back",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "bbl",
+      "ambiguous": false,
+      "expansion": "be back later",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "btw",
+      "ambiguous": false,
+      "expansion": "by the way",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "fyi",
+      "ambiguous": false,
+      "expansion": "for your information",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "imo",
+      "ambiguous": false,
+      "expansion": "in my opinion",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "imho",
+      "ambiguous": false,
+      "expansion": "in my humble opinion",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "idk",
+      "ambiguous": false,
+      "expansion": "I do not know",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "idc",
+      "ambiguous": false,
+      "expansion": "I do not care",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "irl",
+      "ambiguous": false,
+      "expansion": "in real life",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "jk",
+      "ambiguous": false,
+      "expansion": "just kidding",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "lol",
+      "ambiguous": false,
+      "expansion": "laughing out loud",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "lmao",
+      "ambiguous": false,
+      "expansion": "laughing my ass off",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "rofl",
+      "ambiguous": false,
+      "expansion": "rolling on the floor laughing",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "omg",
+      "ambiguous": false,
+      "expansion": "oh my god",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "omw",
+      "ambiguous": false,
+      "expansion": "on my way",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "rn",
+      "ambiguous": false,
+      "expansion": "right now",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tbh",
+      "ambiguous": false,
+      "expansion": "to be honest",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tbf",
+      "ambiguous": false,
+      "expansion": "to be fair",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tfw",
+      "ambiguous": false,
+      "expansion": "that feeling when",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "tmi",
+      "ambiguous": false,
+      "expansion": "too much information",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "wbu",
+      "ambiguous": false,
+      "expansion": "what about you",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "wyd",
+      "ambiguous": false,
+      "expansion": "what are you doing",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "wfh",
+      "ambiguous": false,
+      "expansion": "working from home",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "wtf",
+      "ambiguous": false,
+      "expansion": "what the fuck",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "af",
+      "ambiguous": false,
+      "expansion": "as fuck",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "asl",
+      "ambiguous": false,
+      "expansion": "age sex location",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "atm",
+      "ambiguous": false,
+      "expansion": "at the moment",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "b4",
+      "ambiguous": false,
+      "expansion": "before",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "bc",
+      "ambiguous": false,
+      "expansion": "because",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "cuz",
+      "ambiguous": false,
+      "expansion": "because",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "dm",
+      "ambiguous": false,
+      "expansion": "direct message",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gg",
+      "ambiguous": false,
+      "expansion": "good game",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gl",
+      "ambiguous": false,
+      "expansion": "good luck",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "hf",
+      "ambiguous": false,
+      "expansion": "have fun",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "hmu",
+      "ambiguous": false,
+      "expansion": "hit me up",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "idgaf",
+      "ambiguous": false,
+      "expansion": "I do not give a fuck",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "iirc",
+      "ambiguous": false,
+      "expansion": "if I remember correctly",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ik",
+      "ambiguous": false,
+      "expansion": "I know",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ily",
+      "ambiguous": false,
+      "expansion": "I love you",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "k",
+      "ambiguous": true,
+      "expansion": "okay",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "kk",
+      "ambiguous": false,
+      "expansion": "okay",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "lmk",
+      "ambiguous": false,
+      "expansion": "let me know",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "msg",
+      "ambiguous": false,
+      "expansion": "message",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "nvm",
+      "ambiguous": false,
+      "expansion": "never mind",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ofc",
+      "ambiguous": false,
+      "expansion": "of course",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "omfg",
+      "ambiguous": false,
+      "expansion": "oh my fucking god",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ppl",
+      "ambiguous": false,
+      "expansion": "people",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "smh",
+      "ambiguous": false,
+      "expansion": "shaking my head",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "srsly",
+      "ambiguous": false,
+      "expansion": "seriously",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "ttyl",
+      "ambiguous": false,
+      "expansion": "talk to you later",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "xoxo",
+      "ambiguous": false,
+      "expansion": "hugs and kisses",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "yolo",
+      "ambiguous": false,
+      "expansion": "you only live once",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "2",
+      "ambiguous": true,
+      "expansion": "to",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "4",
+      "ambiguous": true,
+      "expansion": "for",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "gr8",
+      "ambiguous": false,
+      "expansion": "great",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "m8",
+      "ambiguous": false,
+      "expansion": "mate",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "bday",
+      "ambiguous": false,
+      "expansion": "birthday",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "bff",
+      "ambiguous": false,
+      "expansion": "best friend forever",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "fomo",
+      "ambiguous": false,
+      "expansion": "fear of missing out",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "jomo",
+      "ambiguous": false,
+      "expansion": "joy of missing out",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "nsfw",
+      "ambiguous": false,
+      "expansion": "not safe for work",
+      "category": "chat_abbreviation",
+      "register": "informal",
+      "formal_ok": false,
+      "smart_rewrite_only": true,
+      "case_aware": true
+    },
+    {
+      "source": "Mr.",
+      "ambiguous": false,
+      "expansion": "Mister",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Mrs.",
+      "ambiguous": false,
+      "expansion": "Missus",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Ms.",
+      "ambiguous": false,
+      "expansion": "Miss",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Dr.",
+      "ambiguous": false,
+      "expansion": "Doctor",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Prof.",
+      "ambiguous": false,
+      "expansion": "Professor",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sr.",
+      "ambiguous": false,
+      "expansion": "Senior",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Jr.",
+      "ambiguous": false,
+      "expansion": "Junior",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "St.",
+      "ambiguous": false,
+      "expansion": "Saint",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Mt.",
+      "ambiguous": false,
+      "expansion": "Mount",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Rev.",
+      "ambiguous": false,
+      "expansion": "Reverend",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Hon.",
+      "ambiguous": false,
+      "expansion": "Honorable",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Capt.",
+      "ambiguous": false,
+      "expansion": "Captain",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Lt.",
+      "ambiguous": false,
+      "expansion": "Lieutenant",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sgt.",
+      "ambiguous": false,
+      "expansion": "Sergeant",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Gen.",
+      "ambiguous": false,
+      "expansion": "General",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Col.",
+      "ambiguous": false,
+      "expansion": "Colonel",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Maj.",
+      "ambiguous": false,
+      "expansion": "Major",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Gov.",
+      "ambiguous": false,
+      "expansion": "Governor",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sen.",
+      "ambiguous": false,
+      "expansion": "Senator",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Rep.",
+      "ambiguous": false,
+      "expansion": "Representative",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Fr.",
+      "ambiguous": false,
+      "expansion": "Father",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Pres.",
+      "ambiguous": false,
+      "expansion": "President",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Supt.",
+      "ambiguous": false,
+      "expansion": "Superintendent",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Atty.",
+      "ambiguous": false,
+      "expansion": "Attorney",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Cmdr.",
+      "ambiguous": false,
+      "expansion": "Commander",
+      "category": "title",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "e.g.",
+      "ambiguous": false,
+      "expansion": "for example",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "i.e.",
+      "ambiguous": false,
+      "expansion": "that is",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "etc.",
+      "ambiguous": false,
+      "expansion": "et cetera",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "et al.",
+      "ambiguous": false,
+      "expansion": "and others",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ibid.",
+      "ambiguous": false,
+      "expansion": "in the same place",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "cf.",
+      "ambiguous": false,
+      "expansion": "compare",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "viz.",
+      "ambiguous": false,
+      "expansion": "namely",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "vs.",
+      "ambiguous": false,
+      "expansion": "versus",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "v.",
+      "ambiguous": false,
+      "expansion": "versus",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "N.B.",
+      "ambiguous": false,
+      "expansion": "note well",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "P.S.",
+      "ambiguous": false,
+      "expansion": "postscript",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "P.P.S.",
+      "ambiguous": false,
+      "expansion": "post postscript",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "a.m.",
+      "ambiguous": false,
+      "expansion": "before noon",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "p.m.",
+      "ambiguous": false,
+      "expansion": "after noon",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "AD",
+      "ambiguous": false,
+      "expansion": "anno Domini",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "BC",
+      "ambiguous": false,
+      "expansion": "before Christ",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "BCE",
+      "ambiguous": false,
+      "expansion": "before the common era",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "CE",
+      "ambiguous": false,
+      "expansion": "common era",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ca.",
+      "ambiguous": false,
+      "expansion": "approximately",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "dept.",
+      "ambiguous": false,
+      "expansion": "department",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "univ.",
+      "ambiguous": false,
+      "expansion": "university",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "assoc.",
+      "ambiguous": false,
+      "expansion": "association",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "assn.",
+      "ambiguous": false,
+      "expansion": "association",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "govt.",
+      "ambiguous": false,
+      "expansion": "government",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "approx.",
+      "ambiguous": false,
+      "expansion": "approximately",
+      "category": "academic_abbreviation",
+      "register": "formal",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "admin",
+      "ambiguous": false,
+      "expansion": "administration",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "app",
+      "ambiguous": true,
+      "expansion": "application",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "avg",
+      "ambiguous": false,
+      "expansion": "average",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "biz",
+      "ambiguous": false,
+      "expansion": "business",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "co",
+      "ambiguous": true,
+      "expansion": "company",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "corp",
+      "ambiguous": false,
+      "expansion": "corporation",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "est",
+      "ambiguous": true,
+      "expansion": "established",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "inc",
+      "ambiguous": false,
+      "expansion": "incorporated",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ltd",
+      "ambiguous": false,
+      "expansion": "limited",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "max",
+      "ambiguous": true,
+      "expansion": "maximum",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "min",
+      "ambiguous": true,
+      "expansion": "minimum",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "misc",
+      "ambiguous": false,
+      "expansion": "miscellaneous",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "no",
+      "ambiguous": true,
+      "expansion": "number",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "nos",
+      "ambiguous": false,
+      "expansion": "numbers",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "p",
+      "ambiguous": true,
+      "expansion": "page",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "pp",
+      "ambiguous": false,
+      "expansion": "pages",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ref",
+      "ambiguous": true,
+      "expansion": "reference",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "refs",
+      "ambiguous": false,
+      "expansion": "references",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "std",
+      "ambiguous": true,
+      "expansion": "standard",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "temp",
+      "ambiguous": true,
+      "expansion": "temporary",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "vol",
+      "ambiguous": false,
+      "expansion": "volume",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "vols",
+      "ambiguous": false,
+      "expansion": "volumes",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "w/",
+      "ambiguous": false,
+      "expansion": "with",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "w/o",
+      "ambiguous": false,
+      "expansion": "without",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "w/i",
+      "ambiguous": false,
+      "expansion": "within",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "b/c",
+      "ambiguous": false,
+      "expansion": "because",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "info",
+      "ambiguous": true,
+      "expansion": "information",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "config",
+      "ambiguous": false,
+      "expansion": "configuration",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "spec",
+      "ambiguous": true,
+      "expansion": "specification",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "repo",
+      "ambiguous": false,
+      "expansion": "repository",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "auth",
+      "ambiguous": false,
+      "expansion": "authentication",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "db",
+      "ambiguous": true,
+      "expansion": "database",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "env",
+      "ambiguous": true,
+      "expansion": "environment",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mgr",
+      "ambiguous": false,
+      "expansion": "manager",
+      "category": "business_abbreviation",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "kg",
+      "ambiguous": false,
+      "expansion": "kilogram",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "km",
+      "ambiguous": false,
+      "expansion": "kilometre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "cm",
+      "ambiguous": false,
+      "expansion": "centimetre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mm",
+      "ambiguous": false,
+      "expansion": "millimetre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "m",
+      "ambiguous": true,
+      "expansion": "metre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "g",
+      "ambiguous": false,
+      "expansion": "gram",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mg",
+      "ambiguous": false,
+      "expansion": "milligram",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "lb",
+      "ambiguous": false,
+      "expansion": "pound",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "oz",
+      "ambiguous": false,
+      "expansion": "ounce",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "ft",
+      "ambiguous": false,
+      "expansion": "foot",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "in",
+      "ambiguous": true,
+      "expansion": "inch",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "yd",
+      "ambiguous": false,
+      "expansion": "yard",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mi",
+      "ambiguous": false,
+      "expansion": "mile",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mph",
+      "ambiguous": false,
+      "expansion": "miles per hour",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "km/h",
+      "ambiguous": false,
+      "expansion": "kilometres per hour",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "L",
+      "ambiguous": false,
+      "expansion": "litre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mL",
+      "ambiguous": false,
+      "expansion": "millilitre",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "gal",
+      "ambiguous": false,
+      "expansion": "gallon",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "pt",
+      "ambiguous": true,
+      "expansion": "pint",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "qt",
+      "ambiguous": false,
+      "expansion": "quart",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "sec",
+      "ambiguous": true,
+      "expansion": "second",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mins",
+      "ambiguous": false,
+      "expansion": "minutes",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "hr",
+      "ambiguous": true,
+      "expansion": "hour",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "hrs",
+      "ambiguous": false,
+      "expansion": "hours",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "yr",
+      "ambiguous": true,
+      "expansion": "year",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "yrs",
+      "ambiguous": false,
+      "expansion": "years",
+      "category": "unit",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Mon",
+      "ambiguous": false,
+      "expansion": "Monday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Tue",
+      "ambiguous": false,
+      "expansion": "Tuesday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Wed",
+      "ambiguous": false,
+      "expansion": "Wednesday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Thu",
+      "ambiguous": false,
+      "expansion": "Thursday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Fri",
+      "ambiguous": false,
+      "expansion": "Friday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sat",
+      "ambiguous": false,
+      "expansion": "Saturday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sun",
+      "ambiguous": false,
+      "expansion": "Sunday",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Jan",
+      "ambiguous": false,
+      "expansion": "January",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Feb",
+      "ambiguous": false,
+      "expansion": "February",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Mar",
+      "ambiguous": false,
+      "expansion": "March",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Apr",
+      "ambiguous": false,
+      "expansion": "April",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Jun",
+      "ambiguous": false,
+      "expansion": "June",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Jul",
+      "ambiguous": false,
+      "expansion": "July",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Aug",
+      "ambiguous": false,
+      "expansion": "August",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sep",
+      "ambiguous": false,
+      "expansion": "September",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Sept",
+      "ambiguous": false,
+      "expansion": "September",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Oct",
+      "ambiguous": false,
+      "expansion": "October",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Nov",
+      "ambiguous": false,
+      "expansion": "November",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "Dec",
+      "ambiguous": false,
+      "expansion": "December",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    },
+    {
+      "source": "mo",
+      "ambiguous": true,
+      "expansion": "month",
+      "category": "calendar",
+      "register": "neutral",
+      "formal_ok": true,
+      "smart_rewrite_only": false,
+      "case_aware": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "dataset": "synthetic_gec",
+  "seed": 20261115,
+  "rule": "blake2b-64(id) mod 1000: <900 train, <950 dev, else test",
+  "counts": {
+    "train": 14440,
+    "dev": 816,
+    "test": 803,
+    "eval": 0
+  }
+}

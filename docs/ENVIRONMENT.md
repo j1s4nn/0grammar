@@ -16,6 +16,35 @@ starting any phase that depends on it; do not treat these values as permanent.
 | Rust | 1.100.0 (2026-11-09), cargo 1.100.0 | `cargo build` of a scratch crate |
 | MSVC | Visual Studio Build Tools 2026 | `vswhere -products *` |
 | CPU (WSL view) | 16 logical cores | `nproc` |
+| Python ML packages (P1) | `tokenizers` 0.23.3, `numpy` 2.5.2, `pytest` 9.1.1, `torch` 2.14.1+cpu | `pip list` |
+
+### 1.1 P1 measurement notes
+
+The tokenizer artifact and deterministic dataset builds ran on the Windows interpreter. The NLI
+filter and the 2 B-token ablation ran on Colab because the local machine has no GPU and limited
+headroom.
+
+| Item | Value |
+|---|---|
+| Local corpus | 119 Project Gutenberg books, 80,469,124 characters, 87,699,365 bytes |
+| Local Python packages | `tokenizers` 0.23.3, `numpy` 2.5.2, `pytest` 9.1.1, `torch` 2.14.1+cpu |
+| Colab runtime | Python 3.13.16, 252.95 GB free disk |
+| Colab accelerator | A100 40 GB requested; capacity unavailable, so **L4 23.7 GB** with 56.9 GB RAM was used |
+| Ablation corpus | 22 Wikipedia 20231101.en shards, 5.96 GB parquet, 9,981,416,586 characters |
+| Ablation sample | 1,522,639,951 whitespace words ≈ 1.979 B model tokens (98.9 % of 2 B) |
+| 24k BPE training | 691.07 s, 2.49 M words/s |
+| 12k / 16k / 24k eval builds | 59.82 / 69.31 / 69.16 s |
+| NLI model | `cross-encoder/nli-MiniLM2-L6-H768`, A100/L4 GPU, threshold 0.5 |
+
+| Measurement | Value | Artifact |
+|---|---|---|
+| 16k BPE training | 72.66 s | `audit/metrics/P1_tokenizer_training.json` |
+| Local 12k / 16k / 24k ablation | 41.75 / 43.13 / 44.33 s | `audit/metrics/P1_tokenizer_ablation.json` |
+| 2 B-token 12k / 16k / 24k ablation | 59.82 / 69.31 / 69.16 s eval builds; 691.07 s base train | `audit/metrics/P1_tokenizer_ablation_2b.json` |
+| Round-trip suite | 917 / 917 cases | `audit/metrics/P1_tokenizer_roundtrip.json` |
+| Dataset build + NLI + checks | 136.6 s on GPU, 125k rows | `data/manifest.json` |
+
+These are P1 reproducibility numbers, not the reference hardware matrix in `docs/SLO.md`.
 
 Credentials live outside the repository:
 

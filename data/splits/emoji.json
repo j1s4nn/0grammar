@@ -1,0 +1,11 @@
+{
+  "dataset": "emoji",
+  "seed": 20261115,
+  "rule": "blake2b-64(id) mod 1000: <900 train, <950 dev, else test",
+  "counts": {
+    "train": 4440,
+    "dev": 275,
+    "test": 253,
+    "eval": 0
+  }
+}

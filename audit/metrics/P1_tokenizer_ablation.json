@@ -1,0 +1,61 @@
+{
+  "schema": "zero_grammar.tokenizer_ablation/1",
+  "method": {
+    "corpus": "Project Gutenberg, public domain",
+    "train_books": 101,
+    "held_out_books": 18,
+    "train_line_limit": null,
+    "eval_line_limit": null,
+    "unigram_alpha": 0.1,
+    "note": "Local feasibility scale (80.5 M characters, ~20 M tokens), not the planned 2 B-token sample. The harness is scale-free; the P1 audit records the gap.",
+    "local_scale_warning": "The planned 2 B-token ablation was not run on this machine; see the P1 audit for the recorded gap."
+  },
+  "results": [
+    {
+      "vocab_size": 12288,
+      "byte_tokens": 256,
+      "bpe_merges": 11784,
+      "train_seconds": 41.75,
+      "eval_sentences": 473240,
+      "eval_bytes": 30790210,
+      "eval_tokens": 7863980,
+      "bytes_per_token": 3.9153,
+      "unigram_bits_per_token": 10.2141,
+      "unigram_bpb": 2.6087,
+      "tokens_per_sentence": 16.617,
+      "tokens_per_word": 1.4188
+    },
+    {
+      "vocab_size": 16384,
+      "byte_tokens": 256,
+      "bpe_merges": 15880,
+      "train_seconds": 43.13,
+      "eval_sentences": 473240,
+      "eval_bytes": 30790210,
+      "eval_tokens": 7643365,
+      "bytes_per_token": 4.0284,
+      "unigram_bits_per_token": 10.2767,
+      "unigram_bpb": 2.5511,
+      "tokens_per_sentence": 16.151,
+      "tokens_per_word": 1.379
+    },
+    {
+      "vocab_size": 24576,
+      "byte_tokens": 256,
+      "bpe_merges": 24072,
+      "train_seconds": 44.33,
+      "eval_sentences": 473240,
+      "eval_bytes": 30790210,
+      "eval_tokens": 7384691,
+      "bytes_per_token": 4.1695,
+      "unigram_bits_per_token": 10.3408,
+      "unigram_bpb": 2.4801,
+      "tokens_per_sentence": 15.605,
+      "tokens_per_word": 1.3323
+    }
+  ],
+  "best_by_unigram_bpb": 24576,
+  "selected_shipping_vocab": 16384,
+  "selected_reason": "frozen ONNX contract; 24k wins 0.071 bpb locally but costs 40% more embedding rows and logits, which the 90 MB core budget does not fund",
+  "train_corpus_sha256": "7a3bf89e7c57123ca1364a5a61bb4ac0eb905cc5912a2e55573d56103e37f67a"
+}
