@@ -4,7 +4,7 @@ Two independent layers.
 
 | Layer | Count | Purpose | Visibility |
 |---|---|---|---|
-| **Register vibes** | 7 | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z | always available |
+| **Register vibes** | 8 | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z, Islamic | always available |
 | **Status tones** | 36 | voice of a moment: Busy, Chilling, Studying, Coffee, Do Not Disturb, Naughty … | surfaced by context, never all at once |
 
 A user picks a register when they care about formality. They pick a status tone when they care about
@@ -180,6 +180,23 @@ generator.
 - **Local only.** Adult content never leaves the device and is never stored, like all other text.
 - **Store rating.** The release ships with a mature rating and accurate content descriptors where
   adult mode is included.
+
+### 5.8 Islamic register
+
+`<VIBE:ISLAMIC>` (id 67) is a register, not a status tone, and not a religious authority.
+
+| Attribute | Value |
+|---|---|
+| Voice | respectful, warm, clear, measured |
+| Slang | none |
+| Emoji | none by default; one neutral emoji only if the toggle is on |
+| Borrowed phrases | `insha'Allah`, `alhamdulillah`, `jazak Allahu khayran` only where the sentence invites them |
+| Forbidden | irreverence about religion, invented religious claims, mock-heroic or flirtatious registers |
+| Verse lock | if the selection contains a Quranic verse or a hadith, that span is never rewritten |
+| Adult mode | mutually exclusive; opening the Muslim section disables adult mode for the session |
+
+It styles the user's own sentence. It does not answer religious questions, quote scripture, or issue
+rulings. Those live in the Muslim library, as cited text.
 
 ## 6. Training and cost
 

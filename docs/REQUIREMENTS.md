@@ -76,6 +76,16 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-067 | Pinned tones never disappear; unsafe ones are disabled with a reason | User, 2026-11-15 | `UI_SPEC.md` §3.10 | pinned row | pinned-present test in all 8 card states | SPEC |
 | R-068 | Pinned defaults: Professional, Gen Z, Energetic, Casual, Funny + one personal slot | User, 2026-11-15 | `TONES.md` §1.1 | pinned config | 6 chips max, personal slot persists | SPEC |
 | R-069 | Mature content rating and descriptors where adult mode ships | User, 2026-11-15 | `MARKETING.md` §6 | store metadata | rating matches feature set | SPEC |
+| R-070 | Islamic tone as an 8th register | User, 2026-11-15 | `TONES.md` §5.8 | `<VIBE:ISLAMIC>` id 67 | respectful-output eval; no slang; no emoji by default | SPEC |
+| R-071 | Muslim section with Quran, Basics, Living, History, Contributions, Glossary | User, 2026-11-15 | `MUSLIM.md` §2 | library tabs | all six tabs populated and sourced | SPEC |
+| R-072 | The model never generates scripture, translations, or rulings | User, 2026-11-15 | `MUSLIM.md` §1 | retrieval-only reader | 0 generated verse blocks; refusal test for "write a verse" | SPEC |
+| R-073 | Verse integrity is byte-exact | User, 2026-11-15 | `MUSLIM.md` §4 | per-verse checksum + signed pack | 6,236-verse character comparison, 0 drift | SPEC |
+| R-074 | Translation licence and attribution are correct | User, 2026-11-15 | `MUSLIM.md` §3 | licence register | public-domain default; no bundled copyrighted translation | SPEC |
+| R-075 | History and contributions are cited and non-sectarian | User, 2026-11-15 | `MUSLIM.md` §2, §8 | curated content | every claim has a source; review passes | SPEC |
+| R-076 | Qualified reviewer signs off before release | User, 2026-11-15 | `MUSLIM.md` §3 | review artifact | sign-off recorded in the P6 audit | SPEC |
+| R-077 | Adult mode and the Muslim library are mutually exclusive | User, 2026-11-15 | `MUSLIM.md` §6 | session flag | adult group hidden while the library is open | SPEC |
+| R-078 | Library pack ≤ 4.5 MB; open < 30 ms; search < 50 ms; RSS delta < 8 MB | User, 2026-11-15 | `MUSLIM.md` §7 | memory-mapped pack | benchmark on reference hardware | SPEC |
+| R-079 | No religious Q&A and no fatwa engine | User, 2026-11-15 | `MUSLIM.md` §9 | UI has no ask-box | code review + UI test | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 

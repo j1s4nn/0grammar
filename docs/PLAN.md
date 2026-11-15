@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v8.0
+# 0grammar — Master Plan v9.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -18,7 +18,8 @@ kept in a dedicated document so this file does not rot:
 | What are the on-disk byte layouts? | `docs/MEMORY_FORMAT.md` |
 | What performance is promised, and how is it measured? | `docs/SLO.md` |
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
-| What are the 35 status tones and how are they gated? | `docs/TONES.md` |
+| What are the 36 status tones and how are they gated? | `docs/TONES.md` |
+| What is in the Muslim section, and why is scripture never generated? | `docs/MUSLIM.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
 | What exactly is guaranteed, and what is not? | `docs/GUARANTEES.md` |
@@ -39,7 +40,8 @@ keystroke capture, no network, no telemetry.
 | Action | Behaviour | Hard limits |
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
-| `VIBE:*` | Tone rewrite: 7 registers, a pinned row that never disappears, and 36 context-recommended status tones including an opt-in adult tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
+| `VIBE:*` | Tone rewrite: 8 registers (including Islamic), a pinned row that never disappears, and 36 context-recommended status tones including an opt-in adult tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
+| `MUSLIM` | A verified reading library: Quran (Arabic + English), Basics, Living, History, Contributions, Glossary | retrieval only; the model never produces scripture or rulings |
 | `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
 | `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
 | `LEARN` | One-sentence colour-coded tip for the mistakes present | ≤15 words; lazy; writes to the mistake ledger |
@@ -176,7 +178,25 @@ Audit: `audit/<date>_P4_core.md`.
 Gate: cap holds, purge verified, corruption tests pass, zero raw-text assertions.
 Audit: `audit/<date>_P5_memory.md`.
 
-### P6 — Cross-platform UI (`feat/cross-platform-ui`)
+### P6 — Muslim library (`feat/muslim-library`)
+
+A verified reading library, deliberately not a model feature (`docs/MUSLIM.md`).
+
+- [ ] Arabic Quran pack (Uthmani) with licence verification and in-reader attribution
+- [ ] English translation: public-domain default, optional user-imported licensed translation
+- [ ] Verse table `(surah, ayah, arabic, translation, checksum)` inside a signed pack
+- [ ] Reader: surah list, verse view, translation switch, bookmarks, full-text search
+- [ ] Basics (tawhid, pillars, articles of faith, biography), Living, History, Contributions, Glossary
+- [ ] Verse lock: the model and the Islamic tone are blocked inside verse spans
+- [ ] 6,236-verse character-integrity test against the source hash
+- [ ] Islamic tone (`<VIBE:ISLAMIC>`) integration; adult mode disabled while the section is open
+- [ ] Scholar review sign-off artifact in the audit
+- [ ] Measurements: pack ≤ 4.5 MB, surah open < 30 ms, search < 50 ms, RSS delta < 8 MB
+
+Gate: zero character drift, complete licence register, reviewer sign-off, latency and size met.
+Audit: `audit/<date>_P6_muslim.md`.
+
+### P7 — Cross-platform UI (`feat/cross-platform-ui`)
 
 - [ ] Tauri v2 desktop shell; glass card; diff view per `docs/UI_SPEC.md`
 - [ ] Selection trigger: Windows UIA + mouse hook; macOS AX; X11 PRIMARY; Wayland degraded path
@@ -187,6 +207,7 @@ Audit: `audit/<date>_P5_memory.md`.
 - [ ] Gen Z vibe pill with first-use warning
 - [ ] Contextual tone chips: pinned row always visible, up to 4 recommended, `More` sheet, tone guide
 - [ ] Adult mode: 18+ gate, `Naughty` behind `More → Adult`, minor/non-consent hard blocks
+- [ ] Muslim section navigation and reader window (consumes the P6 library)
 - [ ] LEARN slang explanation line (meaning + register)
 - [ ] Tense segmented control
 - [ ] Android `ACTION_PROCESS_TEXT` target with read-only flag
@@ -197,9 +218,9 @@ Audit: `audit/<date>_P5_memory.md`.
 - [ ] Screen-by-screen acceptance criteria from `docs/UI_SPEC.md`
 
 Gate: every acceptance criterion passes; 60 fps trace; a11y audit; no crash in 72 h soak.
-Audit: `audit/<date>_P6_ui.md`.
+Audit: `audit/<date>_P7_ui.md`.
 
-### P7 — Release (`release/v1.0.0`)
+### P8 — Release (`release/v1.0.0`)
 
 - [ ] Installers: Windows MSI, macOS DMG (notarised), Linux AppImage/deb
 - [ ] Android AAB (signed), iOS IPA via macOS runner
@@ -213,7 +234,7 @@ Audit: `audit/<date>_P6_ui.md`.
 - [ ] 72 h soak, upgrade path from a prior build
 
 Gate: end-to-end suite green on all five platforms.
-Audit: `audit/<date>_P7_release.md`.
+Audit: `audit/<date>_P8_release.md`.
 
 ---
 
@@ -232,6 +253,8 @@ Audit: `audit/<date>_P7_release.md`.
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
 | Status tones | 36 tones, pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
 | Adult mode | opt-in 18+, suggestive not explicit, hard blocks, never auto-recommended | `docs/TONES.md` §5.7 |
+| Muslim section | verified retrieval pack; no generated scripture; scholar sign-off before release | `docs/MUSLIM.md` |
+| Islamic tone | 8th register: respectful, no slang, verse spans locked | `docs/MUSLIM.md` §5 |
 | Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
@@ -273,6 +296,10 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Status tones are contextual, max 4 inline | a 35-chip menu is unusable in a floating card |
 | 2026-11-15 | Pinned tones are disabled, never removed, in unsafe contexts | hiding a familiar control is worse than explaining why it is off |
 | 2026-11-15 | Adult mode is opt-in, suggestive not explicit, hard-blocked on minors/non-consent | handles adult users without becoming an explicit-content generator |
+| 2026-11-15 | Scripture is retrieval only; the model never generates Quran or rulings | a 50 M model cannot be trusted with 6,236 verses, and one wrong letter is unacceptable |
+| 2026-11-15 | Muslim library is its own phase (P6), before UI | content, licensing and review are not UI work |
+| 2026-11-15 | "Muslim power" reframed as "Contributions & civilization" | factual, non-triumphalist, less sectarian friction |
+| 2026-11-15 | Islamic tone is never combined with adult mode | incompatible registers, hard UI separation |
 | 2026-11-15 | Tone style is a structured profile, not free text | keeps 140k pairs consistent and debuggable |
 
 ## 7. Language boundary

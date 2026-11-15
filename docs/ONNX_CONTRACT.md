@@ -18,14 +18,16 @@ Total **16,384** ids.
 | 21–25 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
 | 26–30 | `<PHRASE:IDIOM>` `<PHRASE:PROVERB>` `<PHRASE:VERB>` `<PHRASE:COLLOC>` `<PHRASE:FORMAL>` | 5 |
 | 31–66 | 36 status tones, `<TONE:*>` (catalog in `docs/TONES.md`, includes the adult tone) | 36 |
-| 67–127 | reserved (61) | 61 |
+| 67 | `<VIBE:ISLAMIC>` (register, appended after the tone block) | 1 |
+| 68–127 | reserved (60) | 60 |
 | 128–247 | 120 canonical emoji | 120 |
 | 248–16383 | byte-level BPE merges | 16,136 |
 
-128 control slots, of which 67 are used. The tone catalog is why the block was widened from 64:
+128 control slots, of which 68 are used. The tone catalog is why the block was widened from 64:
 thirty-six additional task tokens would otherwise have forced a vocabulary migration mid-project.
 The table is asserted in `zero_grammar_core::spec`: exactly 128 entries, contiguous ids, unique
-names, all < 16,384, remaining slots named `<reserved:*>`, and all 36 tone names present.
+names, all < 16,384, remaining slots named `<reserved:*>`, all 36 tone names present, and all 8
+register vibes present.
 
 ### 1.1 Normalisation
 Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of
