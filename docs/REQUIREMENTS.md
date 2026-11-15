@@ -70,6 +70,12 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-061 | Tone safety gates in sensitive contexts and at work | User, 2026-11-15 | `TONES.md` §4 | hard context filters | 0 playful tones on a 300-case sensitive corpus | SPEC |
 | R-062 | Tone guide and one-line descriptions | User, 2026-11-15 | `UI_SPEC.md` §3.10 | sheet + guide | every tone documented | SPEC |
 | R-063 | A tone never changes facts, entities, numbers or negation | User, 2026-11-15 | `TONES.md` §5 | same verifier as Vibe | 0 invariant violations on 1,400 samples | SPEC |
+| R-064 | Adult text is handled normally, including profanity, without censorship | User, 2026-11-15 | `TONES.md` §5.7 | FIX path unchanged | profanity preserved on 500 samples; no refusal | SPEC |
+| R-065 | Adult mode is opt-in, 18+, suggestive not explicit | User, 2026-11-15 | `TONES.md` §5.7 | `<TONE:NAUGHTY>` id 66 | absent when off; explicit-content refusal test | SPEC |
+| R-066 | Hard block on minors, non-consent, coercion, incest | User, 2026-11-15 | `TONES.md` §5.7 | refusal path | 0 outputs on a 200-case adversarial set | SPEC |
+| R-067 | Pinned tones never disappear; unsafe ones are disabled with a reason | User, 2026-11-15 | `UI_SPEC.md` §3.10 | pinned row | pinned-present test in all 8 card states | SPEC |
+| R-068 | Pinned defaults: Professional, Gen Z, Energetic, Casual, Funny + one personal slot | User, 2026-11-15 | `TONES.md` §1.1 | pinned config | 6 chips max, personal slot persists | SPEC |
+| R-069 | Mature content rating and descriptors where adult mode ships | User, 2026-11-15 | `MARKETING.md` §6 | store metadata | rating matches feature set | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 

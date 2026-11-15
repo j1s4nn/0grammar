@@ -27,7 +27,7 @@ grant.** The table below is therefore a licence register as much as a data plan.
 | Synthetic EMOJI | emoji placement | 300k | generated | shipping |
 | Synthetic LEARN | tips | 250k | generated | shipping |
 | Synthetic TENSE | tense triples | 400k | generated | shipping |
-| Synthetic TONE | 35 status-tone rewrites | 140k | generated | shipping |
+| Synthetic TONE | 36 status-tone rewrites | 144k | generated | shipping |
 | Phrase bank | idioms, proverbs, phrasal verbs, collocations, connectives | 800 entries | original curation; proverbs public domain, definitions written in-house | shipping |
 | Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
 
@@ -73,11 +73,17 @@ carries senses, offensiveness score (0–3), region, first-seen date, review dat
 Terms move to `dated` after 24 months and `retired` after 36. Offensiveness ≥ 2 is never eligible
 for suggestion, only for explanation in LEARN.
 
-**3.9 Tone data.** 35 tones × 4,000 pairs = 140,000. Generation is conditioned on the structured
+**3.9 Tone data.** 36 tones × 4,000 pairs = 144,000. Generation is conditioned on the structured
 style profile in `docs/TONES.md`, not on free-form instructions, so the same tone stays consistent
 across samples. Every pair passes the standard meaning filter (entities, numbers, negation, length
 ratio), plus a register check: the output must score higher on its own tone profile than on the
-other 34. 100 human-checked samples per tone form the eval split.
+other 35. 100 human-checked samples per tone form the eval split.
+
+**3.10 Adult data policy.** The tone corpus contains flirtatious and suggestive language, never
+graphic sexual content. Sources are synthetic, conditioned on the `Naughty` profile, and filtered
+against three absolute exclusions: minors, non-consent, and coercion. No scraped adult corpus is
+used, so there is no licence or victim-consent problem to inherit. The eval split for `Naughty` is
+reviewed twice — once for tone, once for safety — and a single policy violation blocks the release.
 
 Both banks are shipped offline and versioned with the app; there is no live fetch, so a stale bank
 is visible and honest rather than silently wrong.

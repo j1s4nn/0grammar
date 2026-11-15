@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v7.0
+# 0grammar — Master Plan v8.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -39,7 +39,7 @@ keystroke capture, no network, no telemetry.
 | Action | Behaviour | Hard limits |
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
-| `VIBE:*` | Tone rewrite in 7 registers (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z) plus 35 status tones surfaced by context, meaning preserved, 1–2 contextual emoji | ≤120 words full rewrite; 121–200 words span-edit only; at most 4 tone chips inline; never introduces entities, numbers, or claims |
+| `VIBE:*` | Tone rewrite: 7 registers, a pinned row that never disappears, and 36 context-recommended status tones including an opt-in adult tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
 | `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
 | `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
 | `LEARN` | One-sentence colour-coded tip for the mistakes present | ≤15 words; lazy; writes to the mistake ledger |
@@ -109,8 +109,8 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 - [ ] Phrase bank: 800 curated entries (idiom, proverb, phrasal verb, collocation, connective) with register, region, connotation, sensitivity class, gloss, example, version
 - [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
 - [ ] Phrase guide content: three explainer pages plus browsable bank data
-- [ ] Tone catalog: 35 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set
-- [ ] Tone dataset: 140k style-conditioned pairs, entailment-filtered, 100 evals per tone
+- [ ] Tone catalog: 36 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
+- [ ] Tone dataset: 144k style-conditioned pairs, entailment-filtered, 100 evals per tone
 - [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE, TONE
 - [ ] Dedup (MinHash), contamination check (13-gram), split manifests
 - [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
@@ -185,7 +185,8 @@ Audit: `audit/<date>_P5_memory.md`.
 - [ ] Phrase panel: per-sentence suggestions, type filters, density cap, apply-selected
 - [ ] Phrase guide screen with browsable bank
 - [ ] Gen Z vibe pill with first-use warning
-- [ ] Contextual tone chips: at most 4 inline, `More` sheet with 5 groups, tone guide
+- [ ] Contextual tone chips: pinned row always visible, up to 4 recommended, `More` sheet, tone guide
+- [ ] Adult mode: 18+ gate, `Naughty` behind `More → Adult`, minor/non-consent hard blocks
 - [ ] LEARN slang explanation line (meaning + register)
 - [ ] Tense segmented control
 - [ ] Android `ACTION_PROCESS_TEXT` target with read-only flag
@@ -203,6 +204,7 @@ Audit: `audit/<date>_P6_ui.md`.
 - [ ] Installers: Windows MSI, macOS DMG (notarised), Linux AppImage/deb
 - [ ] Android AAB (signed), iOS IPA via macOS runner
 - [ ] Privacy policy, store listings, third-party notices
+- [ ] Mature content rating and descriptors where adult mode ships
 - [ ] Security policy (`SECURITY.md`), disclosure contact, release security checklist
 - [ ] Signed installers on all five platforms; reproducible build check
 - [ ] Marketing: social preview 1280×640, repo description and topics, store copy, launch post
@@ -228,7 +230,8 @@ Audit: `audit/<date>_P7_release.md`.
 | Tense | Model selects, deterministic morphology table spells | `docs/ARCH.md` §5 |
 | Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
-| Status tones | 35 tones, contextual surfacing, max 4 chips, hard context gates | `docs/TONES.md` |
+| Status tones | 36 tones, pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
+| Adult mode | opt-in 18+, suggestive not explicit, hard blocks, never auto-recommended | `docs/TONES.md` §5.7 |
 | Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
@@ -268,6 +271,8 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Contention test is part of the SLO gate | "fast on an idle machine" is not the product claim |
 | 2026-11-15 | Control block widened to 128 slots (66 used) | 35 status tones plus 31 task tokens need a single resize before training |
 | 2026-11-15 | Status tones are contextual, max 4 inline | a 35-chip menu is unusable in a floating card |
+| 2026-11-15 | Pinned tones are disabled, never removed, in unsafe contexts | hiding a familiar control is worse than explaining why it is off |
+| 2026-11-15 | Adult mode is opt-in, suggestive not explicit, hard-blocked on minors/non-consent | handles adult users without becoming an explicit-content generator |
 | 2026-11-15 | Tone style is a structured profile, not free text | keeps 140k pairs consistent and debuggable |
 
 ## 7. Language boundary

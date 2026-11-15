@@ -5,7 +5,7 @@ Two independent layers.
 | Layer | Count | Purpose | Visibility |
 |---|---|---|---|
 | **Register vibes** | 7 | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z | always available |
-| **Status tones** | 35 | voice of a moment: Busy, Chilling, Studying, Coffee, Do Not Disturb … | surfaced by context, never all at once |
+| **Status tones** | 36 | voice of a moment: Busy, Chilling, Studying, Coffee, Do Not Disturb, Naughty … | surfaced by context, never all at once |
 
 A user picks a register when they care about formality. They pick a status tone when they care about
 *how they sound right now*. Both feed the same decoder; the verifier does not relax for either.
@@ -26,6 +26,22 @@ Hard filters run before ranking:
 3. If context confidence < 0.55, no tone chips are shown at all — only the seven register vibes.
 4. Sensitive contexts (condolence, legal, medical, complaint, apology) allow only the
    `sensitive_safe` set below.
+
+### 1.1 Pinned row — never disappears
+
+Five chips are always present: **Professional, Gen Z, Energetic, Casual, Funny**. The user can pin
+one more (or swap one out) after 20 accepted rewrites, giving a personal "most used" slot.
+
+Pinned tones are **never removed** from the card. In a context where a pinned tone is unsafe (Gen Z
+in a condolence message, Casual in a legal notice), the chip stays visible but is **disabled with a
+one-line reason**. Visible and selectable are different states; hiding a familiar control is worse
+than explaining why it is off.
+
+### 1.2 Recommended row — what changes with context
+
+Below the pinned row, up to four tones are recommended for the current message, excluding anything
+already pinned. This is the only part of the tone UI that changes between messages. Everything else
+lives behind `More` (36 entries, five groups plus Adult).
 
 ## 2. Style profile
 
@@ -106,6 +122,12 @@ gives the trainer a compact target:
 |---|---|---|---|---|---|---|---|
 | 47 | (Mysterious) | coy, withheld, short | 4 | 1 | 2 | 2 | none |
 
+### Adult (18+, opt-in)
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 66 | Naughty | playful, flirtatious, cheeky, suggestive but never explicit | 2 | 5 | 1 | 4 | low |
+
 ## 4. Context gating
 
 | Context | Allowed groups | Blocked tones |
@@ -117,6 +139,10 @@ gives the trainer a compact target:
 | food or drink | Coffee, Milk Tea, Eating, Chilling | Fighting, DND |
 | fitness | Workout, Energetic, We Got This | Sleeping, Zoning Out |
 | late night | Sleeping, Low Mood, Chilling, Music | Workout, Hardworking |
+
+Adult mode, when enabled, adds one rule: `Naughty` is available only in private/casual contexts and
+only when the minor-reference and non-consent checks both pass. It is never recommended automatically;
+it lives in `More → Adult`.
 
 `sensitive_safe` = Happy, We Got This, Low Mood, Exhausted, Thinking, Busy, Do Not Disturb.
 
@@ -132,12 +158,35 @@ gives the trainer a compact target:
    one wins, once, and remembers the answer for the session.
 6. Every chip has a one-line voice description on hover/focus. No cryptic labels.
 
+### 5.7 Adult mode and the Naughty tone
+
+The product is used by adults writing real messages, some of them flirtatious. It does not
+moralise, and it does not break when the text is adult. It also does not become an explicit-content
+generator.
+
+- **Opt-in, off by default.** Onboarding asks for an 18+ confirmation once. Until then `Naughty` is
+  absent from every surface and adult vocabulary is never suggested.
+- **Suggestive, not explicit.** `Naughty` rewrites toward playful, flirtatious, cheeky. It does not
+  produce graphic sexual content. If a request would require it, the result falls back to the
+  nearest safe tone and says so.
+- **Hard blocks, no partial output.** Any reference to minors, non-consent, coercion, or incest makes
+  adult tones unavailable and the rewrite refuses outright. Ambiguity resolves to refusal, not to a
+  best guess.
+- **Never recommended.** `Naughty` appears only under `More → Adult`; it is never auto-surfaced, even
+  with Smart Mode priors.
+- **Professional and sensitive contexts.** Suppressed, like every other playful tone.
+- **Adult text is handled normally otherwise.** FIX preserves profanity and adult wording instead of
+  censoring it. Silently sanitising a user's message is a correctness bug, not politeness.
+- **Local only.** Adult content never leaves the device and is never stored, like all other text.
+- **Store rating.** The release ships with a mature rating and accurate content descriptors where
+  adult mode is included.
+
 ## 6. Training and cost
 
 | Item | Value |
 |---|---|
-| Data | 35 tones × 4,000 pairs = 140,000, style-profile-conditioned, entailment-filtered |
-| Eval | 100 human-checked samples per tone |
+| Data | 36 tones × 4,000 pairs = 144,000, style-profile-conditioned, entailment-filtered |
+| Eval | 100 human-checked samples per tone (Naughty reviewed twice, for tone and for safety) |
 | Gate | meaning preservation ≥ 0.97; voice-match ≥ 0.90 by blind pairwise rating |
 | Params | `tone_logits` head, 35 × 512 = 18 K (negligible) |
 | Runtime cost | ranking 35 vectors < 0.2 ms; generation identical to Vibe |
@@ -146,5 +195,6 @@ gives the trainer a compact target:
 ## 7. Tone guide (in-app)
 
 The `More` sheet links to a short guide: what a tone changes, what it never changes, which tones are
-safe at work, and why "Saving the World" is not for a resignation letter. Same educative posture as
-the phrase guide, because the product's job is to teach, not to decorate.
+safe at work, why "Saving the World" is not for a resignation letter, and — behind the adult gate —
+what `Naughty` will and will not do. Same educative posture as the phrase guide, because the
+product's job is to teach, not to decorate.

@@ -92,6 +92,11 @@ no arrows, no emoji.
 your own device. Select text in any app, tap the trigger, and the fix appears in about 25
 milliseconds — without uploading a single character.
 
+**Age rating:** the base product is rated for general use. Adult mode is an optional 18+ feature with
+its own confirmation; where it ships enabled in the build, the store listing declares a mature rating
+and accurate descriptors. The rating must match what the build actually contains, not what the
+marketing prefers.
+
 **Screenshot captions:** "Select. Fix. Done." · "Seven tones, meaning preserved." · "Phrases you
 choose, one per sentence." · "See the mistakes you repeat." · "Works with the network off."
 
