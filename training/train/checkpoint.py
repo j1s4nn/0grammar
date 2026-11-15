@@ -142,8 +142,10 @@ def save(
         "model": {key: value.detach().half() for key, value in model.state_dict().items()},
         "light": True,
     }
-    light_path = directory / "latest_model.pt"
-    light_tmp = directory / "latest_model.pt.tmp"
+    light_path = directory / f"latest_model_{step:07d}.pt"
+    light_tmp = directory / f"latest_model_{step:07d}.pt.tmp"
+    for old_light in sorted(directory.glob("latest_model_*.pt"))[:-2]:
+        old_light.unlink(missing_ok=True)
     torch.save(light, light_tmp)
     os.replace(light_tmp, light_path)
     if hf_repo:
