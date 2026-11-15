@@ -139,6 +139,20 @@ logged; the UI shows which rung produced the result.
 - **First use.** A one-time dialog states that Gen Z slang reads as very informal and can land
   badly in the wrong context. No nagging afterwards.
 
+**4.6 Status tones.** Thirty-five voices, grouped as Feelings, Work & Study, Activities, Breaks and
+More (full catalog and style profiles in `docs/TONES.md`).
+
+- **Contextual, not a menu.** The card shows at most four tone chips, ranked by
+  `0.6 · context_match + 0.3 · smart_priors + 0.1 · recency`, after hard filters that drop any tone
+  whose allowed contexts do not match. Below 0.55 context confidence, no tone chips appear at all.
+- **Hard safety gates.** Sensitive contexts allow only the `sensitive_safe` set; playful and
+  mock-heroic tones are dropped before ranking, not down-weighted.
+- **Structured style.** Each tone is a profile (brevity, warmth, formality, energy, emoji policy,
+  caps, slang allowance) rather than a free-form instruction, which keeps 140k training pairs
+  consistent and makes failures debuggable.
+- **Cost.** `tone_logits` is 35 × 512 = 18 K parameters; ranking is 35 dot products (< 0.2 ms);
+  generation uses the same decoder and the same verifier as Vibe.
+
 ## 5. TENSE
 
 The model decides *which* verbs, auxiliaries, and copulas to shift and which aspect to use. A

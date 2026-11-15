@@ -12,19 +12,20 @@ Total **16,384** ids.
 | 0–4 | `<pad>` `<bos>` `<eos>` `<unk>` `<sep>` | 5 |
 | 5 | `<FIX>` | 1 |
 | 6 | `<LEARN>` | 1 |
-| 7–12 | `<VIBE:PRO>` `<VIBE:ELEGANT>` `<VIBE:EMOTIONAL>` `<VIBE:FUNNY>` `<VIBE:ENERGETIC>` `<VIBE:CASUAL>` | 6 |
-| 13–15 | `<TENSE:PRESENT>` `<TENSE:PAST>` `<TENSE:FUTURE>` | 3 |
-| 16–19 | `<THINK:1>` … `<THINK:4>` | 4 |
-| 20–24 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
-| 25 | `<VIBE:GENZ>` | 1 |
+| 7–13 | `<VIBE:PRO>` `<VIBE:ELEGANT>` `<VIBE:EMOTIONAL>` `<VIBE:FUNNY>` `<VIBE:ENERGETIC>` `<VIBE:CASUAL>` `<VIBE:GENZ>` | 7 |
+| 14–16 | `<TENSE:PRESENT>` `<TENSE:PAST>` `<TENSE:FUTURE>` | 3 |
+| 17–20 | `<THINK:1>` … `<THINK:4>` | 4 |
+| 21–25 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
 | 26–30 | `<PHRASE:IDIOM>` `<PHRASE:PROVERB>` `<PHRASE:VERB>` `<PHRASE:COLLOC>` `<PHRASE:FORMAL>` | 5 |
-| 31–63 | reserved (33) | 33 |
-| 64–183 | 120 canonical emoji | 120 |
-| 184–16383 | byte-level BPE merges | 16,200 |
+| 31–65 | 35 status tones, `<TONE:*>` (catalog in `docs/TONES.md`) | 35 |
+| 66–127 | reserved (62) | 62 |
+| 128–247 | 120 canonical emoji | 120 |
+| 248–16383 | byte-level BPE merges | 16,136 |
 
-64 control slots, of which 31 are used. The block is sized at 64 so phrase, slang and future task
-tokens do not force another vocabulary migration. The table is asserted in `zero_grammar_core::spec`:
-exactly 64 entries, contiguous ids, unique names, all < 16,384, remaining slots named `<reserved:*>`.
+128 control slots, of which 66 are used. The tone catalog is why the block was widened from 64:
+thirty-five additional task tokens would otherwise have forced a vocabulary migration mid-project.
+The table is asserted in `zero_grammar_core::spec`: exactly 128 entries, contiguous ids, unique
+names, all < 16,384, remaining slots named `<reserved:*>`, and all 35 tone names present.
 
 ### 1.1 Normalisation
 Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of
@@ -63,6 +64,7 @@ All tensors are named exactly as below; the Rust loader rejects any mismatch.
 | out | `topic_logits` | float32 | `[B, 12]` |
 | out | `tense_logits` | float32 | `[B, S, 3]` |
 | out | `phrase_logits` | float32 | `[B, S, 2]` |
+| out | `tone_logits` | float32 | `[B, 35]` |
 
 `edit_logits` index order is fixed: `0 KEEP, 1 DELETE, 2 REPLACE_CAND, 3 APPEND_CAND, 4 MERGE,
 5 SPLIT, 6 TRANSFORM_CASE, 7 TRANSFORM_VERB`. Replacement *content* is never predicted here: it is
@@ -124,6 +126,7 @@ run. Export success is not evidence.
 | TENSE | deterministic tag argmax + morphology; no decoder |
 | LEARN | greedy, ≤16 tokens, stop at `<eos>` |
 | VIBE | greedy with constrained candidates; emoji ids permitted only in emoji slots |
+| VIBE + tone | same as VIBE, conditioned on one `<TONE:*>` token; context gating happens in Rust before decoding |
 
 Randomness is disabled in production. Evaluation may enable sampling with a fixed seed, recorded in
 the artifact manifest.

@@ -7,20 +7,20 @@
 /// Total vocabulary size, including control tokens and emoji.
 pub const VOCAB_SIZE: u32 = 16_384;
 
-/// Number of reserved control slots. Sized at 64 so new task tokens never force a
-/// vocabulary migration again; 31 are in use.
-pub const CONTROL_SLOT_COUNT: usize = 64;
+/// Number of reserved control slots. Sized at 128 so the tone catalog and future task
+/// tokens fit without another migration; 66 are in use.
+pub const CONTROL_SLOT_COUNT: usize = 128;
 
-/// First emoji id. Emoji occupy `[64, 184)`.
-pub const EMOJI_FIRST_ID: u32 = 64;
+/// First emoji id. Emoji occupy `[128, 248)`.
+pub const EMOJI_FIRST_ID: u32 = 128;
 
 /// Number of canonical, single-token emoji.
 pub const EMOJI_COUNT: u32 = 120;
 
-/// First byte-level BPE merge id. Merges occupy `[184, 16384)`.
+/// First byte-level BPE merge id. Merges occupy `[248, 16384)`.
 pub const MERGE_FIRST_ID: u32 = EMOJI_FIRST_ID + EMOJI_COUNT;
 
-/// Number of BPE merges (`16_200`).
+/// Number of BPE merges (`16_136`).
 pub const MERGE_COUNT: u32 = VOCAB_SIZE - MERGE_FIRST_ID;
 
 /// A named control token and its frozen id.
@@ -28,7 +28,7 @@ pub const MERGE_COUNT: u32 = VOCAB_SIZE - MERGE_FIRST_ID;
 pub struct ControlToken {
     /// Token string as it appears in the tokenizer metadata.
     pub name: &'static str,
-    /// Frozen id in the 0..64 control block.
+    /// Frozen id in the 0..128 control block.
     pub id: u32,
 }
 
@@ -36,72 +36,145 @@ const fn ct(name: &'static str, id: u32) -> ControlToken {
     ControlToken { name, id }
 }
 
-/// The 64 reserved control slots. Thirty-one are in use; the rest stay reserved.
+/// The 128 reserved control slots. Sixty-six are in use; the rest stay reserved.
 pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
+    // 0..4 structural
     ct("<pad>", 0),
     ct("<bos>", 1),
     ct("<eos>", 2),
     ct("<unk>", 3),
     ct("<sep>", 4),
+    // 5..6 tasks
     ct("<FIX>", 5),
     ct("<LEARN>", 6),
+    // 7..13 register vibes
     ct("<VIBE:PRO>", 7),
     ct("<VIBE:ELEGANT>", 8),
     ct("<VIBE:EMOTIONAL>", 9),
     ct("<VIBE:FUNNY>", 10),
     ct("<VIBE:ENERGETIC>", 11),
     ct("<VIBE:CASUAL>", 12),
-    ct("<TENSE:PRESENT>", 13),
-    ct("<TENSE:PAST>", 14),
-    ct("<TENSE:FUTURE>", 15),
-    ct("<THINK:1>", 16),
-    ct("<THINK:2>", 17),
-    ct("<THINK:3>", 18),
-    ct("<THINK:4>", 19),
-    ct("<EMOJI:ON>", 20),
-    ct("<EMOJI:OFF>", 21),
-    ct("<FULLFORM:OFF>", 22),
-    ct("<FULLFORM:SMART>", 23),
-    ct("<FULLFORM:ALWAYS>", 24),
-    ct("<VIBE:GENZ>", 25),
+    ct("<VIBE:GENZ>", 13),
+    // 14..16 tense
+    ct("<TENSE:PRESENT>", 14),
+    ct("<TENSE:PAST>", 15),
+    ct("<TENSE:FUTURE>", 16),
+    // 17..20 deliberation
+    ct("<THINK:1>", 17),
+    ct("<THINK:2>", 18),
+    ct("<THINK:3>", 19),
+    ct("<THINK:4>", 20),
+    // 21..25 toggles
+    ct("<EMOJI:ON>", 21),
+    ct("<EMOJI:OFF>", 22),
+    ct("<FULLFORM:OFF>", 23),
+    ct("<FULLFORM:SMART>", 24),
+    ct("<FULLFORM:ALWAYS>", 25),
+    // 26..30 phrase types
     ct("<PHRASE:IDIOM>", 26),
     ct("<PHRASE:PROVERB>", 27),
     ct("<PHRASE:VERB>", 28),
     ct("<PHRASE:COLLOC>", 29),
     ct("<PHRASE:FORMAL>", 30),
-    ct("<reserved:31>", 31),
-    ct("<reserved:32>", 32),
-    ct("<reserved:33>", 33),
-    ct("<reserved:34>", 34),
-    ct("<reserved:35>", 35),
-    ct("<reserved:36>", 36),
-    ct("<reserved:37>", 37),
-    ct("<reserved:38>", 38),
-    ct("<reserved:39>", 39),
-    ct("<reserved:40>", 40),
-    ct("<reserved:41>", 41),
-    ct("<reserved:42>", 42),
-    ct("<reserved:43>", 43),
-    ct("<reserved:44>", 44),
-    ct("<reserved:45>", 45),
-    ct("<reserved:46>", 46),
-    ct("<reserved:47>", 47),
-    ct("<reserved:48>", 48),
-    ct("<reserved:49>", 49),
-    ct("<reserved:50>", 50),
-    ct("<reserved:51>", 51),
-    ct("<reserved:52>", 52),
-    ct("<reserved:53>", 53),
-    ct("<reserved:54>", 54),
-    ct("<reserved:55>", 55),
-    ct("<reserved:56>", 56),
-    ct("<reserved:57>", 57),
-    ct("<reserved:58>", 58),
-    ct("<reserved:59>", 59),
-    ct("<reserved:60>", 60),
-    ct("<reserved:61>", 61),
-    ct("<reserved:62>", 62),
-    ct("<reserved:63>", 63),
+    // 31..65 status tones (35)
+    ct("<TONE:FUN>", 31),
+    ct("<TONE:CHECKIN>", 32),
+    ct("<TONE:WORKOUT>", 33),
+    ct("<TONE:COFFEE>", 34),
+    ct("<TONE:MILKTEA>", 35),
+    ct("<TONE:EATING>", 36),
+    ct("<TONE:PARENT>", 37),
+    ct("<TONE:SAVIOR>", 38),
+    ct("<TONE:SELFIE>", 39),
+    ct("<TONE:MEDITATING>", 40),
+    ct("<TONE:CHILL>", 41),
+    ct("<TONE:SLEEPING>", 42),
+    ct("<TONE:CAT>", 43),
+    ct("<TONE:DOG>", 44),
+    ct("<TONE:GAMING>", 45),
+    ct("<TONE:MUSIC>", 46),
+    ct("<TONE:MYSTERIOUS>", 47),
+    ct("<TONE:HAPPY>", 48),
+    ct("<TONE:BROKEN>", 49),
+    ct("<TONE:LUCK>", 50),
+    ct("<TONE:WEGOTTHIS>", 51),
+    ct("<TONE:EXHAUSTED>", 52),
+    ct("<TONE:ZONING>", 53),
+    ct("<TONE:FIGHTING>", 54),
+    ct("<TONE:LOWMOOD>", 55),
+    ct("<TONE:THINKING>", 56),
+    ct("<TONE:ENERGETIC>", 57),
+    ct("<TONE:BOT>", 58),
+    ct("<TONE:HARDWORKING>", 59),
+    ct("<TONE:STUDYING>", 60),
+    ct("<TONE:BUSY>", 61),
+    ct("<TONE:SLACKIN>", 62),
+    ct("<TONE:WORKTRIP>", 63),
+    ct("<TONE:RUSHING>", 64),
+    ct("<TONE:DND>", 65),
+    // 66..127 reserved
+    ct("<reserved:66>", 66),
+    ct("<reserved:67>", 67),
+    ct("<reserved:68>", 68),
+    ct("<reserved:69>", 69),
+    ct("<reserved:70>", 70),
+    ct("<reserved:71>", 71),
+    ct("<reserved:72>", 72),
+    ct("<reserved:73>", 73),
+    ct("<reserved:74>", 74),
+    ct("<reserved:75>", 75),
+    ct("<reserved:76>", 76),
+    ct("<reserved:77>", 77),
+    ct("<reserved:78>", 78),
+    ct("<reserved:79>", 79),
+    ct("<reserved:80>", 80),
+    ct("<reserved:81>", 81),
+    ct("<reserved:82>", 82),
+    ct("<reserved:83>", 83),
+    ct("<reserved:84>", 84),
+    ct("<reserved:85>", 85),
+    ct("<reserved:86>", 86),
+    ct("<reserved:87>", 87),
+    ct("<reserved:88>", 88),
+    ct("<reserved:89>", 89),
+    ct("<reserved:90>", 90),
+    ct("<reserved:91>", 91),
+    ct("<reserved:92>", 92),
+    ct("<reserved:93>", 93),
+    ct("<reserved:94>", 94),
+    ct("<reserved:95>", 95),
+    ct("<reserved:96>", 96),
+    ct("<reserved:97>", 97),
+    ct("<reserved:98>", 98),
+    ct("<reserved:99>", 99),
+    ct("<reserved:100>", 100),
+    ct("<reserved:101>", 101),
+    ct("<reserved:102>", 102),
+    ct("<reserved:103>", 103),
+    ct("<reserved:104>", 104),
+    ct("<reserved:105>", 105),
+    ct("<reserved:106>", 106),
+    ct("<reserved:107>", 107),
+    ct("<reserved:108>", 108),
+    ct("<reserved:109>", 109),
+    ct("<reserved:110>", 110),
+    ct("<reserved:111>", 111),
+    ct("<reserved:112>", 112),
+    ct("<reserved:113>", 113),
+    ct("<reserved:114>", 114),
+    ct("<reserved:115>", 115),
+    ct("<reserved:116>", 116),
+    ct("<reserved:117>", 117),
+    ct("<reserved:118>", 118),
+    ct("<reserved:119>", 119),
+    ct("<reserved:120>", 120),
+    ct("<reserved:121>", 121),
+    ct("<reserved:122>", 122),
+    ct("<reserved:123>", 123),
+    ct("<reserved:124>", 124),
+    ct("<reserved:125>", 125),
+    ct("<reserved:126>", 126),
+    ct("<reserved:127>", 127),
 ];
 
 /// Why a vocabulary table is invalid.
@@ -123,7 +196,7 @@ impl core::fmt::Display for SpecError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let msg = match self {
             Self::WrongSlotCount => "control table size does not match CONTROL_SLOT_COUNT",
-            Self::NonContiguousIds => "control ids must be the contiguous range 0..64",
+            Self::NonContiguousIds => "control ids must be the contiguous range 0..128",
             Self::IdOutOfRange => "a token id is outside the vocabulary",
             Self::DuplicateName => "duplicate token name",
             Self::RangeMismatch => "emoji and merge ranges do not partition the vocabulary",
@@ -213,9 +286,9 @@ mod tests {
     }
 
     #[test]
-    fn exactly_sixty_four_slots() {
-        assert_eq!(CONTROL_TOKENS.len(), 64);
-        assert_eq!(CONTROL_SLOT_COUNT, 64);
+    fn exactly_one_hundred_twenty_eight_slots() {
+        assert_eq!(CONTROL_TOKENS.len(), 128);
+        assert_eq!(CONTROL_SLOT_COUNT, 128);
     }
 
     #[test]
@@ -235,7 +308,53 @@ mod tests {
     }
 
     #[test]
-    fn every_required_task_token_exists() {
+    fn every_tone_token_exists() {
+        let tones = [
+            "FUN",
+            "CHECKIN",
+            "WORKOUT",
+            "COFFEE",
+            "MILKTEA",
+            "EATING",
+            "PARENT",
+            "SAVIOR",
+            "SELFIE",
+            "MEDITATING",
+            "CHILL",
+            "SLEEPING",
+            "CAT",
+            "DOG",
+            "GAMING",
+            "MUSIC",
+            "MYSTERIOUS",
+            "HAPPY",
+            "BROKEN",
+            "LUCK",
+            "WEGOTTHIS",
+            "EXHAUSTED",
+            "ZONING",
+            "FIGHTING",
+            "LOWMOOD",
+            "THINKING",
+            "ENERGETIC",
+            "BOT",
+            "HARDWORKING",
+            "STUDYING",
+            "BUSY",
+            "SLACKIN",
+            "WORKTRIP",
+            "RUSHING",
+            "DND",
+        ];
+        assert_eq!(tones.len(), 35, "the catalog must stay at 35 tones");
+        for tone in tones {
+            let name = format!("<TONE:{tone}>");
+            assert!(control_id(&name).is_some(), "missing {name}");
+        }
+    }
+
+    #[test]
+    fn core_task_tokens_exist() {
         let required = [
             "<FIX>",
             "<LEARN>",
@@ -264,7 +383,7 @@ mod tests {
             "<PHRASE:COLLOC>",
             "<PHRASE:FORMAL>",
         ];
-        assert_eq!(required.len(), 26, "26 of 64 slots must be in use");
+        assert_eq!(required.len(), 26);
         for name in required {
             assert!(control_id(name).is_some(), "missing {name}");
         }
@@ -272,21 +391,21 @@ mod tests {
 
     #[test]
     fn ranges_partition_the_vocabulary() {
-        assert_eq!(EMOJI_FIRST_ID, 64);
-        assert_eq!(MERGE_FIRST_ID, 184);
-        assert_eq!(MERGE_COUNT, 16_200);
+        assert_eq!(EMOJI_FIRST_ID, 128);
+        assert_eq!(MERGE_FIRST_ID, 248);
+        assert_eq!(MERGE_COUNT, 16_136);
         assert_eq!(
             CONTROL_SLOT_COUNT as u32 + EMOJI_COUNT + MERGE_COUNT,
             VOCAB_SIZE
         );
-        assert!(is_control(0) && is_control(63) && !is_control(64));
-        assert!(is_emoji(64) && is_emoji(183) && !is_emoji(184));
-        assert!(is_merge(184) && is_merge(16_383) && !is_merge(16_384));
+        assert!(is_control(0) && is_control(127) && !is_control(128));
+        assert!(is_emoji(128) && is_emoji(247) && !is_emoji(248));
+        assert!(is_merge(248) && is_merge(16_383) && !is_merge(16_384));
     }
 
     #[test]
     fn remaining_slots_are_reserved() {
-        let used = 31;
+        let used = 66;
         let reserved = CONTROL_TOKENS[used..]
             .iter()
             .filter(|token| token.name.starts_with("<reserved:"))
@@ -301,6 +420,6 @@ mod tests {
             assert_eq!(control_name(token.id), Some(token.name));
         }
         assert_eq!(control_id("<nope>"), None);
-        assert_eq!(control_name(99), None);
+        assert_eq!(control_name(200), None);
     }
 }

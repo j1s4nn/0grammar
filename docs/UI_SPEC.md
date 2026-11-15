@@ -43,7 +43,8 @@ selection in an elevated window.
 | Header | product mark, `Refresh` icon, `×` close |
 | Diff body | word-level diff, colour roles in §5, original and corrected in the same reading position |
 | Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
-| Vibe pills | 7 pills (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z); selected pill persists for the session |
+| Vibe pills | 7 register pills; selected pill persists for the session |
+| Tone chips | at most 4 context-selected status tones, plus `More` for the full grouped sheet |
 | Phrase button | opens the phrase panel for the corrected text |
 | Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
 | Toggles | emoji on/off, full form `Off/Smart/Always`, Smart Mode |
@@ -139,6 +140,34 @@ Reachable from the panel and from Settings. Three pages plus a browser:
 
 The guide is content, shipped offline, versioned with the bank.
 
+### 3.10 Tone sheet
+
+The card shows at most four tone chips. `More` opens a sheet with the full catalog in five groups:
+
+```
+Tone                         [?]
+[ Feelings ] [ Work & Study ] [ Activities ] [ Breaks ] [ More ]
+
+  Happy        Studying      Coffee        Chillin' at Home
+  We Got This  Busy          Workout       Music
+  Thinking     Do Not Disturb
+
+  Selected: Busy      [ Apply ]
+```
+
+Rules:
+
+- Chips are **context-selected**. A tone that does not fit the detected context is absent, not
+  greyed out.
+- In sensitive contexts (condolence, apology, legal, medical, complaint) only the sensitive-safe
+  set is present, and the sheet says why: "Playful tones are hidden for this kind of message."
+- `Fighting` and `Broken` are never auto-suggested; they exist only in the sheet.
+- Each chip has a one-line voice description on hover and focus.
+- Choosing a tone while a conflicting register vibe is active asks once which one wins and
+  remembers the answer for the session.
+- The sheet links to the Tone guide (what a tone changes, what it never changes, which tones are
+  safe at work).
+
 ## 4. Copy strings (canonical)
 
 | Key | Text |
@@ -157,6 +186,10 @@ The guide is content, shipped offline, versioned with the bank.
 | `slang.warning` | Gen Z slang is very informal and can land badly outside casual chat. Use it only where that is the point. |
 | `slang.line` | rizz — charm or charisma; Gen Z slang, not for work email. |
 | `slang.suppressed` | Slang is off for professional text. |
+| `tone.more` | More tones |
+| `tone.none` | No tone fits this message. |
+| `tone.hidden` | Playful tones are hidden for this kind of message. |
+| `tone.conflict` | You chose Casual earlier. Use this tone instead? |
 | `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
 
 Tone: plain, short, no exclamation marks, no marketing.
@@ -222,3 +255,5 @@ warning with the conflicting chord named. No silent no-op shortcuts.
    apply without an explicit selection.
 9. The Gen Z pill shows its warning exactly once, and is visibly disabled in professional contexts.
 10. Every slang or phrase explanation in LEARN is labelled and under 15 words.
+11. The card never renders more than four tone chips; the full catalog is reachable only through
+    `More`; no playful tone appears in a sensitive context.

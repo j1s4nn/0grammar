@@ -1,0 +1,150 @@
+# Status tones
+
+Two independent layers.
+
+| Layer | Count | Purpose | Visibility |
+|---|---|---|---|
+| **Register vibes** | 7 | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z | always available |
+| **Status tones** | 35 | voice of a moment: Busy, Chilling, Studying, Coffee, Do Not Disturb … | surfaced by context, never all at once |
+
+A user picks a register when they care about formality. They pick a status tone when they care about
+*how they sound right now*. Both feed the same decoder; the verifier does not relax for either.
+
+## 1. Why tones are contextual, not a menu
+
+Thirty-five chips in a floating card is a menu nobody reads. The card shows **at most four** tone
+chips chosen from the detected context, plus a `More` button that opens the full grouped sheet.
+
+```
+surface = top4( 0.6 * context_match + 0.3 * smart_priors + 0.1 * recency )
+```
+
+Hard filters run before ranking:
+
+1. A tone whose `allowed_contexts` do not intersect the detected context is dropped.
+2. A tone whose `blocked_contexts` match is dropped, regardless of score.
+3. If context confidence < 0.55, no tone chips are shown at all — only the seven register vibes.
+4. Sensitive contexts (condolence, legal, medical, complaint, apology) allow only the
+   `sensitive_safe` set below.
+
+## 2. Style profile
+
+Each tone is a structured voice, not a free-form instruction. The profile drives generation and
+gives the trainer a compact target:
+
+| Field | Range | Meaning |
+|---|---|---|
+| `brevity` | 1–5 | 1 = expansive, 5 = telegram |
+| `warmth` | 1–5 | 1 = neutral/clinical, 5 = affectionate |
+| `formality` | 1–5 | 1 = chat, 5 = written formal |
+| `energy` | 1–5 | 1 = still, 5 = high |
+| `emoji` | none / low / yes | default emoji policy; the global toggle always wins |
+| `caps` | normal / lower | lowercase styling allowed or not |
+| `slang` | 0–2 | how much Gen Z lexicon is permitted |
+
+## 3. Catalog
+
+35 tones in five groups. `id` is the frozen token id.
+
+### Feelings
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 48 | Happy | bright, simple, genuine | 3 | 5 | 2 | 4 | low |
+| 49 | Broken | quiet, vulnerable, short | 3 | 4 | 1 | 1 | none |
+| 50 | Luck Come to Me | hopeful, lightly playful | 3 | 3 | 2 | 3 | low |
+| 51 | We Got This | encouraging, steady | 2 | 5 | 2 | 5 | yes |
+| 52 | Exhausted | flat, honest, clipped | 2 | 3 | 1 | 1 | none |
+| 53 | Zoning Out | distant, minimal | 2 | 2 | 1 | 1 | none |
+| 54 | Fighting | tense, direct, no cushioning | 2 | 2 | 2 | 3 | none |
+| 55 | Low Mood | soft, understated | 3 | 4 | 2 | 1 | none |
+| 56 | Thinking | measured, provisional | 3 | 2 | 3 | 2 | none |
+| 57 | Energetic | fast, punchy, forward | 2 | 3 | 2 | 5 | yes |
+| 58 | bot | literal, neutral, faintly robotic | 4 | 2 | 4 | 2 | none |
+
+### Work & Study
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 59 | Hardworking | focused, concrete | 3 | 2 | 4 | 4 | none |
+| 60 | Studying | quiet, methodical | 3 | 2 | 3 | 2 | none |
+| 61 | Busy | clipped, efficient, no small talk | 5 | 2 | 4 | 3 | none |
+| 62 | Slackin' | light, self-aware | 2 | 3 | 1 | 3 | low |
+| 63 | Work Trip | practical, travel-log | 3 | 3 | 3 | 2 | none |
+| 64 | Rushing Home | hurried, immediate | 5 | 3 | 2 | 3 | none |
+| 65 | Do Not Disturb | minimal, polite, final | 5 | 1 | 3 | 1 | none |
+
+### Activities
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 31 | Having Fun | loose, upbeat | 2 | 5 | 1 | 5 | yes |
+| 32 | Checking-In | brief status update | 2 | 4 | 2 | 4 | low |
+| 33 | Workout | physical, short bursts | 2 | 3 | 2 | 4 | low |
+| 34 | Coffee | small, warm ritual | 2 | 4 | 1 | 3 | low |
+| 35 | Milk Tea | same as Coffee, softer | 2 | 4 | 1 | 3 | low |
+| 36 | Eating | casual, present-tense | 2 | 4 | 1 | 3 | low |
+| 37 | Super Parent | proud, patient, practical | 2 | 5 | 2 | 4 | low |
+| 38 | Saving the World | mock-heroic, dramatic | 2 | 4 | 2 | 5 | yes |
+| 39 | Taking Selfie | playful, self-referential | 1 | 4 | 1 | 4 | yes |
+
+### Breaks
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 40 | Meditating | slow, even, spacious | 3 | 3 | 2 | 1 | none |
+| 41 | Chillin' at Home | relaxed, lowercase-friendly | 2 | 4 | 1 | 2 | low |
+| 42 | Sleeping | minimal, winding down | 2 | 2 | 1 | 1 | none |
+| 43 | Playing with a Cat | affectionate, distracted | 2 | 5 | 1 | 3 | yes |
+| 44 | Walking a Dog | easy, outdoorsy | 2 | 4 | 1 | 3 | low |
+| 45 | Gaming | brisk, in-group | 2 | 3 | 1 | 4 | low |
+| 46 | Music | ambient, sensory | 2 | 3 | 2 | 3 | low |
+
+### More
+
+| id | Label | Voice | brevity | warmth | formal | energy | emoji |
+|---|---|---|---|---|---|---|---|
+| 47 | (Mysterious) | coy, withheld, short | 4 | 1 | 2 | 2 | none |
+
+## 4. Context gating
+
+| Context | Allowed groups | Blocked tones |
+|---|---|---|
+| professional email, application, report | Work & Study, Thinking | Having Fun, Saving the World, Taking Selfie, Slackin', Gaming, Fighting, Broken |
+| casual chat | all | none |
+| condolence, apology | sensitive set only | playful and mock-heroic tones |
+| legal, medical, complaint | Thinking, Busy, Do Not Disturb | everything playful |
+| food or drink | Coffee, Milk Tea, Eating, Chilling | Fighting, DND |
+| fitness | Workout, Energetic, We Got This | Sleeping, Zoning Out |
+| late night | Sleeping, Low Mood, Chilling, Music | Workout, Hardworking |
+
+`sensitive_safe` = Happy, We Got This, Low Mood, Exhausted, Thinking, Busy, Do Not Disturb.
+
+## 5. Safety and quality rules
+
+1. A tone never changes facts, entities, numbers, or negation. Same verifier as Vibe; failure falls
+   back to the closest register vibe, never to a degraded tone.
+2. A tone never adds emoji beyond its policy and the global toggle.
+3. `Fighting` and `Broken` are never auto-suggested; the user must open `More`.
+4. `bot` must read as deliberately flat, not as broken English. If it fails the fluency check, it is
+   withdrawn.
+5. Tone + register never conflict silently: choosing Casual while a Work tone is active asks which
+   one wins, once, and remembers the answer for the session.
+6. Every chip has a one-line voice description on hover/focus. No cryptic labels.
+
+## 6. Training and cost
+
+| Item | Value |
+|---|---|
+| Data | 35 tones × 4,000 pairs = 140,000, style-profile-conditioned, entailment-filtered |
+| Eval | 100 human-checked samples per tone |
+| Gate | meaning preservation ≥ 0.97; voice-match ≥ 0.90 by blind pairwise rating |
+| Params | `tone_logits` head, 35 × 512 = 18 K (negligible) |
+| Runtime cost | ranking 35 vectors < 0.2 ms; generation identical to Vibe |
+| UI cost | at most 4 chips inline; full sheet behind `More` |
+
+## 7. Tone guide (in-app)
+
+The `More` sheet links to a short guide: what a tone changes, what it never changes, which tones are
+safe at work, and why "Saving the World" is not for a resignation letter. Same educative posture as
+the phrase guide, because the product's job is to teach, not to decorate.
