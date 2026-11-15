@@ -1,4 +1,4 @@
-# UI specification
+﻿# UI specification
 
 This is a build contract, not a mood board. Every screen has states, copy, and acceptance criteria.
 
@@ -36,8 +36,7 @@ selection in an elevated window.
 
 ## 3. Screens
 
-Screens: onboarding (3 steps, includes deliberation disclosure), floating card (compact/expanded),
-Learn drawer, Insights, Settings, About, **About me**, model status, **Muslim library**.
+Screens: onboarding (3 steps, includes deliberation disclosure), floating card (compact/expanded), Learn drawer, Insights, Settings, About me, model status.
 
 ### 3.1 Floating card
 
@@ -175,73 +174,29 @@ Rules:
 - The sheet links to the Tone guide (what a tone changes, what it never changes, which tones are
   safe at work, and — behind the adult gate — what `Naughty` will and will not do).
 
-### 3.11 Muslim library
+### 3.11 About me
 
-A full-window section, not a floating card. Tabs: **Quran · Basics · Living · History ·
-Contributions · Glossary**.
-
-```
-Muslim                                    [ Search ]  [ Bookmarks ]
-[ Quran ] [ Basics ] [ Living ] [ History ] [ Contributions ] [ Glossary ]
-
-  1. Al-Fatihah                                   7 verses
-  ─────────────────────────────────────────────────────────
-  1:1  بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-       In the name of Allah, the Beneficent, the Merciful.
-       ── locked verse, read-only ──
-  1:2  ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ
-       Praise be to Allah, Lord of the Worlds.
-
-  Translation: Pickthall (1930) · public domain      [ About this text ]
-```
-
-Rules:
-
-- Verse blocks are **read-only**: no selection trigger, no tone, no editing, no copy-to-fix.
-- The footer always names the translation and edition; a link explains that a translation is not the
-  Quran itself.
-- One visible disclaimer in About and in the library header: educational content with cited sources,
-  not a fatwa.
-- Search returns verse references and snippets; clicking opens the verse in place.
-- Bookmarks are local, content-free (surah and ayah only), and encrypted like the ledger.
-- Opening the library **disables adult mode for the session** and hides the adult group; the Islamic
-  tone never appears next to `Naughty`.
-- No chat box, no "ask a question" input, no generated religious answer. If the user asks for one,
-  the app explains that it does not generate scripture or rulings.
-
-### 3.12 About me and the creator row
-
-**About me** is one calm screen, not a landing page:
+One button in the header and one calm screen. No landing page, no popups, no "creator" search hijack.
 
 ```
-j1s4nn                                   version 1.0.0
+About me                                  version 1.0.0
+j1s4nn
 Md Jisan Hossen
 0grammar — the grammar checker that never phones home.
 
 [ GitHub ] [ Hugging Face ] [ Kaggle ] [ Website ]
 [ LinkedIn ] [ X ]                         (only if verified)
-
-Educational content with cited sources. Not a fatwa.
-Privacy: no network, no telemetry, no account.
 ```
 
 Rules:
 
 - Links come from `assets/brand.json`; only entries marked `enabled` render. An unverified handle is
-  simply absent, never a guess.
-- Hovering shows the destination domain before the click.
-- The app opens the system browser on an explicit click. It never fetches the page itself.
+  absent, never guessed.
+- Hovering reveals the destination domain before the click.
+- The link opens the system browser on an explicit click. The app never fetches the page itself.
 - No tracking parameters, no shorteners, no affiliate tags.
 - If the config is missing or unsigned, the block renders as text with no links.
 - The model plays no part: no brand token, no training data, no generated link.
-
-**Creator row** in the command palette:
-
-- Triggers only on an exact, case-insensitive match of `j1s4nn` or `@j1s4nn`.
-- A single row: "Creator — j1s4nn", opening the About me screen.
-- The name "Jisan" alone does **not** trigger. It is a common given name; auto-linking it to one
-  person would be wrong for everyone else and reads as spam.
-- It never appears in the writing card, the diff, the ledger, or any message text.
 
 ## 4. Copy strings (canonical)
 | Key | Text |
@@ -268,11 +223,6 @@ Rules:
 | `adult.confirm` | Adult mode produces flirtatious, suggestive rewrites. It is not explicit and never available for text involving minors. Confirm you are 18 or older. |
 | `adult.blocked` | This text can't be rewritten in an adult tone. |
 | `adult.off` | Adult mode is off. |
-| `muslim.disclaimer` | Educational content with cited sources. Not a fatwa. For rulings, consult a qualified scholar you trust. |
-| `muslim.translation` | A translation is an interpretation, not the Quran itself. |
-| `muslim.locked` | Verses are read-only. |
-| `muslim.no_generation` | 0grammar does not generate scripture or religious rulings. It shows verified text. |
-| `muslim.adult_off` | Adult mode is paused while the Muslim library is open. |
 | `about.made_by` | Made by j1s4nn — Md Jisan Hossen. |
 | `about.links` | Only verified profiles are listed. |
 | `creator.row` | Creator — j1s4nn |
@@ -345,10 +295,9 @@ warning with the conflicting chord named. No silent no-op shortcuts.
     `More`; no playful tone appears in a sensitive context.
 12. The pinned row is present in every state, including error and abstain; unsafe pinned chips are
     disabled with a reason, never removed.
-13. With adult mode off, `Naughty` appears nowhere in the UI, in search, or in the guide.
-14. Verse blocks cannot be selected, rewritten, or copied into a fix action.
-15. Opening the Muslim library disables adult mode for the session and hides the adult group.
-16. Every library entry shows its source and edition; the disclaimer is visible without scrolling.
-17. About me renders only enabled links; hovering reveals the destination domain.
-18. The creator row appears only for the exact handle, never for the name alone, and never inside
+13. Naughty is never auto-recommended, never pinned, and appears only under `More`.
+14. About me renders only enabled links; hovering reveals the destination domain.
     the writing card.
+
+
+

@@ -1,4 +1,4 @@
-# Publishing — Hugging Face and Kaggle
+﻿# Publishing — Hugging Face and Kaggle
 
 Artifacts are published to both platforms from one script, from one manifest, with the same hashes.
 The app never depends on either at runtime; they exist for distribution, mirrors, and reproducibility.
@@ -14,7 +14,6 @@ The app never depends on either at runtime; they exist for distribution, mirrors
 | `phrase_bank.i8` | 0.4 MB | 800 × 512 int8 vectors |
 | `lexicon/phrase.json` | ~0.6 MB | 800 curated phrases |
 | `lexicon/slang.json` | ~0.2 MB | 400 curated terms |
-| `quran_pack.ogz` | ~4.2 MB | signed scripture and library pack |
 | `manifest.json` | < 8 KB | paths, sizes, SHA-256, versions, git commit |
 | `manifest.sig` | 64 B | Ed25519 over the manifest |
 | `MODEL_CARD.md` | — | intended use, limits, evals, licences |
@@ -102,3 +101,4 @@ first signed release, so that a half-trained checkpoint never becomes the thing 
 - Load the ONNX files with a stock `onnxruntime` install and run the contract test.
 - Confirm the app's repair path can consume the published bundle.
 - Record the run ids and hashes in `audit/<date>_P7_release.md`.
+

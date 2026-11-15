@@ -1,4 +1,4 @@
-# Guarantees
+﻿# Guarantees
 
 Three tiers. A statement only reaches Tier A if a build rule or a test makes shipping a violation
 impossible. Everything else is measured (Tier B) or explicitly excluded (Tier C).
@@ -34,12 +34,12 @@ Measured in P4 on the hardware matrix in `docs/SLO.md`, enforced in CI with regr
 | B1 | Instant feel on a sentence | FIX ≤ 64 tokens: p50 25 ms, p99 55 ms on H1 |
 | B2 | Stays fast with other apps running | under 80 % CPU and 80 % RAM contention, p95 ≤ 2× the quiet baseline |
 | B3 | No drift over a session | 8 h soak: RSS growth ≤ 5 %, no latency creep > 5 % |
-| B4 | Zero harmful edits | ≤ 3 in 5,000 (95 % CI upper ≤ 0.2 %); engineering target ≤ 0.1 % |
+| B4 | Near-zero harmful edits | ≤ 3 in 5,000 (95 % CI upper ≤ 0.2 %); engineering target ≤ 0.1 % |
 | B5 | Zero critical semantic edits | 0 in 5,000 on the published sample (95 % CI ≤ 0.06 %) |
 | B6 | Protected spans untouched | 0 mutations in 5,000 spans |
 | B7 | Light | core RSS ≤ 90 MB; bundle ≤ 56 MB; cold start ≤ 700 ms |
 
-"Zero error" is defined as **zero harmful edits on the published gate**: an edit that changes
+"Near-zero error" is defined as **zero harmful edits on the published gate**: an edit that changes
 meaning, introduces a new error, or touches a protected span. It does not mean every error in
 English is found — recall is reported honestly, not promised.
 
@@ -48,7 +48,7 @@ English is found — recall is reported honestly, not promised.
 | Not guaranteed | Why |
 |---|---|
 | 100 % grammatical coverage | no GEC system has it; a 50 M on-device model trades recall for precision on purpose |
-| Every application | elevated windows, DRM/protected surfaces, some custom-rendered Electron UIs, and Wayland global selection are OS limits |
+| Every application | elevated windows, DRM/protected surfaces, some custom-rendered Electron UIs, and custom-rendered surfaces are OS limits |
 | Every device | minimum spec below; older hardware degrades or is refused |
 | Literal 0 ms | physics; the promise is perceptual instantness at the published p99 |
 | Battery or thermals | out of scope for v1 targets |
@@ -59,8 +59,6 @@ English is found — recall is reported honestly, not promised.
 | Platform | Minimum |
 |---|---|
 | Windows | 10 1809+, x86-64 with AVX2, 4 GB RAM |
-| macOS | 12+, Apple Silicon or Intel with AVX2, 4 GB RAM |
-| Linux | glibc 2.31+, x86-64 with AVX2, 4 GB RAM |
 | Android | 8.0+, arm64-v8a, 3 GB RAM |
 | iOS | 15+, iPhone 8 or newer |
 
@@ -89,3 +87,4 @@ a cloud tool structurally cannot offer:
 
 The honest trade is recall. The product is built to be silent when unsure rather than clever when
 wrong, because a wrong edit in a job application costs more than a missed comma.
+

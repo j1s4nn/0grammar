@@ -1,4 +1,4 @@
-# Threat model
+﻿# Threat model
 
 ## 1. Assets
 
@@ -50,11 +50,8 @@
 | T16 | Temporary clipboard entry retained by clipboard-history tools | Windows exclude-from-history flag, 2 s wipe, direct UIA/AX preferred | Low |
 | T17 | Ledger read by another local process | AES-256-GCM with an OS-keychain key; no plaintext on disk | Low: a process with keychain access could still decrypt |
 | T18 | A playful status tone lands in a serious message | hard context gates, sensitive-safe set, no auto-suggestion for Fighting/Broken, tone guide | Medium: context detection can miss sarcasm or a sensitive thread |
-| T19 | Adult mode used on text involving minors, or to produce explicit content | 18+ gate, `Naughty` never auto-recommended, hard refusal on minor/non-consent/coercion signals, no graphic output by design | Low-medium: detection is imperfect, so refusal is the default and the tone is opt-in |
-| T20 | A generated verse or hadith is wrong or invented | scripture is never model output; retrieval only; per-verse checksums; signed pack; build-time character comparison | Very low |
-| T21 | Sectarian or political framing in the library | neutral wording, cited sources, no "power" framing, qualified reviewer sign-off | Low-medium: interpretation is inherently contested |
+| T19 | Adult content used to produce material involving minors or non-consent | narrow hard refusal, no partial output, tone never auto-recommended | Low: detection is imperfect, so refusal is the default |
 | T22 | A link in About leads somewhere unexpected or is swapped | allowlist, `enabled` flag, domain shown on hover, no shorteners, no tracking parameters, no in-app fetch | Low |
-| T23 | A user's name is auto-linked to the creator (spam or impersonation) | trigger is the exact handle only, in the palette only, never in text | Low |
 
 ## 5. Permission design (optics matter)
 
@@ -81,3 +78,5 @@ listed so nobody assumes protection that does not exist.
 
 `docs/SECURITY.md` for the hardening programme: release signing, SBOM, fuzzing, reproducible builds,
 clipboard discipline, encrypted ledger, and the per-release security checklist.
+
+
