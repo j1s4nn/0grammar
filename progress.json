@@ -57,7 +57,8 @@
         "evaluation": 0,
         "latency_ram": 0,
         "audit_commit": 0,
-        "pipeline_smoke": 1
+        "pipeline_smoke": 1,
+        "sft_pipeline": 1
       }
     }
   },
