@@ -139,8 +139,8 @@ logged; the UI shows which rung produced the result.
 - **First use.** A one-time dialog states that Gen Z slang reads as very informal and can land
   badly in the wrong context. No nagging afterwards.
 
-**4.6 Status tones.** Thirty-six voices, grouped as Feelings, Work & Study, Activities, Breaks, More
-and Adult (full catalog and style profiles in `docs/TONES.md`).
+**4.6 Status tones.** Twenty voices, grouped as Feelings, Work & Study, Activities, Breaks and Adult
+(full catalog and style profiles in `docs/TONES.md`).
 
 - **Pinned row, never removed.** Professional, Gen Z, Energetic, Casual and Funny are always present,
   plus one user-pinned slot. In an unsafe context a pinned chip is **disabled with a reason**, not
@@ -153,7 +153,7 @@ and Adult (full catalog and style profiles in `docs/TONES.md`).
 - **Structured style.** Each tone is a profile (brevity, warmth, formality, energy, emoji policy,
   caps, slang allowance) rather than a free-form instruction, which keeps the training pairs
   consistent and makes failures debuggable.
-- **Cost.** `tone_logits` is 36 × 512 = 18 K parameters; ranking is 36 dot products (< 0.2 ms);
+- **Cost.** `tone_logits` is 20 × 512 = 10 K parameters; ranking is 20 dot products (< 0.1 ms);
   generation uses the same decoder and the same verifier as Vibe.
 
 **4.7 Adult mode.** Off by default, enabled only after an 18+ confirmation.
@@ -178,6 +178,12 @@ and Adult (full catalog and style profiles in `docs/TONES.md`).
 
 The reason is not modesty, it is risk: generative recall of scripture is the one place where
 "usually correct" is worthless. Retrieval is exact, instant, and auditable.
+
+**4.9 Brand surface.** The About block and the creator row are deterministic UI over
+`assets/brand.json`: zero parameters, zero training, sub-millisecond lookup, and no ability to touch
+user text. Links are allowlisted and open only on an explicit click. The model is never trained on
+brand strings, because a model that emits a handle when it sees a name will eventually emit it in a
+job application (`docs/BRAND.md` §5).
 
 ## 5. TENSE
 

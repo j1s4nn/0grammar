@@ -17,17 +17,17 @@ Total **16,384** ids.
 | 17–20 | `<THINK:1>` … `<THINK:4>` | 4 |
 | 21–25 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
 | 26–30 | `<PHRASE:IDIOM>` `<PHRASE:PROVERB>` `<PHRASE:VERB>` `<PHRASE:COLLOC>` `<PHRASE:FORMAL>` | 5 |
-| 31–66 | 36 status tones, `<TONE:*>` (catalog in `docs/TONES.md`, includes the adult tone) | 36 |
-| 67 | `<VIBE:ISLAMIC>` (register, appended after the tone block) | 1 |
-| 68–127 | reserved (60) | 60 |
+| 31–49 | 19 status tones, `<TONE:*>` (catalog in `docs/TONES.md`) | 19 |
+| 50 | `<TONE:NAUGHTY>` (adult, opt-in) | 1 |
+| 51 | `<VIBE:ISLAMIC>` (eighth register) | 1 |
+| 52–127 | reserved (76) | 76 |
 | 128–247 | 120 canonical emoji | 120 |
 | 248–16383 | byte-level BPE merges | 16,136 |
 
-128 control slots, of which 68 are used. The tone catalog is why the block was widened from 64:
-thirty-six additional task tokens would otherwise have forced a vocabulary migration mid-project.
-The table is asserted in `zero_grammar_core::spec`: exactly 128 entries, contiguous ids, unique
-names, all < 16,384, remaining slots named `<reserved:*>`, all 36 tone names present, and all 8
-register vibes present.
+128 control slots, of which 52 are used. The block is deliberately generous so future task tokens
+never force a vocabulary migration. The table is asserted in `zero_grammar_core::spec`: exactly 128
+entries, contiguous ids, unique names, all < 16,384, remaining slots named `<reserved:*>`, all 20
+tone names present, all 8 register vibes present, and the 16 pruned tones absent.
 
 ### 1.1 Normalisation
 Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of
@@ -66,7 +66,7 @@ All tensors are named exactly as below; the Rust loader rejects any mismatch.
 | out | `topic_logits` | float32 | `[B, 12]` |
 | out | `tense_logits` | float32 | `[B, S, 3]` |
 | out | `phrase_logits` | float32 | `[B, S, 2]` |
-| out | `tone_logits` | float32 | `[B, 36]` |
+| out | `tone_logits` | float32 | `[B, 20]` |
 
 `edit_logits` index order is fixed: `0 KEEP, 1 DELETE, 2 REPLACE_CAND, 3 APPEND_CAND, 4 MERGE,
 5 SPLIT, 6 TRANSFORM_CASE, 7 TRANSFORM_VERB`. Replacement *content* is never predicted here: it is

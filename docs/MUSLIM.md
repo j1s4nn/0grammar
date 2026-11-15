@@ -72,7 +72,7 @@ not a sentence in a chat.
 
 ## 5. Islamic tone (the only model use)
 
-`<VIBE:ISLAMIC>` (id 67), an eighth register vibe.
+`<VIBE:ISLAMIC>` (id 51), an eighth register vibe.
 
 | Attribute | Value |
 |---|---|

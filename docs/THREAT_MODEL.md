@@ -53,6 +53,8 @@
 | T19 | Adult mode used on text involving minors, or to produce explicit content | 18+ gate, `Naughty` never auto-recommended, hard refusal on minor/non-consent/coercion signals, no graphic output by design | Low-medium: detection is imperfect, so refusal is the default and the tone is opt-in |
 | T20 | A generated verse or hadith is wrong or invented | scripture is never model output; retrieval only; per-verse checksums; signed pack; build-time character comparison | Very low |
 | T21 | Sectarian or political framing in the library | neutral wording, cited sources, no "power" framing, qualified reviewer sign-off | Low-medium: interpretation is inherently contested |
+| T22 | A link in About leads somewhere unexpected or is swapped | allowlist, `enabled` flag, domain shown on hover, no shorteners, no tracking parameters, no in-app fetch | Low |
+| T23 | A user's name is auto-linked to the creator (spam or impersonation) | trigger is the exact handle only, in the palette only, never in text | Low |
 
 ## 5. Permission design (optics matter)
 

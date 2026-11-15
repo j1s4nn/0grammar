@@ -7,8 +7,7 @@
 /// Total vocabulary size, including control tokens and emoji.
 pub const VOCAB_SIZE: u32 = 16_384;
 
-/// Number of reserved control slots. Sized at 128 so the tone catalog and future task
-/// tokens fit without another migration; 68 are in use.
+/// Number of reserved control slots. Sized at 128 for headroom; 52 are in use.
 pub const CONTROL_SLOT_COUNT: usize = 128;
 
 /// First emoji id. Emoji occupy `[128, 248)`.
@@ -36,7 +35,7 @@ const fn ct(name: &'static str, id: u32) -> ControlToken {
     ControlToken { name, id }
 }
 
-/// The 128 reserved control slots. Sixty-eight are in use; the rest stay reserved.
+/// The 128 reserved control slots. Fifty-two are in use; the rest stay reserved.
 pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     // 0..4 structural
     ct("<pad>", 0),
@@ -76,45 +75,47 @@ pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     ct("<PHRASE:VERB>", 28),
     ct("<PHRASE:COLLOC>", 29),
     ct("<PHRASE:FORMAL>", 30),
-    // 31..65 status tones (35)
-    ct("<TONE:FUN>", 31),
-    ct("<TONE:CHECKIN>", 32),
-    ct("<TONE:WORKOUT>", 33),
-    ct("<TONE:COFFEE>", 34),
-    ct("<TONE:MILKTEA>", 35),
-    ct("<TONE:EATING>", 36),
-    ct("<TONE:PARENT>", 37),
-    ct("<TONE:SAVIOR>", 38),
-    ct("<TONE:SELFIE>", 39),
-    ct("<TONE:MEDITATING>", 40),
-    ct("<TONE:CHILL>", 41),
-    ct("<TONE:SLEEPING>", 42),
-    ct("<TONE:CAT>", 43),
-    ct("<TONE:DOG>", 44),
-    ct("<TONE:GAMING>", 45),
-    ct("<TONE:MUSIC>", 46),
-    ct("<TONE:MYSTERIOUS>", 47),
-    ct("<TONE:HAPPY>", 48),
-    ct("<TONE:BROKEN>", 49),
-    ct("<TONE:LUCK>", 50),
-    ct("<TONE:WEGOTTHIS>", 51),
-    ct("<TONE:EXHAUSTED>", 52),
-    ct("<TONE:ZONING>", 53),
-    ct("<TONE:FIGHTING>", 54),
-    ct("<TONE:LOWMOOD>", 55),
-    ct("<TONE:THINKING>", 56),
-    ct("<TONE:ENERGETIC>", 57),
-    ct("<TONE:BOT>", 58),
-    ct("<TONE:HARDWORKING>", 59),
-    ct("<TONE:STUDYING>", 60),
-    ct("<TONE:BUSY>", 61),
-    ct("<TONE:SLACKIN>", 62),
-    ct("<TONE:WORKTRIP>", 63),
-    ct("<TONE:RUSHING>", 64),
-    ct("<TONE:DND>", 65),
-    ct("<TONE:NAUGHTY>", 66),
-    ct("<VIBE:ISLAMIC>", 67),
-    // 68..127 reserved
+    // 31..49 status tones (19)
+    ct("<TONE:HAPPY>", 31),
+    ct("<TONE:WEGOTTHIS>", 32),
+    ct("<TONE:EXHAUSTED>", 33),
+    ct("<TONE:LOWMOOD>", 34),
+    ct("<TONE:THINKING>", 35),
+    ct("<TONE:HARDWORKING>", 36),
+    ct("<TONE:STUDYING>", 37),
+    ct("<TONE:BUSY>", 38),
+    ct("<TONE:DND>", 39),
+    ct("<TONE:FUN>", 40),
+    ct("<TONE:CHECKIN>", 41),
+    ct("<TONE:WORKOUT>", 42),
+    ct("<TONE:COFFEE>", 43),
+    ct("<TONE:PARENT>", 44),
+    ct("<TONE:MEDITATING>", 45),
+    ct("<TONE:CHILL>", 46),
+    ct("<TONE:SLEEPING>", 47),
+    ct("<TONE:GAMING>", 48),
+    ct("<TONE:MUSIC>", 49),
+    // 50 adult tone
+    ct("<TONE:NAUGHTY>", 50),
+    // 51 eighth register
+    ct("<VIBE:ISLAMIC>", 51),
+    // 52..127 reserved
+    ct("<reserved:52>", 52),
+    ct("<reserved:53>", 53),
+    ct("<reserved:54>", 54),
+    ct("<reserved:55>", 55),
+    ct("<reserved:56>", 56),
+    ct("<reserved:57>", 57),
+    ct("<reserved:58>", 58),
+    ct("<reserved:59>", 59),
+    ct("<reserved:60>", 60),
+    ct("<reserved:61>", 61),
+    ct("<reserved:62>", 62),
+    ct("<reserved:63>", 63),
+    ct("<reserved:64>", 64),
+    ct("<reserved:65>", 65),
+    ct("<reserved:66>", 66),
+    ct("<reserved:67>", 67),
     ct("<reserved:68>", 68),
     ct("<reserved:69>", 69),
     ct("<reserved:70>", 70),
@@ -308,46 +309,30 @@ mod tests {
     }
 
     #[test]
-    fn every_tone_token_exists() {
+    fn twenty_tones_exist() {
         let tones = [
+            "HAPPY",
+            "WEGOTTHIS",
+            "EXHAUSTED",
+            "LOWMOOD",
+            "THINKING",
+            "HARDWORKING",
+            "STUDYING",
+            "BUSY",
+            "DND",
             "FUN",
             "CHECKIN",
             "WORKOUT",
             "COFFEE",
-            "MILKTEA",
-            "EATING",
             "PARENT",
-            "SAVIOR",
-            "SELFIE",
             "MEDITATING",
             "CHILL",
             "SLEEPING",
-            "CAT",
-            "DOG",
             "GAMING",
             "MUSIC",
-            "MYSTERIOUS",
-            "HAPPY",
-            "BROKEN",
-            "LUCK",
-            "WEGOTTHIS",
-            "EXHAUSTED",
-            "ZONING",
-            "FIGHTING",
-            "LOWMOOD",
-            "THINKING",
-            "ENERGETIC",
-            "BOT",
-            "HARDWORKING",
-            "STUDYING",
-            "BUSY",
-            "SLACKIN",
-            "WORKTRIP",
-            "RUSHING",
-            "DND",
             "NAUGHTY",
         ];
-        assert_eq!(tones.len(), 36, "the catalog must stay at 36 tones");
+        assert_eq!(tones.len(), 20, "the catalog is pruned to 20 tones");
         for tone in tones {
             let name = format!("<TONE:{tone}>");
             assert!(control_id(&name).is_some(), "missing {name}");
@@ -355,38 +340,29 @@ mod tests {
     }
 
     #[test]
-    fn core_task_tokens_exist() {
-        let required = [
-            "<FIX>",
-            "<LEARN>",
-            "<VIBE:PRO>",
-            "<VIBE:ELEGANT>",
-            "<VIBE:EMOTIONAL>",
-            "<VIBE:FUNNY>",
-            "<VIBE:ENERGETIC>",
-            "<VIBE:CASUAL>",
-            "<VIBE:GENZ>",
-            "<TENSE:PRESENT>",
-            "<TENSE:PAST>",
-            "<TENSE:FUTURE>",
-            "<THINK:1>",
-            "<THINK:2>",
-            "<THINK:3>",
-            "<THINK:4>",
-            "<EMOJI:ON>",
-            "<EMOJI:OFF>",
-            "<FULLFORM:OFF>",
-            "<FULLFORM:SMART>",
-            "<FULLFORM:ALWAYS>",
-            "<PHRASE:IDIOM>",
-            "<PHRASE:PROVERB>",
-            "<PHRASE:VERB>",
-            "<PHRASE:COLLOC>",
-            "<PHRASE:FORMAL>",
-        ];
-        assert_eq!(required.len(), 26);
-        for name in required {
-            assert!(control_id(name).is_some(), "missing {name}");
+    fn removed_tones_are_gone() {
+        for gone in [
+            "<TONE:MILKTEA>",
+            "<TONE:EATING>",
+            "<TONE:SELFIE>",
+            "<TONE:BROKEN>",
+            "<TONE:ZONING>",
+            "<TONE:MYSTERIOUS>",
+            "<TONE:BOT>",
+            "<TONE:WORKTRIP>",
+            "<TONE:RUSHING>",
+            "<TONE:SAVIOR>",
+            "<TONE:FIGHTING>",
+            "<TONE:LUCK>",
+            "<TONE:ENERGETIC>",
+            "<TONE:SLACKIN>",
+            "<TONE:CAT>",
+            "<TONE:DOG>",
+        ] {
+            assert!(
+                control_id(gone).is_none(),
+                "{gone} should have been removed"
+            );
         }
     }
 
@@ -409,6 +385,35 @@ mod tests {
     }
 
     #[test]
+    fn core_task_tokens_exist() {
+        let required = [
+            "<FIX>",
+            "<LEARN>",
+            "<TENSE:PRESENT>",
+            "<TENSE:PAST>",
+            "<TENSE:FUTURE>",
+            "<THINK:1>",
+            "<THINK:2>",
+            "<THINK:3>",
+            "<THINK:4>",
+            "<EMOJI:ON>",
+            "<EMOJI:OFF>",
+            "<FULLFORM:OFF>",
+            "<FULLFORM:SMART>",
+            "<FULLFORM:ALWAYS>",
+            "<PHRASE:IDIOM>",
+            "<PHRASE:PROVERB>",
+            "<PHRASE:VERB>",
+            "<PHRASE:COLLOC>",
+            "<PHRASE:FORMAL>",
+        ];
+        assert_eq!(required.len(), 19);
+        for name in required {
+            assert!(control_id(name).is_some(), "missing {name}");
+        }
+    }
+
+    #[test]
     fn ranges_partition_the_vocabulary() {
         assert_eq!(EMOJI_FIRST_ID, 128);
         assert_eq!(MERGE_FIRST_ID, 248);
@@ -424,7 +429,7 @@ mod tests {
 
     #[test]
     fn remaining_slots_are_reserved() {
-        let used = 68;
+        let used = 52;
         let reserved = CONTROL_TOKENS[used..]
             .iter()
             .filter(|token| token.name.starts_with("<reserved:"))

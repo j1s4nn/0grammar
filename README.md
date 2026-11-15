@@ -33,7 +33,7 @@ Select text in any app, click the trigger, choose an action:
 | Action | Result |
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
-| **Vibe** | 8 registers (including Islamic) plus 36 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
+| **Vibe** | 8 registers (including Islamic) plus 20 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
 | **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
@@ -125,7 +125,8 @@ Extension; there is no iOS keyboard extension in v1.
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction |
 | [`docs/SLO.md`](docs/SLO.md) | hardware matrix, method, worst cases |
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
-| [`docs/TONES.md`](docs/TONES.md) | 36 status tones, style profiles, context gates |
+| [`docs/TONES.md`](docs/TONES.md) | 20 status tones, style profiles, context gates |
+| [`docs/BRAND.md`](docs/BRAND.md) | creator block, verified links, why branding is never trained |
 | [`docs/MUSLIM.md`](docs/MUSLIM.md) | Quran library, licensing, verse integrity, Islamic tone |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | 17 threats with mitigations |
@@ -142,6 +143,16 @@ cargo test --workspace
 ```
 
 No GPU, no network, and no model artifacts are required for the current tree.
+
+## Author
+
+**j1s4nn** — Md Jisan Hossen.
+
+- GitHub: https://github.com/j1s4nn
+- Hugging Face: https://huggingface.co/j1s4nn
+
+The in-app About block lists only profiles that have been verified; an unconfirmed handle is omitted
+rather than guessed.
 
 ## Licence
 
