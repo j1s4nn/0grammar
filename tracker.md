@@ -8,13 +8,13 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | Phase | Branch | TODOs | Gate | Status | Started | Finished | Audit |
 |---|---|---|---|---|---|---|---|
 | P0 | `chore/bootstrap` | 11 / 11 | fmt + clippy + tests green, CI green, no secrets | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
-| P1 | `feat/custom-tokenizer-and-data` | 0 / 18 | tokenizer round-trip 100 %, corpus survey, licence register | TODO | — | — | — |
-| P2 | `feat/0grammar-nano-arch` | 0 / 10 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
+| P1 | `feat/custom-tokenizer-and-data` | 0 / 16 | tokenizer round-trip 100 %, corpus survey, licence register | TODO | — | — | — |
+| P2 | `feat/0grammar-nano-arch` | 0 / 9 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
 | P3 | `feat/a100-training-pipeline` | 0 / 10 | precision gate with CI bounds, parity < 1e-3, artifacts published | TODO | — | — | — |
-| P4 | `feat/rust-onnx-core` | 0 / 7 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
-| P5 | `feat/smart-memory-and-cache` | 0 / 7 | 10 MB cap holds, purge verified, zero raw text on disk | TODO | — | — | — |
+| P4 | `feat/rust-onnx-core` | 0 / 6 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
+| P5 | `feat/smart-memory-and-cache` | 0 / 12 | 10 MB cap holds, purge verified, zero raw text on disk | TODO | — | — | — |
 | P6 | `feat/data-quality` | 0 / 10 | coverage matrix complete, human agreement ≥ 0.7, mixture ablation | TODO | — | — | — |
-| P7 | `feat/cross-platform-ui` | 0 / 18 | all acceptance criteria on Android, iOS, Windows | TODO | — | — | — |
+| P7 | `feat/cross-platform-ui` | 0 / 15 | all acceptance criteria on Android, iOS, Windows | TODO | — | — | — |
 | P8 | `release/v1.0.0` | 0 / 9 | e2e green on three platforms, 72 h soak | TODO | — | — | — |
 
 ## Current
@@ -67,3 +67,4 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | As-you-type inline mode | contradicts the selection-only contract |
 | Cloud sync of history | privacy decision not taken |
 | Hadith library, prayer times, qibla | out of scope; needs scholarship and location |
+

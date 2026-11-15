@@ -47,8 +47,6 @@ Screens: onboarding (3 steps, includes deliberation disclosure), floating card (
 | Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
 | Vibe pills | 8 register pills; selected pill persists for the session |
 | Tone chips | a pinned row that never disappears, plus up to 4 context recommendations, plus `More` |
-| Phrase button | opens the phrase panel for the corrected text |
-| Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
 | Toggles | emoji on/off, full form `Off/Smart/Always`, Smart Mode |
 | Secondary | `Learn` |
 | Footer | legend toggle, shortcut hint |
@@ -96,56 +94,7 @@ shortcuts (with conflict detection), reduced motion, lean mode, data folder, pri
 Adult mode is a separate opt-in, never part of first-run: Settings → `Adult mode (18+)` with an age
 confirmation. Until it is on, `Naughty` is absent from every surface, including `More`.
 
-### 3.8 Phrase panel
-
-Opens from the `Phrase` button, one sentence at a time. It is a suggestion list, not an auto-rewrite.
-
-```
-┌ Phrase suggestions ─────────────────────────────┐
-│ [Idioms] [Proverbs] [Phrasal verbs] [Collocations]│
-│                                                   │
-│ Sentence 2 of 3                                   │
-│ "He was very angry about the delay."              │
-│                                                   │
-│ ☐ see red            idiom · informal             │
-│   to become very angry                            │
-│   "She saw red when she read the email."          │
-│                                                   │
-│ ☐ lose one's temper  idiom · neutral              │
-│   to become angry suddenly                        │
-│                                                   │
-│ ☐ take issue with    collocation · formal         │
-│   to disagree with something                      │
-│                                                   │
-│ 1 of 3 phrases used        [Apply selected]       │
-└───────────────────────────────────────────────────┘
-```
-
-Rules:
-
-- One phrase per sentence, three per 1,000 words. The counter is visible and stops the user from
-  idiomatising an entire document.
-- Type filters default to phrasal verbs + collocations; proverbs are off until the user enables them.
-- Every entry shows form, literal meaning, register, and an example. That is the teaching payload.
-- Candidates flagged sensitive for the detected context are not shown at all, with a one-line
-  explanation ("not suggested for condolence messages").
-- Nothing is applied until `Apply selected`. Applied phrases become part of the diff and remain
-  undoable.
-- Pressing `Esc` closes the panel and leaves the text untouched.
-
-### 3.9 Phrase guide
-
-Reachable from the panel and from Settings. Three pages plus a browser:
-
-1. **How suggestions work** — retrieval from a fixed bank, why nothing is invented.
-2. **When not to use an idiom** — condolence, legal, medical, complaints, cross-cultural audiences.
-3. **Register and density** — why three phrases in one paragraph is worse than zero.
-4. **Browse the bank** — search, filter by type/register, each entry with meaning, example, and
-   "when to avoid".
-
-The guide is content, shipped offline, versioned with the bank.
-
-### 3.10 Tone sheet
+### 3.8 Tone sheet
 
 The card always shows a **pinned row**: Professional, Gen Z, Energetic, Casual, Funny, plus one
 personal slot. Below it, up to four **recommended** tones for this message. `More` opens everything.
@@ -174,7 +123,7 @@ Rules:
 - The sheet links to the Tone guide (what a tone changes, what it never changes, which tones are
   safe at work, and — behind the adult gate — what `Naughty` will and will not do).
 
-### 3.11 About me
+### 3.9 About me
 
 One button in the header and one calm screen. No landing page, no popups, no "creator" search hijack.
 
@@ -206,12 +155,8 @@ Rules:
 | `error.limit.fix` | Select up to 1,000 words. |
 | `error.limit.vibe` | Tone rewrite supports up to 200 words. |
 | `error.model_missing` | Model unavailable. Repair? |
-| `tense.conflict` | This text refers to a time that conflicts with the tense you chose. Switch anyway? |
 | `refresh.confirm` | Reset cache and habits? Your mistake history is kept unless you also clear it. |
 | `refresh.done` | Clean. |
-| `phrase.none` | No natural phrase for this sentence. |
-| `phrase.limit` | That is already three phrases for this text. |
-| `phrase.sensitive` | Not suggested for this kind of message. |
 | `slang.warning` | Gen Z slang is very informal and can land badly outside casual chat. Use it only where that is the point. |
 | `slang.line` | rizz — charm or charisma; Gen Z slang, not for work email. |
 | `slang.suppressed` | Slang is off for professional text. |
@@ -239,7 +184,6 @@ Colour carries meaning on the text itself, and is never the only signal.
 | Error | red `#DC2626`, wavy underline | wavy underline, strikethrough for deletions |
 | Fix | green `#15803D`, medium weight | weight change, subtle pill background |
 | Protected | blue `#2563EB` | lock glyph on hover/focus |
-| Tense-shifted verb | violet `#7C3AED`, dotted underline | dotted underline |
 | Category rail | 6 Okabe–Ito-derived hues | rail icon + label |
 | Focus | 2 px outline, offset 2 px | visible in high-contrast mode |
 
@@ -286,11 +230,10 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 4. The card is operable end to end with keyboard only.
 5. Grayscale and deuteranopia renders keep all distinctions.
 6. The trigger never appears in any of the negative-path tests.
-7. Refresh, tense, and learn actions are reversible or explicitly confirmed.
-8. Phrase suggestions never exceed the density cap, never appear for sensitive contexts, and never
+7. Refresh and learn actions are reversible or explicitly confirmed.
    apply without an explicit selection.
 9. The Gen Z pill shows its warning exactly once, and is visibly disabled in professional contexts.
-10. Every slang or phrase explanation in LEARN is labelled and under 15 words.
+10. Every slang explanation in LEARN is labelled and under 15 words.
 11. The card never renders more than four tone chips; the full catalog is reachable only through
     `More`; no playful tone appears in a sensitive context.
 12. The pinned row is present in every state, including error and abstain; unsafe pinned chips are
@@ -298,6 +241,8 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 13. Naughty is never auto-recommended, never pinned, and appears only under `More`.
 14. About me renders only enabled links; hovering reveals the destination domain.
     the writing card.
+
+
 
 
 

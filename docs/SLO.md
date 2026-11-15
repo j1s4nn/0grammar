@@ -59,8 +59,6 @@ Labelled **modeled** until P4 measures them; P4 rewrites this table with measure
 | VIBE Gen Z | same path as VIBE | 350 / 600 ms | 900 ms |
 | TONE selection | 20-vector context ranking, no extra decode | 0.1 ms added | 0.2 ms added |
 | Creator row | exact handle match over a 6-entry JSON | < 1 ms | < 1 ms |
-| PHRASE | reuses the FIX encoder pass | 30 / 60 ms | 100 ms |
-| TENSE | re-render of a shown fix | 60 / 100 ms | 150 ms |
 | LEARN | ≤16 generated tokens | 120 / 200 ms | 300 ms |
 | LEARN slang line | one lexicon lookup + one short line | 40 / 80 ms | 120 ms |
 | Cold start | process start → ready | ≤ 700 ms | ≤ 1,200 ms |
@@ -83,8 +81,6 @@ UI enforces; when a ceiling is hit the action is cancelled with a message, never
 | FIX, 1,000 words (opt-in on mobile) | 1.2 s | 4.5 s | 7.5 s | 8 s |
 | VIBE, ≤120 words | 800 ms | 1.8 s | 3.6 s | 5 s |
 | VIBE, 121–200 words | 1.4 s | 3.2 s | 6 s | 8 s |
-| PHRASE | 90 ms | 250 ms | 450 ms | 1 s |
-| TENSE | 150 ms | 300 ms | 550 ms | 1 s |
 | LEARN | 300 ms | 600 ms | 1.1 s | 2 s |
 
 Read the first row as the product promise: **instant** means ≤64 tokens, ≤55 ms at p99 on desktop
@@ -127,4 +123,5 @@ sample size.
 
 Battery life, thermal behaviour under sustained load, and GPU-provider latency are out of scope for
 v1 targets. GPU is an optimisation, never a requirement: every SLO must pass on CPU alone.
+
 

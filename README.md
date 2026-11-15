@@ -34,8 +34,6 @@ Select text in any app, click the trigger, choose an action:
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
 | **Vibe** | 8 registers (including Islamic) plus 20 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
-| **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
-| **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
 
 ## Performance targets
@@ -48,8 +46,6 @@ measurements in P4. Hardware: i5-1135G7 class laptop and a Snapdragon 8 Gen 2 cl
 | Fix | ≤ 64 tokens | **25 / 55 ms** | **90 / 200 ms** |
 | Fix | 1,000 words | 600 ms / 1.2 s | 2.5 s / 4.5 s (opt-in) |
 | Vibe | ≤ 120 words | 350 / 800 ms | 900 ms / 1.8 s |
-| Phrase | per sentence | 30 / 90 ms | 100 / 250 ms |
-| Tense | after a fix | 60 / 150 ms | 150 / 300 ms |
 | Learn | one tip | 120 / 300 ms | 300 / 600 ms |
 
 Memory: core ≤ 90 MB, total desktop footprint measured and published. Cold start ≤ 700 ms.
@@ -59,8 +55,7 @@ Full method and worst cases: [`docs/SLO.md`](docs/SLO.md).
 
 - **Recall is lower than cloud LLMs.** This is a 50 M on-device model, optimised for precision and
   for not destroying your sentence. It will miss errors that GPT-class models catch.
-- **Idioms and slang can still land badly.** Phrase suggestions are opt-in, density-capped, and
-  suppressed in sensitive contexts; slang is off by default.
+- **Slang can still land badly.** It comes from a closed lexicon, is never auto-recommended, and is suppressed in professional and sensitive contexts.
 - **Not every app.** Elevated windows, DRM-protected surfaces, some custom-rendered Electron UIs and
   Wayland global selection are OS limits. macOS needs Accessibility permission for in-place insert;
   without it the app copies instead.
@@ -71,16 +66,14 @@ Full method and worst cases: [`docs/SLO.md`](docs/SLO.md).
 
 ```
 selection -> trigger -> encoder (8L, 512d, INT8) -> edit tags + closed candidate solver -> verifier -> diff
-                                  |                                         |
-                                  +-> vibe: 2-4 silent steps + span decode -+
-                                  +-> phrase: retrieval from 800 entries ---+
+                                  \-> vibe: 2-4 silent steps + verified span decode
 ```
 
 - **Fix cannot paraphrase:** output tokens come from your text or from closed sets (lexicon,
   gazetteer, morphology, function words).
 - **Vibe is verified:** entity, number and negation invariance, a small entailment head, and a
   deterministic fallback ladder.
-- **Phrase and slang are retrieval:** 800 curated phrases, 400 curated slang terms, nothing invented.
+- **Slang is retrieval:** 400 curated terms with register and offensiveness metadata; nothing invented.
 - **Tones are contextual:** a pinned row never disappears, up to four recommendations change with the
   message, and playful tones are disabled in condolence, legal, medical and complaint messages.
 - **Adult text is handled, not moralised:** profanity is preserved, and an optional 18+ tone is
@@ -117,12 +110,13 @@ Extension; there is no iOS keyboard extension in v1.
 |---|---|
 | [`docs/PLAN.md`](docs/PLAN.md) | decisions, phase contracts, per-phase TODOs |
 | [`docs/GUARANTEES.md`](docs/GUARANTEES.md) | what is guaranteed, measured, and explicitly not |
-| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | 58 requirements traced to tests |
+| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | 80 requirements traced to tests |
 | [`docs/ARCH.md`](docs/ARCH.md) | components, pipelines, budgets |
 | [`docs/ONNX_CONTRACT.md`](docs/ONNX_CONTRACT.md) | frozen tensor and tokenizer contract |
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction |
 | [`docs/SLO.md`](docs/SLO.md) | hardware matrix, method, worst cases |
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
+| [`docs/HABIT_AND_LEARNING.md`](docs/HABIT_AND_LEARNING.md) | opportunity-aware habit tracking and the learning path |
 | [`docs/TONES.md`](docs/TONES.md) | 20 status tones, style profiles, context gates |
 | [`docs/BRAND.md`](docs/BRAND.md) | creator block, verified links, why branding is never trained |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
@@ -154,4 +148,9 @@ rather than guessed.
 ## Licence
 
 Proprietary. See [`LICENSE`](LICENSE).
+
+
+
+
+
 

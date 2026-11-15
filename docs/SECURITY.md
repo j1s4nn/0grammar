@@ -8,7 +8,7 @@ elevation. What remains is protected with signing, auditing and hardening.
 1. **Least capability.** No network, no admin, no background service, no shell execution.
 2. **Memory safety by default.** `unsafe` is forbidden in `zero_grammar_core`; it exists only in the
    FFI shim, which is small and fuzzed.
-3. **Verify artifacts, never trust them.** Models and phrase banks are hash-checked and signed.
+3. **Verify artifacts, never trust them.** Models, lexicons and the brand config are hash-checked and signed.
 4. **Fail closed.** Corrupt state is discarded; a bad model disables actions instead of producing
    unknown output.
 5. **No secrets in the repository, ever.** Pre-commit scanner plus gitleaks in CI.
@@ -33,7 +33,7 @@ Reproducible builds: pinned toolchain (`rust-toolchain.toml`), locked dependenci
 - The public key is compiled into the binary; a key rotation requires an app release.
 - The app refuses to load a mismatch, shows "Model unavailable", and offers a repair download that
   is itself signature-verified.
-- The phrase bank and slang lexicon are covered by the same manifest, so a tampered bank cannot
+- The slang lexicon and brand config are covered by the same manifest, so a tampered asset cannot
   smuggle text into the UI.
   passed through the model; a manifest mismatch closes the reader instead of showing altered
   scripture.
@@ -107,4 +107,5 @@ are asked not to attach user text.
 - [ ] Secret scan clean on the release tag
 - [ ] No debug symbols, no dev tools, no test keys in the bundle
 - [ ] Store listings and privacy labels match actual behaviour
+
 
