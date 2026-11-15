@@ -8,19 +8,24 @@
 secrets/
 **/secrets/
 
-# Model artifacts and caches
+# Model artifacts, weights and caches
 *.onnx
 *.ort
 *.pt
 *.pth
 *.safetensors
 *.gguf
-*.bin
 models/
 checkpoints/
 artifacts/
 cache/
 exports/
+
+# Binary state and test data
+*.bin
+!**/fixtures/**/*.bin
+!**/tests/fixtures/**/*.bin
+!**/testdata/**/*.bin
 
 # Training data (raw and derived)
 data/raw/
@@ -39,7 +44,7 @@ dist/
 .vite/
 *.tsbuildinfo
 
-# Tauri build output (gen/ stays tracked: signing + permissions live there)
+# Tauri build output. gen/ stays tracked: signing config and permissions live there.
 apps/*/src-tauri/target/
 apps/*/src-tauri/gen/android/app/build/
 apps/*/src-tauri/gen/android/.gradle/

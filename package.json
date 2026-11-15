@@ -1,0 +1,13 @@
+{
+  "name": "0grammar",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline selection-driven English writing assistant",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/desktop",
+    "apps/mobile"
+  ]
+}
