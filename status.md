@@ -1,6 +1,6 @@
 # 0grammar — Status
 
-Snapshot: 2026-11-15 (P0 in progress)
+Snapshot: 2026-11-15 (P0 complete, P1 next)
 Plan: [`docs/PLAN.md`](docs/PLAN.md) v3.1 · Tracker: [`tracker.md`](tracker.md)
 
 ## Current state
@@ -9,7 +9,7 @@ Plan: [`docs/PLAN.md`](docs/PLAN.md) v3.1 · Tracker: [`tracker.md`](tracker.md)
 |---|---|
 | Planning | DONE — v3.1 saved with date, includes 1,000-word cap, tense mode, color typography, Chinese-project boundary |
 | Repository | initialized locally, `main` + `dev` published, private |
-| Toolchain | Node 24.15 / npm 11.12 / Python 3.12 (WSL) present; **Rust absent**; **MSVC absent** |
+| Toolchain | Node 24.15 / npm 11.12 / Python 3.12 (WSL) / **Rust 1.100.0** / **VS Build Tools 2026** |
 | GPU access | VERIFIED — Colab CLI authenticated, 1× A100-SXM4-40GB, 89.6 GB RAM, 250.33 units |
 | Model | not trained; architecture specified only |
 | App | no code yet |
@@ -23,25 +23,28 @@ Plan: [`docs/PLAN.md`](docs/PLAN.md) v3.1 · Tracker: [`tracker.md`](tracker.md)
 
 ## Active work
 
-P0 bootstrap:
+P0 bootstrap — **complete** (`audit/2026-11-15_P0_bootstrap.md`):
 
 - [x] plan v3.1 saved, dated
 - [x] tracker.md, status.md
 - [x] `.gitignore` (secrets, models, caches, checkpoints)
-- [x] repo initialized, `main` + `dev` pushed
-- [ ] Rust toolchain installed (rustup + MSVC build tools)
-- [ ] SSH key generated (ed25519)
-- [ ] HF token verified
-- [ ] Colab bootstrap notebook committed
-- [ ] `audit/2026-11-15_P0_bootstrap.md`
+- [x] repo initialized, `main` + `dev` + `chore/bootstrap` pushed
+- [x] Rust 1.100.0 + VS Build Tools 2026 (scratch crate links)
+- [x] HF token verified (`j1s4nn`, user account)
+- [x] Colab A100 bootstrap verified end to end (1× A100 40 GB, 89.6 GB RAM)
+- [x] pre-commit secret scan + gitleaks CI job
+- [x] audit written and merged into `dev`
+
+P1 `feat/custom-tokenizer-and-data` — not started.
 
 ## Blockers
 
-None hard. MSVC Build Tools install is large (~2–6 GB) and may require a UAC confirmation.
+None.
 
 ## Next action
 
-Finish P0: install Rust, verify `cargo --version`, generate SSH key, run HF auth check, commit the Colab bootstrap notebook, write the P0 audit, then open P1.
+P1: build the 16,384-token byte-level BPE with control tokens and 120 emoji tokens, plus the
+spelling lexicon, gazetteer, full-form table and dataset builders.
 
 ## Honest caveats
 

@@ -7,7 +7,7 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE`
 
 | Phase | Branch | Scope | Gate | Status | Started | Finished | Audit |
 |---|---|---|---|---|---|---|---|
-| P0 | `chore/bootstrap` | repo skeleton, ignores, secret scan, toolchain, SSH, Colab/HF connectivity | clean clone builds; audit written | WIP | 2026-11-15 | — | `audit/2026-11-15_P0_bootstrap.md` |
+| P0 | `chore/bootstrap` | repo skeleton, ignores, secret scan, toolchain, SSH, Colab/HF connectivity | clean clone builds; audit written | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
 | P1 | `feat/custom-tokenizer-and-data` | 16,384 BPE + control + emoji tokens, lexicon/gazetteer/full-form tables, datasets | tokenizer round-trip 100 %, data cards | TODO | — | — | — |
 | P2 | `feat/0grammar-nano-arch` | PyTorch model: 8L enc + 2L dec, heads, KV cache | 49–51 M params, KV equivalence | TODO | — | — | — |
 | P3 | `feat/a100-training-pipeline` | pre-train, SFT, QAT, INT8 ONNX, HF release | precision gate, ONNX parity <1e-3 | TODO | — | — | — |
