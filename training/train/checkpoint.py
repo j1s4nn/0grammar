@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import random
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +14,34 @@ import torch
 from torch import nn
 
 HF_REPO_DEFAULT = None
+_UPLOAD_QUEUE: queue.Queue[tuple[Path, str, str]] = queue.Queue(maxsize=1)
+_UPLOAD_WORKER: threading.Thread | None = None
+
+
+def _worker() -> None:
+    while True:
+        path, repo, token_env = _UPLOAD_QUEUE.get()
+        try:
+            upload_milestone(path, repo, token_env)
+        finally:
+            _UPLOAD_QUEUE.task_done()
+
+
+def enqueue_upload(path: Path, repo: str, token_env: str = "HF_TOKEN") -> None:
+    """Never block training on a 100 MB upload; keep only the newest pending snapshot."""
+    global _UPLOAD_WORKER
+    if _UPLOAD_WORKER is None or not _UPLOAD_WORKER.is_alive():
+        _UPLOAD_WORKER = threading.Thread(target=_worker, daemon=True)
+        _UPLOAD_WORKER.start()
+    try:
+        _UPLOAD_QUEUE.put_nowait((path, repo, token_env))
+    except queue.Full:
+        try:
+            _UPLOAD_QUEUE.get_nowait()
+            _UPLOAD_QUEUE.task_done()
+        except queue.Empty:
+            pass
+        _UPLOAD_QUEUE.put_nowait((path, repo, token_env))
 
 
 def upload_milestone(path: Path, repo: str, token_env: str = "HF_TOKEN") -> bool:
@@ -102,7 +132,7 @@ def save(
             os.replace(latest, milestone)
             torch.save(payload, latest)
         if hf_repo:
-            upload_milestone(milestone, hf_repo, hf_token_env)
+            enqueue_upload(milestone, hf_repo, hf_token_env)
     # Light model-only snapshot: survives a VM loss with at most one checkpoint interval.
     light = {
         "step": step,
@@ -116,7 +146,7 @@ def save(
     torch.save(light, light_tmp)
     os.replace(light_tmp, light_path)
     if hf_repo:
-        upload_milestone(light_path, hf_repo, hf_token_env)
+        enqueue_upload(light_path, hf_repo, hf_token_env)
     (directory / "state.json").write_text(
         json.dumps({"step": step, "loss": loss, "latest": str(latest)}, indent=2) + "\n",
         encoding="utf-8",
