@@ -1,0 +1,4 @@
+{"step": 1, "loss": 9.821746, "lm_loss": 9.821746, "tone_loss": 0.0, "elapsed": 1.2}
+{"step": 2, "loss": 9.737886, "lm_loss": 9.737886, "tone_loss": 0.0, "elapsed": 2.5}
+{"step": 3, "loss": 9.243256, "lm_loss": 9.243256, "tone_loss": 0.0, "elapsed": 4.7}
+{"step": 4, "loss": 9.068572, "lm_loss": 9.068572, "tone_loss": 0.0, "elapsed": 5.7}

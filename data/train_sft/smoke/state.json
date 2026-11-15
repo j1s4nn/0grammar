@@ -1,0 +1,5 @@
+{
+  "step": 4,
+  "loss": 9.068572044372559,
+  "latest": "data\\train_sft\\smoke\\latest.pt"
+}
