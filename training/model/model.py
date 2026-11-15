@@ -76,6 +76,8 @@ class ZeroGrammarModel(nn.Module):
         c = self.config
         self.embedding = nn.Embedding(c.vocab_size, c.d_model)
         self.task_embedding = nn.Embedding(c.tasks, c.d_model)
+        nn.init.normal_(self.embedding.weight, mean=0.0, std=0.02)
+        nn.init.normal_(self.task_embedding.weight, mean=0.0, std=0.02)
         self.encoder = nn.ModuleList(EncoderLayer(c) for _ in range(c.encoder_layers))
         self.encoder_norm = RMSNorm(c.d_model)
         self.decoder = nn.ModuleList(DecoderLayer(c) for _ in range(c.decoder_layers))
