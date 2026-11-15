@@ -6,6 +6,7 @@ import json
 import os
 import queue
 import random
+import shutil
 import threading
 from pathlib import Path
 
@@ -87,7 +88,7 @@ def restore_milestone(
         local = hf_hub_download(repo_id=repo, filename=name, repo_type="model", token=token)
         directory.mkdir(parents=True, exist_ok=True)
         target = directory / "latest.pt"
-        os.replace(local, target)
+        shutil.copyfile(local, target)
         return {"restored": name, "path": str(target)}
     except Exception:  # noqa: BLE001
         return None
