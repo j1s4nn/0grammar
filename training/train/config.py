@@ -32,6 +32,8 @@ class TrainConfig:
     wikipedia_shards: int = 21
     max_lines: int | None = None
     keepalive_seconds: int = 60
+    hf_repo: str | None = None
+    hf_token_env: str = "HF_TOKEN"
 
     def save(self) -> dict[str, object]:
         return asdict(self)

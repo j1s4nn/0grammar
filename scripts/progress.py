@@ -52,7 +52,7 @@ def _job_status(job: dict[str, object], now: datetime) -> dict[str, object]:
     if not heartbeat_path.exists():
         return {"label": job.get("label"), "status": job.get("status", "pending"), "percent": 0.0}
     heartbeat = json.loads(heartbeat_path.read_text(encoding="utf-8"))
-    done = int(heartbeat.get("words") or 0)
+    done = int(heartbeat.get("words") or heartbeat.get("step") or 0)
     total = job.get("total_units")
     started = _parse(str(heartbeat.get("started") or job.get("started") or "")) or None
     elapsed = (now - started).total_seconds() if started else None

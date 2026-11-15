@@ -13,7 +13,7 @@ from torch.nn import functional as F
 
 from ..model.model import ZeroGrammarModel
 from ..tokenizer.runtime import DEFAULT_ARTIFACT, ZeroGrammarTokenizer
-from .checkpoint import load, save
+from .checkpoint import load, restore_milestone, save
 from .config import TrainConfig, resolve_out, seed_everything
 from .data import PretrainBatcher, move
 from .keepalive import Keepalive
@@ -39,6 +39,10 @@ def run(config: TrainConfig) -> dict[str, object]:
     scheduler = torch.optim.lr_scheduler.LambdaLR(
         optimizer, lambda step: lr_lambda(step, config.warmup_steps, config.max_steps)
     )
+    if config.hf_repo and not (out / "latest.pt").exists():
+        restored = restore_milestone(out, config.hf_repo, config.hf_token_env)
+        if restored:
+            print(json.dumps({"restored_from_hf": restored}), flush=True)
     resumed = load(out, model=model, optimizer=optimizer) if config.resume else {"step": 0}
     start_step = int(resumed.get("step", 0))
     batcher = PretrainBatcher(
@@ -130,6 +134,8 @@ def run(config: TrainConfig) -> dict[str, object]:
                 config=config.save(),
                 loss=last_loss,
                 milestone_every=config.milestone_every,
+                hf_repo=config.hf_repo,
+                hf_token_env=config.hf_token_env,
             )
     save(
         out,
@@ -139,6 +145,8 @@ def run(config: TrainConfig) -> dict[str, object]:
         config=config.save(),
         loss=last_loss,
         milestone_every=config.milestone_every,
+        hf_repo=config.hf_repo,
+        hf_token_env=config.hf_token_env,
     )
     keepalive.stop()
     result = {
@@ -161,6 +169,7 @@ def main() -> int:
     parser.add_argument("--out-dir", default="data/train")
     parser.add_argument("--wikipedia-shards", type=int, default=21)
     parser.add_argument("--max-lines", type=int, default=None)
+    parser.add_argument("--hf-repo", default=None)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     config = TrainConfig(
@@ -174,6 +183,7 @@ def main() -> int:
         wikipedia_shards=args.wikipedia_shards,
         max_lines=args.max_lines,
         bf16=not args.smoke,
+        hf_repo=args.hf_repo,
     )
     print(json.dumps(run(config), indent=2))
     return 0

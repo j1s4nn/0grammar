@@ -11,6 +11,57 @@ import numpy as np
 import torch
 from torch import nn
 
+HF_REPO_DEFAULT = None
+
+
+def upload_milestone(path: Path, repo: str, token_env: str = "HF_TOKEN") -> bool:
+    """Upload a milestone beside the run; failures never kill training."""
+    try:
+        import os as _os
+
+        from huggingface_hub import HfApi
+
+        token = _os.environ.get(token_env)
+        if not token:
+            return False
+        HfApi(token=token).upload_file(
+            path_or_fileobj=str(path),
+            path_in_repo=f"p3/{path.name}",
+            repo_id=repo,
+            repo_type="model",
+        )
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def restore_milestone(
+    directory: Path, repo: str, token_env: str = "HF_TOKEN"
+) -> dict[str, object] | None:
+    """Download the newest milestone from HF when the VM has no latest.pt."""
+    try:
+        import os as _os
+
+        from huggingface_hub import HfApi, hf_hub_download
+
+        token = _os.environ.get(token_env)
+        if not token:
+            return None
+        files = HfApi(token=token).list_repo_files(repo_id=repo, repo_type="model")
+        milestones = sorted(
+            name for name in files if name.startswith("p3/step-") and name.endswith(".pt")
+        )
+        if not milestones:
+            return None
+        name = milestones[-1]
+        local = hf_hub_download(repo_id=repo, filename=name, repo_type="model", token=token)
+        directory.mkdir(parents=True, exist_ok=True)
+        target = directory / "latest.pt"
+        os.replace(local, target)
+        return {"restored": name, "path": str(target)}
+    except Exception:  # noqa: BLE001
+        return None
+
 
 def save(
     directory: Path,
@@ -22,6 +73,8 @@ def save(
     loss: float,
     milestone_every: int = 5_000,
     keep_last: int = 3,
+    hf_repo: str | None = None,
+    hf_token_env: str = "HF_TOKEN",
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -48,6 +101,8 @@ def save(
         if not milestone.exists():
             os.replace(latest, milestone)
             torch.save(payload, latest)
+        if hf_repo:
+            upload_milestone(milestone, hf_repo, hf_token_env)
     (directory / "state.json").write_text(
         json.dumps({"step": step, "loss": loss, "latest": str(latest)}, indent=2) + "\n",
         encoding="utf-8",
