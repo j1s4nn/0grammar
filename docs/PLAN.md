@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v4.0
+# 0grammar — Master Plan v5.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -34,7 +34,8 @@ keystroke capture, no network, no telemetry.
 | Action | Behaviour | Hard limits |
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
-| `VIBE:*` | Tone rewrite in 6 registers, meaning preserved, 1–2 contextual emoji | ≤120 words full rewrite; 121–200 words span-edit only; never introduces entities, numbers, or claims |
+| `VIBE:*` | Tone rewrite in 7 registers (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z), meaning preserved, 1–2 contextual emoji | ≤120 words full rewrite; 121–200 words span-edit only; never introduces entities, numbers, or claims |
+| `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
 | `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
 | `LEARN` | One-sentence colour-coded tip for the mistakes present | ≤15 words; lazy; writes to the mistake ledger |
 
@@ -88,14 +89,17 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 
 ### P1 — Tokenizer and data (`feat/custom-tokenizer-and-data`)
 
-- [ ] Byte-level BPE, 16,384 total ids: 32 control + 120 emoji + 16,232 merges
+- [ ] Byte-level BPE, 16,384 total ids: 64 control + 120 emoji + 16,200 merges
 - [ ] Explicit control-token ID table (no over-subscription; tested)
 - [ ] Emoji canonicalisation table (VS16, ZWJ, skin tone) with round-trip tests
 - [ ] Normalisation policy documented (NFC, quote/dash policy, whitespace)
 - [ ] Vocab-size ablation: 12k / 16k / 24k on a 2 B-token sample, bits-per-byte + GEC dev cost
 - [ ] Spelling lexicon (60k), gazetteer (names/places/brands), full-form table (300, register-tagged)
 - [ ] Morphology table for tense mode (verb inventory with source + licence)
-- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE
+- [ ] Phrase bank: 800 curated entries (idiom, proverb, phrasal verb, collocation, connective) with register, region, connotation, sensitivity class, gloss, example, version
+- [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
+- [ ] Phrase guide content: three explainer pages plus browsable bank data
+- [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE
 - [ ] Dedup (MinHash), contamination check (13-gram), split manifests
 - [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
 - [ ] Round-trip test: 100 % on the Unicode/emoji suite; no id ≥ 16,384
@@ -111,6 +115,7 @@ Audit: `audit/<date>_P1_tokenizer_data.md`.
 - [ ] Param-count test asserting 49.0–51.0 M
 - [ ] KV-cache equivalence test (cached vs full forward, exact)
 - [ ] Verifier module: invariance checks + distilled entailment head (≤8 M, inside bundle budget)
+- [ ] Phrase span head + 800×512 int8 bank vector asset (0.4 MB) for retrieval ranking
 - [ ] Export stub: `torch.onnx.export` with the P2 tensor contract, opset 17
 - [ ] Unit tests for masking, RoPE, GQA shape rules
 
@@ -162,6 +167,10 @@ Audit: `audit/<date>_P5_memory.md`.
 - [ ] Selection trigger: Windows UIA + mouse hook; macOS AX; X11 PRIMARY; Wayland degraded path
 - [ ] Editable detection → `Insert`; read-only → `Copy`; clipboard snapshot/restore
 - [ ] Vibe pills, emoji toggle, full-form tri-state, Smart Mode, Refresh, Learn drawer, Insights
+- [ ] Phrase panel: per-sentence suggestions, type filters, density cap, apply-selected
+- [ ] Phrase guide screen with browsable bank
+- [ ] Gen Z vibe pill with first-use warning
+- [ ] LEARN slang explanation line (meaning + register)
 - [ ] Tense segmented control
 - [ ] Android `ACTION_PROCESS_TEXT` target with read-only flag
 - [ ] iOS Share Extension (keyboard extension explicitly deferred)
@@ -198,6 +207,9 @@ Audit: `audit/<date>_P7_release.md`.
 | Tokenizer | 32 control ids + 120 emoji ids inside a 16,384 vocabulary | `docs/ONNX_CONTRACT.md` §1 |
 | Habit storage | `<512 B` binary for hot priors; SQLite ledger capped at 10 MB | `docs/adr/0002-two-store-memory.md` |
 | Tense | Model selects, deterministic morphology table spells | `docs/ARCH.md` §5 |
+| Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
+| Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
+| Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
 | iOS v1 | Share Extension only; keyboard extension deferred | `docs/adr/0003-ios-share-only.md` |
 | Hosting | Colab A100 40 GB, keepalive 8 min, resumable | `docs/ENVIRONMENT.md` |
 | Language | English only; `0grammar-zh` is a separate repo and model | §7 |
@@ -220,6 +232,11 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | 32 control-token slots | 16 slots were already over-subscribed by FIX/LEARN/vibes/tense/think |
 | 2026-11-15 | iOS keyboard extension deferred | ~60 MB extension limit vs 90 MB core |
 | 2026-11-15 | Phase protocol requires an explicit "start P<n>" | prevents unreviewed scope creep |
+| 2026-11-15 | Control block widened from 32 to 64 slots | phrase and slang tokens would have exhausted the previous reserve |
+| 2026-11-15 | Phrase is retrieval + ranking over a curated bank | invented idioms are the highest-embarrassment failure mode |
+| 2026-11-15 | Phrase is per-sentence opt-in with density caps | converting every sentence into a proverb reads as parody |
+| 2026-11-15 | Gen Z is opt-in, warned, and closed-vocabulary | slang decays fast and misfires badly in the wrong register |
+| 2026-11-15 | Mobile soft cap 600 words for FIX (1,000 opt-in) | budget phones need 3–5 s at 1,000 words |
 
 ## 7. Language boundary
 

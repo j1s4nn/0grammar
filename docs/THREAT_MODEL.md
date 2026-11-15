@@ -43,6 +43,8 @@
 | T10 | Denial of service via huge selection | 1,000-word cap, 256-token windows, memory ceiling, timeouts | Low |
 | T11 | Malicious model input (adversarial text) | closed candidate sets in FIX; verifier in VIBE; no code paths from text to shell | Low |
 | T12 | Update channel hijack | store-signed updates only in v1; no self-updater | Low |
+| T13 | Phrase suggestion changes meaning or offends | closed bank, entailment check, sensitivity classes, density cap, per-sentence opt-in | Medium: an idiom can still read oddly to a specific reader |
+| T14 | Slang misfires (age, region, workplace) | opt-in with warning, closed lexicon, offensiveness gate, auto-off in professional and sensitive contexts | Medium: slang decays, so a stale term is possible between releases |
 
 ## 5. Permission design (optics matter)
 

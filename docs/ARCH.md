@@ -29,7 +29,7 @@
 | Resource | Budget | Notes |
 |---|---|---|
 | Parameters | 50.0 M | 8L encoder, 2L decoder, tied 16,384 embedding |
-| Artifact bytes | ≤ 55 MB | 41 + 2 + 7 MB INT8 graphs + ~5 MB assets |
+| Artifact bytes | ≤ 56 MB | 41 + 2 + 7 MB INT8 graphs + 5.4 MB assets (incl. 0.4 MB phrase bank) |
 | Core RSS (desktop) | ≤ 90 MB | weights mmap'd, arena capped, one window in flight |
 | Total app RSS (desktop) | measured and published | WebView2 adds 50–70 MB; not hidden |
 | Core RSS (mobile) | ≤ 110 MB | measured per device; iOS Share Extension only |
@@ -76,6 +76,30 @@ lists). There is no free vocabulary in the FIX path. Abstention is a valid, visi
 edit touching a boundary re-runs only the overlapping window; conflicting overlapping edits are
 resolved by preferring the edit whose window has the higher confidence, with ties broken toward the
 earlier window. One window in flight; streaming results; hard rejection above 1,000 words.
+Mobile soft-caps at 600 words with an explicit "process 1,000" opt-in, because a budget phone needs
+3–5 s at the full cap.
+
+**3.7 Phrase suggestions — retrieval, never generation.** This is the feature that most easily
+embarrasses a user, so it is deliberately the most constrained part of the product.
+
+- **Detection.** The encoder emits `phrase_logits [B, S, 2]`: whether a span is literal text for
+  which the bank holds an idiomatic equivalent. The span embedding is the mean-pooled `hidden`
+  slice; no new parameters are trained for retrieval.
+- **Retrieval.** Cosine similarity against 800 bank vectors (int8, 0.4 MB asset), top-8, then a
+  ranking pass over semantic fit, register match, region match, and sensitivity gate.
+- **Types.** `PHRASE:IDIOM` (26), `PHRASE:PROVERB` (27), `PHRASE:VERB` (28), `PHRASE:COLLOC` (29),
+  `PHRASE:FORMAL` (30). Defaults: phrasal verbs and collocations on; proverbs off.
+- **Density.** One phrase per sentence, at most three per 1,000 words. Exceeding density is the
+  fastest way to make correct English sound ridiculous.
+- **Never automatic.** Each candidate appears as a per-sentence card with the rewritten sentence,
+  a literal gloss, register, and an example. The user ticks the ones to apply. There is no
+  "convert everything" button, and one is never added later.
+- **Sensitivity.** Bank entries carry a class (grief, health, money, legal, conflict). A context
+  flag blocks the suggestion outright; "kicked the bucket" in a condolence message is not a bug to
+  be fixed by a better score threshold.
+- **Verification.** Bidirectional entailment, no new entity/number/negation, and the requested
+  register must equal the entry's register. Failure removes the candidate rather than degrading it.
+- **Cost.** Reuses the FIX encoder pass; retrieval and ranking add < 2 ms.
 
 ## 4. VIBE
 
@@ -101,6 +125,20 @@ entry, skin tones folded) so one visual emoji is always one id.
 Failure ladder: fewer edits → span-edit only → FIX-only → original. The ladder is deterministic and
 logged; the UI shows which rung produced the result.
 
+**4.5 Gen Z slang.** A seventh vibe, and the only one that ships with a warning.
+
+- **Closed lexicon.** 400 curated terms with senses, offensiveness score (0–3), region, first-seen
+  date, review date, and half-life. The model selects from the lexicon; it never invents slang.
+- **Density.** At most two terms per message, from one family, never in a sentence that also
+  carries a different register marker.
+- **Automatic suppression.** Off in Professional, Elegant, and in any context flagged as
+  condolence, legal, medical, complaint, or professional email. The user can force it, and the
+  app says why it was suppressed.
+- **Decay.** Terms are marked `dated` after 24 months and `retired` after 36; a shipped lexicon
+  that is more than 90 days old triggers an in-app note that slang may feel stale.
+- **First use.** A one-time dialog states that Gen Z slang reads as very informal and can land
+  badly in the wrong context. No nagging afterwards.
+
 ## 5. TENSE
 
 The model decides *which* verbs, auxiliaries, and copulas to shift and which aspect to use. A
@@ -111,6 +149,12 @@ shifted on the auxiliary only. The table ships with its source and licence.
 Time adverbials are never rewritten. If the text contains a temporal reference that contradicts the
 requested tense, the UI surfaces a warning and requires confirmation. Shifting tense can change
 truth conditions; the product admits this instead of hiding it.
+
+**5.4 Slang and phrase explanations.** LEARN carries task id 4 (`slang_explain`). When the selected
+text or the produced rewrite contains a lexicon term or a bank phrase, LEARN adds one ≤15-word line:
+meaning, register, and when to avoid it. Example: "rizz — charm or charisma; Gen Z slang, not for
+work email." The line is labelled `Slang` or `Phrase` and shares the taxonomy colour system, so it
+reads as a micro-lesson rather than a dictionary dump.
 
 ## 6. Execution providers and platforms
 

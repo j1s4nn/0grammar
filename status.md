@@ -15,9 +15,11 @@ human-readable summary and must never contradict it.
 
 ## What exists today
 
-- Documentation set: plan, requirements traceability, architecture, ONNX and tokenizer contract,
-  memory format, SLO method, UI spec, threat model, data register, environment snapshot, 3 ADRs.
-- Buildable Rust workspace: `zero_grammar_core` (frozen 32-slot control-token table, 7 tests),
+- Documentation set: plan v5.0, requirements traceability (50 requirements), architecture, ONNX and
+  tokenizer contract (64 control slots), memory format, SLO method with worst-case table, UI spec
+  (including the phrase panel and guide), threat model, data register (phrase and slang banks),
+  environment snapshot, 3 ADRs.
+- Buildable Rust workspace: `zero_grammar_core` (frozen 64-slot control-token table, 8 tests),
   `zero_grammar_ffi` (ABI version + vocab size symbols, 2 tests).
 - Tooling: pinned toolchain, rustfmt, clippy `-D warnings`, CI (fmt/clippy/test + gitleaks),
   pre-commit secret and size guard, Dependabot, PR and issue templates.
@@ -29,7 +31,7 @@ human-readable summary and must never contradict it.
 |---|---|
 | A100-SXM4-40GB, 89.6 GB RAM, 12 vCPU | `docs/ENVIRONMENT.md` §3 |
 | 296,019 tok/s at 39.9 M, 5.77 GB peak | `docs/ENVIRONMENT.md` §3.2 (single run, caveated) |
-| 9 unit tests pass | `cargo test --workspace` |
+| 10 unit tests pass | `cargo test --workspace` |
 | fmt and clippy clean | CI job `rust` |
 
 ## Known risks

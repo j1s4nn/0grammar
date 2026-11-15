@@ -15,7 +15,7 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-006 | Detect and protect names, brands, places | User, 2026-11-15 | `ARCH.md` §3.3 | gazetteer + heuristics + personal Bloom | 0 protected-span mutations on 500 texts | SPEC |
 | R-007 | Protect URLs, emails, handles, code, numbers | Pillar 1 | `ARCH.md` §3 | span masker | byte-identity test | SPEC |
 | R-008 | 1,000-word limit per fix, sentence-aligned windows | User, 2026-11-15 | `ARCH.md` §3.6 | window packer | 1,000-word test: no mid-sentence cut | SPEC |
-| R-009 | Six vibes: Professional, Elegant, Emotional, Funny, Energetic, Casual | Pillar 2 | `ARCH.md` §4 | `<VIBE:*>` control tokens | per-vibe eval, 200 samples each | SPEC |
+| R-009 | Seven vibes: Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z | Pillar 2 | `ARCH.md` §4 | `<VIBE:*>` control tokens | per-vibe eval, 200 samples each | SPEC |
 | R-010 | Vibe preserves core meaning and context | Pillar 2 | `ARCH.md` §4 | span edits + invariance + entailment head | NLI ≥ 0.97 both directions; invariance 100 % | SPEC |
 | R-011 | Brief on-device deliberation, disclosed in the app | User, 2026-11-15 | `ARCH.md` §4.2 | `<THINK:i>` latent steps, ≤4, ≤12 ms | thinking chip shown; hard cap asserted in test | SPEC |
 | R-012 | Never an always-generating machine | User, 2026-11-15 | `PLAN.md` §1 | selection-only trigger | idle CPU ≤ 0.1 %, zero inference when nothing selected | SPEC |
@@ -49,6 +49,14 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-040 | Training runs on Colab A100, keepalive every 8 min | User, 2026-11-15 | `ENVIRONMENT.md` §3 | keepalive watchdog | 30-min run survives with ≤ 1 disconnect | SPEC |
 | R-041 | Phase-by-phase delivery with audit, then wait for approval | User, 2026-11-15 | `PLAN.md` §2 | audit files + tracker | protocol followed for every phase | DONE |
 | R-042 | No secrets in the repository | User, 2026-11-15 | `THREAT_MODEL.md` §4 | ignore rules + scanners | pre-commit + CI scan green | DONE |
+| R-043 | Suggest established phrases (idioms, proverbs, phrasal verbs, collocations, formal connectives) from a curated bank | User, 2026-11-15 | `ARCH.md` §3.7 | phrase bank (800) + retriever | per-type precision ≥ 0.90; zero invented phrases (closed bank) | SPEC |
+| R-044 | Phrase suggestions are per-sentence, opt-in, and density-capped | User, 2026-11-15 | `ARCH.md` §3.7 | panel with checkboxes | 1 per sentence, 3 per 1,000 words enforced in tests | SPEC |
+| R-045 | Never suggest a phrase in a sensitive context | User, 2026-11-15 | `ARCH.md` §3.7 | sensitivity classes | 0 suggestions on a 300-case sensitive corpus | SPEC |
+| R-046 | In-app phrase user guide | User, 2026-11-15 | `UI_SPEC.md` §3.9 | guide screens + bank browser | every bank entry reachable and explained | SPEC |
+| R-047 | Gen Z vibe, opt-in, with a one-time warning | User, 2026-11-15 | `ARCH.md` §4.5 | `<VIBE:GENZ>` | warning shown once; auto-off in professional | SPEC |
+| R-048 | Slang comes from a closed, versioned lexicon with offensiveness and decay metadata | User, 2026-11-15 | `ARCH.md` §4.5 | slang lexicon (400) | offensiveness ≥ 2 never suggested; dated/retired flags enforced | SPEC |
+| R-049 | LEARN explains slang and phrases: meaning + register, ≤15 words | User, 2026-11-15 | `ARCH.md` §5.4 | `slang_explain` task | length and label tests; 100 % of lexicon hits explainable | SPEC |
+| R-050 | Mobile FIX soft cap 600 words, 1,000 by explicit opt-in | User, 2026-11-15 | `SLO.md` §4.1 | opt-in dialog | cap enforced; opt-in path measured on H7 | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 

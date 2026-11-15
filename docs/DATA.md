@@ -27,6 +27,8 @@ grant.** The table below is therefore a licence register as much as a data plan.
 | Synthetic EMOJI | emoji placement | 300k | generated | shipping |
 | Synthetic LEARN | tips | 250k | generated | shipping |
 | Synthetic TENSE | tense triples | 400k | generated | shipping |
+| Phrase bank | idioms, proverbs, phrasal verbs, collocations, connectives | 800 entries | original curation; proverbs public domain, definitions written in-house | shipping |
+| Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
 
 If P1 concludes that no licensed human GEC corpus is available for shipping, the model ships on
 synthetic data plus evaluation on research benchmarks. That is a legitimate, defensible position:
@@ -58,6 +60,20 @@ category match. No free-form grammar lectures.
 
 **3.6 EMOJI.** Placement pairs derived from VIBE outputs, restricted to the 120 canonical emoji.
 Negative examples (inappropriate placement) are half the set.
+
+**3.7 Phrase bank.** 800 entries, curated in-house. Proverbs themselves are folk material, but
+collections are often copyrighted, so every definition, gloss and example is written by us; nothing
+is copied from a dictionary. Each entry carries: canonical form, variants, type, register, region,
+connotation, sensitivity class, literal gloss, one example, version, and review date. Entries must
+clear a usage check on the 5,000-sentence social corpus, otherwise they are dropped.
+
+**3.8 Slang lexicon.** 400 Gen Z terms, curated, versioned, reviewed every 90 days. Each entry
+carries senses, offensiveness score (0–3), region, first-seen date, review date, and half-life.
+Terms move to `dated` after 24 months and `retired` after 36. Offensiveness ≥ 2 is never eligible
+for suggestion, only for explanation in LEARN.
+
+Both banks are shipped offline and versioned with the app; there is no live fetch, so a stale bank
+is visible and honest rather than silently wrong.
 
 ## 4. Splits and contamination
 
@@ -99,3 +115,5 @@ scripts plus seeds. Only scripts, cards, manifests, and hashes are versioned.
 3. Contamination report is clean against all eval sets.
 4. `data/manifest.json` verifies.
 5. No research-only corpus appears in the shipping mixture.
+6. The phrase bank and slang lexicon each pass a curation review: no copied definitions, every entry
+   has a register and (for slang) an offensiveness score, and no entry is older than its review date.

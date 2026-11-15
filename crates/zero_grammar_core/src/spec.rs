@@ -7,19 +7,20 @@
 /// Total vocabulary size, including control tokens and emoji.
 pub const VOCAB_SIZE: u32 = 16_384;
 
-/// Number of reserved control slots.
-pub const CONTROL_SLOT_COUNT: usize = 32;
+/// Number of reserved control slots. Sized at 64 so new task tokens never force a
+/// vocabulary migration again; 31 are in use.
+pub const CONTROL_SLOT_COUNT: usize = 64;
 
-/// First emoji id. Emoji occupy `[32, 152)`.
-pub const EMOJI_FIRST_ID: u32 = 32;
+/// First emoji id. Emoji occupy `[64, 184)`.
+pub const EMOJI_FIRST_ID: u32 = 64;
 
 /// Number of canonical, single-token emoji.
 pub const EMOJI_COUNT: u32 = 120;
 
-/// First byte-level BPE merge id. Merges occupy `[152, 16384)`.
+/// First byte-level BPE merge id. Merges occupy `[184, 16384)`.
 pub const MERGE_FIRST_ID: u32 = EMOJI_FIRST_ID + EMOJI_COUNT;
 
-/// Number of BPE merges (`16_232`).
+/// Number of BPE merges (`16_200`).
 pub const MERGE_COUNT: u32 = VOCAB_SIZE - MERGE_FIRST_ID;
 
 /// A named control token and its frozen id.
@@ -27,7 +28,7 @@ pub const MERGE_COUNT: u32 = VOCAB_SIZE - MERGE_FIRST_ID;
 pub struct ControlToken {
     /// Token string as it appears in the tokenizer metadata.
     pub name: &'static str,
-    /// Frozen id in the 0..32 control block.
+    /// Frozen id in the 0..64 control block.
     pub id: u32,
 }
 
@@ -35,8 +36,7 @@ const fn ct(name: &'static str, id: u32) -> ControlToken {
     ControlToken { name, id }
 }
 
-/// The 32 reserved control slots. Twenty are in use; the rest are reserved so that a
-/// future task does not force a vocabulary migration.
+/// The 64 reserved control slots. Thirty-one are in use; the rest stay reserved.
 pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     ct("<pad>", 0),
     ct("<bos>", 1),
@@ -63,35 +63,67 @@ pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     ct("<FULLFORM:OFF>", 22),
     ct("<FULLFORM:SMART>", 23),
     ct("<FULLFORM:ALWAYS>", 24),
-    ct("<reserved:25>", 25),
-    ct("<reserved:26>", 26),
-    ct("<reserved:27>", 27),
-    ct("<reserved:28>", 28),
-    ct("<reserved:29>", 29),
-    ct("<reserved:30>", 30),
+    ct("<VIBE:GENZ>", 25),
+    ct("<PHRASE:IDIOM>", 26),
+    ct("<PHRASE:PROVERB>", 27),
+    ct("<PHRASE:VERB>", 28),
+    ct("<PHRASE:COLLOC>", 29),
+    ct("<PHRASE:FORMAL>", 30),
     ct("<reserved:31>", 31),
+    ct("<reserved:32>", 32),
+    ct("<reserved:33>", 33),
+    ct("<reserved:34>", 34),
+    ct("<reserved:35>", 35),
+    ct("<reserved:36>", 36),
+    ct("<reserved:37>", 37),
+    ct("<reserved:38>", 38),
+    ct("<reserved:39>", 39),
+    ct("<reserved:40>", 40),
+    ct("<reserved:41>", 41),
+    ct("<reserved:42>", 42),
+    ct("<reserved:43>", 43),
+    ct("<reserved:44>", 44),
+    ct("<reserved:45>", 45),
+    ct("<reserved:46>", 46),
+    ct("<reserved:47>", 47),
+    ct("<reserved:48>", 48),
+    ct("<reserved:49>", 49),
+    ct("<reserved:50>", 50),
+    ct("<reserved:51>", 51),
+    ct("<reserved:52>", 52),
+    ct("<reserved:53>", 53),
+    ct("<reserved:54>", 54),
+    ct("<reserved:55>", 55),
+    ct("<reserved:56>", 56),
+    ct("<reserved:57>", 57),
+    ct("<reserved:58>", 58),
+    ct("<reserved:59>", 59),
+    ct("<reserved:60>", 60),
+    ct("<reserved:61>", 61),
+    ct("<reserved:62>", 62),
+    ct("<reserved:63>", 63),
 ];
 
 /// Why a vocabulary table is invalid.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SpecError {
-    /// The table does not have exactly 32 entries.
+    /// The table does not contain the declared number of slots.
     WrongSlotCount,
-    /// Ids are not the contiguous range 0..32 in order.
+    /// Ids are not the contiguous range `0..CONTROL_SLOT_COUNT` in order.
     NonContiguousIds,
     /// An id falls outside the vocabulary.
     IdOutOfRange,
     /// Two tokens share a name.
     DuplicateName,
-    /// Emoji and merge ranges do not partition the post-control space.
+    /// Emoji and merge ranges do not partition the control-free space.
     RangeMismatch,
 }
 
 impl core::fmt::Display for SpecError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let msg = match self {
-            Self::WrongSlotCount => "control table must contain exactly 32 entries",
-            Self::NonContiguousIds => "control ids must be the contiguous range 0..32",
+            Self::WrongSlotCount => "control table size does not match CONTROL_SLOT_COUNT",
+            Self::NonContiguousIds => "control ids must be the contiguous range 0..64",
             Self::IdOutOfRange => "a token id is outside the vocabulary",
             Self::DuplicateName => "duplicate token name",
             Self::RangeMismatch => "emoji and merge ranges do not partition the vocabulary",
@@ -181,9 +213,9 @@ mod tests {
     }
 
     #[test]
-    fn exactly_thirty_two_slots() {
-        assert_eq!(CONTROL_TOKENS.len(), 32);
-        assert_eq!(CONTROL_SLOT_COUNT, 32);
+    fn exactly_sixty_four_slots() {
+        assert_eq!(CONTROL_TOKENS.len(), 64);
+        assert_eq!(CONTROL_SLOT_COUNT, 64);
     }
 
     #[test]
@@ -213,6 +245,7 @@ mod tests {
             "<VIBE:FUNNY>",
             "<VIBE:ENERGETIC>",
             "<VIBE:CASUAL>",
+            "<VIBE:GENZ>",
             "<TENSE:PRESENT>",
             "<TENSE:PAST>",
             "<TENSE:FUTURE>",
@@ -225,8 +258,13 @@ mod tests {
             "<FULLFORM:OFF>",
             "<FULLFORM:SMART>",
             "<FULLFORM:ALWAYS>",
+            "<PHRASE:IDIOM>",
+            "<PHRASE:PROVERB>",
+            "<PHRASE:VERB>",
+            "<PHRASE:COLLOC>",
+            "<PHRASE:FORMAL>",
         ];
-        assert_eq!(required.len(), 20, "20 of 32 slots must be in use");
+        assert_eq!(required.len(), 26, "26 of 64 slots must be in use");
         for name in required {
             assert!(control_id(name).is_some(), "missing {name}");
         }
@@ -234,15 +272,26 @@ mod tests {
 
     #[test]
     fn ranges_partition_the_vocabulary() {
-        assert_eq!(MERGE_FIRST_ID, 152);
-        assert_eq!(MERGE_COUNT, 16_232);
+        assert_eq!(EMOJI_FIRST_ID, 64);
+        assert_eq!(MERGE_FIRST_ID, 184);
+        assert_eq!(MERGE_COUNT, 16_200);
         assert_eq!(
             CONTROL_SLOT_COUNT as u32 + EMOJI_COUNT + MERGE_COUNT,
             VOCAB_SIZE
         );
-        assert!(is_control(0) && is_control(31) && !is_control(32));
-        assert!(is_emoji(32) && is_emoji(151) && !is_emoji(152));
-        assert!(is_merge(152) && is_merge(16_383) && !is_merge(16_384));
+        assert!(is_control(0) && is_control(63) && !is_control(64));
+        assert!(is_emoji(64) && is_emoji(183) && !is_emoji(184));
+        assert!(is_merge(184) && is_merge(16_383) && !is_merge(16_384));
+    }
+
+    #[test]
+    fn remaining_slots_are_reserved() {
+        let used = 31;
+        let reserved = CONTROL_TOKENS[used..]
+            .iter()
+            .filter(|token| token.name.starts_with("<reserved:"))
+            .count();
+        assert_eq!(reserved, CONTROL_SLOT_COUNT - used);
     }
 
     #[test]

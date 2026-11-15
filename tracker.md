@@ -1,19 +1,19 @@
 # Phase tracker
 
 Single source of truth for progress. `status.md` is a summary and must not contradict this file.
-Plan: [`docs/PLAN.md`](docs/PLAN.md) v4.0.
+Plan: [`docs/PLAN.md`](docs/PLAN.md) v5.0.
 
 Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 
 | Phase | Branch | TODOs | Gate | Status | Started | Finished | Audit |
 |---|---|---|---|---|---|---|---|
 | P0 | `chore/bootstrap` | 11 / 11 | fmt + clippy + tests green, CI green, no secrets | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
-| P1 | `feat/custom-tokenizer-and-data` | 0 / 12 | tokenizer round-trip 100 %, ablation recorded, licences verified | TODO | — | — | — |
-| P2 | `feat/0grammar-nano-arch` | 0 / 8 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
+| P1 | `feat/custom-tokenizer-and-data` | 0 / 14 | tokenizer round-trip 100 %, ablation recorded, licences verified | TODO | — | — | — |
+| P2 | `feat/0grammar-nano-arch` | 0 / 9 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
 | P3 | `feat/a100-training-pipeline` | 0 / 9 | precision gate with CI bounds, parity < 1e-3, artifacts published | TODO | — | — | — |
 | P4 | `feat/rust-onnx-core` | 0 / 7 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
 | P5 | `feat/smart-memory-and-cache` | 0 / 7 | 10 MB cap holds, purge verified, zero raw text on disk | TODO | — | — | — |
-| P6 | `feat/cross-platform-ui` | 0 / 12 | all UI acceptance criteria, 60 fps, a11y audit | TODO | — | — | — |
+| P6 | `feat/cross-platform-ui` | 0 / 15 | all UI acceptance criteria, 60 fps, a11y audit | TODO | — | — | — |
 | P7 | `release/v1.0.0` | 0 / 6 | e2e green on five platforms, 72 h soak | TODO | — | — | — |
 
 ## Current
@@ -36,8 +36,11 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | 2026-11-15 | FIX uses parallel edit tagging, not seq2seq (`adr/0001`) |
 | 2026-11-15 | Two memory stores: 108-byte hot file + SQLite ledger (`adr/0002`) |
 | 2026-11-15 | iOS ships Share Extension only; keyboard deferred (`adr/0003`) |
-| 2026-11-15 | 32 control-token slots; 20 in use |
-| 2026-11-15 | VIBE full rewrite ≤ 120 words; 121–200 span-edit only |
+| 2026-11-15 | 32 control-token slots; 20 in use || 2026-11-15 | VIBE full rewrite ≤ 120 words; 121–200 span-edit only |
+| 2026-11-15 | Control block widened to 64 slots, 31 in use (phrase + slang added) |
+| 2026-11-15 | Phrase is retrieval from an 800-entry bank, per-sentence opt-in, density ≤ 3 per 1,000 words |
+| 2026-11-15 | Gen Z is a 7th vibe, opt-in, warned, closed 400-term lexicon, offensiveness gate |
+| 2026-11-15 | Mobile FIX soft cap 600 words, 1,000 by explicit opt-in |
 | 2026-11-15 | FIX SLO 25 ms @ 64 tokens, derived from FLOPs, not from a marketing claim |
 | 2026-11-15 | 8-minute Colab keepalive plus 500-step resumable checkpoints |
 

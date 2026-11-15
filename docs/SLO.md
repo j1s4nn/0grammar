@@ -52,14 +52,38 @@ Labelled **modeled** until P4 measures them; P4 rewrites this table with measure
 | FIX | 1,000 words, streaming | 600 / 900 ms | 2,500 ms |
 | VIBE | ≤120 words (≤64 generated) | 350 / 600 ms | 900 ms |
 | VIBE | 121–200 words, span-edit only | 700 / 1,100 ms | 1,800 ms |
+| VIBE Gen Z | same path as VIBE | 350 / 600 ms | 900 ms |
+| PHRASE | reuses the FIX encoder pass | 30 / 60 ms | 100 ms |
 | TENSE | re-render of a shown fix | 60 / 100 ms | 150 ms |
 | LEARN | ≤16 generated tokens | 120 / 200 ms | 300 ms |
+| LEARN slang line | one lexicon lookup + one short line | 40 / 80 ms | 120 ms |
 | Cold start | process start → ready | ≤ 700 ms | ≤ 1,200 ms |
 | Idle CPU | nothing selected | ≤ 0.1 % average, zero polling wakeups | ≤ 0.3 % |
 
 The 64-token FIX target is 25 ms, not 10 ms. The earlier 10 ms figure implied ~580 GFLOPS effective,
 which no mainstream laptop sustains at batch 1. The product promise "feels instant" is met at
 25 ms; the document no longer claims physics it cannot deliver.
+
+### 4.1 Worst case, stated plainly
+
+Averages hide the cases users complain about. These are the p99 numbers and the hard ceilings the
+UI enforces; when a ceiling is hit the action is cancelled with a message, never left spinning.
+
+| Case | Desktop p99 | Flagship phone p99 | Budget phone p99 | Hard ceiling |
+|---|---|---|---|---|
+| FIX, ≤64 tokens | 55 ms | 200 ms | 380 ms | 1 s |
+| FIX, 160 tokens | 120 ms | 450 ms | 800 ms | 2 s |
+| FIX, 600 words | 800 ms | 2.8 s | 5.2 s | 6 s |
+| FIX, 1,000 words (opt-in on mobile) | 1.2 s | 4.5 s | 7.5 s | 8 s |
+| VIBE, ≤120 words | 800 ms | 1.8 s | 3.6 s | 5 s |
+| VIBE, 121–200 words | 1.4 s | 3.2 s | 6 s | 8 s |
+| PHRASE | 90 ms | 250 ms | 450 ms | 1 s |
+| TENSE | 150 ms | 300 ms | 550 ms | 1 s |
+| LEARN | 300 ms | 600 ms | 1.1 s | 2 s |
+
+Read the first row as the product promise: **instant** means ≤64 tokens, ≤55 ms at p99 on desktop
+and ≤200 ms on a flagship phone. Everything larger is progressive and explicitly a "short wait",
+not instant. Mobile soft-caps FIX at 600 words; 1,000 words requires an explicit opt-in.
 
 ## 5. Memory
 

@@ -43,7 +43,8 @@ selection in an elevated window.
 | Header | product mark, `Refresh` icon, `×` close |
 | Diff body | word-level diff, colour roles in §5, original and corrected in the same reading position |
 | Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
-| Vibe pills | 6 pills; selected pill persists for the session |
+| Vibe pills | 7 pills (Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z); selected pill persists for the session |
+| Phrase button | opens the phrase panel for the corrected text |
 | Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
 | Toggles | emoji on/off, full form `Off/Smart/Always`, Smart Mode |
 | Secondary | `Learn` |
@@ -89,6 +90,55 @@ shortcuts (with conflict detection), reduced motion, lean mode, data folder, pri
 2. Deliberation and privacy disclosure (exact text in §4).
 3. Permissions: Accessibility/UIA where required, with a deep link and a plain-language reason.
 
+### 3.8 Phrase panel
+
+Opens from the `Phrase` button, one sentence at a time. It is a suggestion list, not an auto-rewrite.
+
+```
+┌ Phrase suggestions ─────────────────────────────┐
+│ [Idioms] [Proverbs] [Phrasal verbs] [Collocations]│
+│                                                   │
+│ Sentence 2 of 3                                   │
+│ "He was very angry about the delay."              │
+│                                                   │
+│ ☐ see red            idiom · informal             │
+│   to become very angry                            │
+│   "She saw red when she read the email."          │
+│                                                   │
+│ ☐ lose one's temper  idiom · neutral              │
+│   to become angry suddenly                        │
+│                                                   │
+│ ☐ take issue with    collocation · formal         │
+│   to disagree with something                      │
+│                                                   │
+│ 1 of 3 phrases used        [Apply selected]       │
+└───────────────────────────────────────────────────┘
+```
+
+Rules:
+
+- One phrase per sentence, three per 1,000 words. The counter is visible and stops the user from
+  idiomatising an entire document.
+- Type filters default to phrasal verbs + collocations; proverbs are off until the user enables them.
+- Every entry shows form, literal meaning, register, and an example. That is the teaching payload.
+- Candidates flagged sensitive for the detected context are not shown at all, with a one-line
+  explanation ("not suggested for condolence messages").
+- Nothing is applied until `Apply selected`. Applied phrases become part of the diff and remain
+  undoable.
+- Pressing `Esc` closes the panel and leaves the text untouched.
+
+### 3.9 Phrase guide
+
+Reachable from the panel and from Settings. Three pages plus a browser:
+
+1. **How suggestions work** — retrieval from a fixed bank, why nothing is invented.
+2. **When not to use an idiom** — condolence, legal, medical, complaints, cross-cultural audiences.
+3. **Register and density** — why three phrases in one paragraph is worse than zero.
+4. **Browse the bank** — search, filter by type/register, each entry with meaning, example, and
+   "when to avoid".
+
+The guide is content, shipped offline, versioned with the bank.
+
 ## 4. Copy strings (canonical)
 
 | Key | Text |
@@ -101,6 +151,12 @@ shortcuts (with conflict detection), reduced motion, lean mode, data folder, pri
 | `tense.conflict` | This text refers to a time that conflicts with the tense you chose. Switch anyway? |
 | `refresh.confirm` | Reset cache and habits? Your mistake history is kept unless you also clear it. |
 | `refresh.done` | Clean. |
+| `phrase.none` | No natural phrase for this sentence. |
+| `phrase.limit` | That is already three phrases for this text. |
+| `phrase.sensitive` | Not suggested for this kind of message. |
+| `slang.warning` | Gen Z slang is very informal and can land badly outside casual chat. Use it only where that is the point. |
+| `slang.line` | rizz — charm or charisma; Gen Z slang, not for work email. |
+| `slang.suppressed` | Slang is off for professional text. |
 | `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
 
 Tone: plain, short, no exclamation marks, no marketing.
@@ -162,3 +218,7 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 5. Grayscale and deuteranopia renders keep all distinctions.
 6. The trigger never appears in any of the negative-path tests.
 7. Refresh, tense, and learn actions are reversible or explicitly confirmed.
+8. Phrase suggestions never exceed the density cap, never appear for sensitive contexts, and never
+   apply without an explicit selection.
+9. The Gen Z pill shows its warning exactly once, and is visibly disabled in professional contexts.
+10. Every slang or phrase explanation in LEARN is labelled and under 15 words.

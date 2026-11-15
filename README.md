@@ -15,7 +15,8 @@ action:
 | Action | Result |
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
-| **Vibe** | Professional, Elegant, Emotional, Funny, Energetic, Casual; meaning preserved |
+| **Vibe** | Professional, Elegant, Emotional, Funny, Energetic, Casual, Gen Z; meaning preserved |
+| **Phrase** | suggests an idiom, proverb, phrasal verb or collocation for a sentence you choose |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
 
@@ -28,6 +29,8 @@ Everything runs locally. No network, no telemetry, no background inference, no k
   When unsure, it abstains rather than guessing.
 - **Vibe is verified.** Entity/number/negation invariance, a small entailment head, and a
   deterministic fallback ladder. Deliberation is at most four silent steps, disclosed in the app.
+- **Phrase and slang are retrieval, not generation.** 800 curated phrases and 400 curated slang
+  terms; nothing is invented, density is capped, and sensitive contexts suppress suggestions.
 - **Memory is two stores.** A 108-byte hot state file and a 10 MB mistake ledger that stores
   categories, counts and 8-byte hashes — never sentences.
 - **Performance is measured, not asserted.** Every SLO names a device and a method.
@@ -46,8 +49,7 @@ No GPU, no network and no model artifacts are required for the current tree.
 
 | Document | Contents |
 |---|---|
-| [`docs/PLAN.md`](docs/PLAN.md) | decisions, phase contracts, per-phase TODO lists |
-| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | traceability matrix, requirement → test |
+| [`docs/PLAN.md`](docs/PLAN.md) | decisions, phase contracts, per-phase TODO lists || [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | traceability matrix, requirement → test |
 | [`docs/ARCH.md`](docs/ARCH.md) | components, pipelines, budgets, failure behaviour |
 | [`docs/ONNX_CONTRACT.md`](docs/ONNX_CONTRACT.md) | frozen tensor and tokenizer contract |
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction, purge |

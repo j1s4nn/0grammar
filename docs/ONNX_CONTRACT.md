@@ -16,12 +16,15 @@ Total **16,384** ids.
 | 13–15 | `<TENSE:PRESENT>` `<TENSE:PAST>` `<TENSE:FUTURE>` | 3 |
 | 16–19 | `<THINK:1>` … `<THINK:4>` | 4 |
 | 20–24 | `<EMOJI:ON>` `<EMOJI:OFF>` `<FULLFORM:OFF>` `<FULLFORM:SMART>` `<FULLFORM:ALWAYS>` | 5 |
-| 25–31 | reserved (7) | 7 |
-| 32–151 | 120 canonical emoji | 120 |
-| 152–16383 | byte-level BPE merges | 16,232 |
+| 25 | `<VIBE:GENZ>` | 1 |
+| 26–30 | `<PHRASE:IDIOM>` `<PHRASE:PROVERB>` `<PHRASE:VERB>` `<PHRASE:COLLOC>` `<PHRASE:FORMAL>` | 5 |
+| 31–63 | reserved (33) | 33 |
+| 64–183 | 120 canonical emoji | 120 |
+| 184–16383 | byte-level BPE merges | 16,200 |
 
-32 control slots, of which 20 are used. The table is asserted in `zero_grammar_core::spec`:
-exactly 32 entries, unique ids, all < 16,384, no duplicate names.
+64 control slots, of which 31 are used. The block is sized at 64 so phrase, slang and future task
+tokens do not force another vocabulary migration. The table is asserted in `zero_grammar_core::spec`:
+exactly 64 entries, contiguous ids, unique names, all < 16,384, remaining slots named `<reserved:*>`.
 
 ### 1.1 Normalisation
 Input is NFC-normalised. Smart quotes and dashes are canonicalised to a documented set. Runs of
@@ -59,6 +62,7 @@ All tensors are named exactly as below; the Rust loader rejects any mismatch.
 | out | `vibe_logits` | float32 | `[B, 6]` |
 | out | `topic_logits` | float32 | `[B, 12]` |
 | out | `tense_logits` | float32 | `[B, S, 3]` |
+| out | `phrase_logits` | float32 | `[B, S, 2]` |
 
 `edit_logits` index order is fixed: `0 KEEP, 1 DELETE, 2 REPLACE_CAND, 3 APPEND_CAND, 4 MERGE,
 5 SPLIT, 6 TRANSFORM_CASE, 7 TRANSFORM_VERB`. Replacement *content* is never predicted here: it is
@@ -90,6 +94,12 @@ scored by the rust solver against closed candidate lists using `hidden`.
 KV axis order is `[kv_kind, batch, kv_head, seq, head_dim]` with `kv_kind ∈ {K, V}`. This layout is
 asserted by a loader test; a transposed cache produces plausible but wrong text, so it is checked
 explicitly.
+
+### 2.4 `phrase_bank.i8` (asset, not a graph)
+
+800 × 512 int8 vectors, row-normalised, 0.4 MB. Retrieval runs in Rust as a cosine dot product
+against mean-pooled `hidden` slices flagged by `phrase_logits`. The bank is derived from encoder
+outputs, so it adds no trained parameters and can be rebuilt from the bank text without retraining.
 
 ## 3. Quantisation
 
