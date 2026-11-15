@@ -1,0 +1,69 @@
+# Secrets — never commit
+.env
+.env.*
+*.jsonc
+*.pem
+*.key
+*.p12
+secrets/
+**/secrets/
+
+# Model artifacts and caches
+*.onnx
+*.ort
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+models/
+checkpoints/
+artifacts/
+cache/
+exports/
+
+# Training data (raw and derived)
+data/raw/
+data/interim/
+data/processed/
+data/synthetic/
+
+# Rust
+target/
+**/target/
+*.rs.bk
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Tauri build output (gen/ stays tracked: signing + permissions live there)
+apps/*/src-tauri/target/
+apps/*/src-tauri/gen/android/app/build/
+apps/*/src-tauri/gen/android/.gradle/
+apps/*/src-tauri/gen/android/local.properties
+apps/*/src-tauri/gen/apple/build/
+apps/*/src-tauri/gen/apple/DerivedData/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp
+*.log
+tmp/
+.tmp/
+*.local
