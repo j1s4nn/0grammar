@@ -64,9 +64,9 @@ Reproducible builds: pinned toolchain (`rust-toolchain.toml`), locked dependenci
 ## 6. Data at rest
 
 - `habit_state.bin`: 108 bytes, non-sensitive by construction.
-- `mistakes.db`: behavioural, so **encrypted by default** with AES-256-GCM. The key is generated on
-  first run and stored in the OS keychain (DPAPI, macOS Keychain, Android Keystore, iOS Keychain).
-  Losing the key loses history, not functionality.
+- `mistakes.db`: category names, counts and timestamps only. It contains no text and no context, so
+  it is stored in plaintext; encrypting a counter adds complexity without protecting anything.
+  The file is user-visible, deletable, and never synced.
 - Logs are content-free: task id, timings, error codes, byte counts. Never text.
 - The user can open the data folder and delete it; the app returns to a clean state.
 
@@ -107,5 +107,7 @@ are asked not to attach user text.
 - [ ] Secret scan clean on the release tag
 - [ ] No debug symbols, no dev tools, no test keys in the bundle
 - [ ] Store listings and privacy labels match actual behaviour
+
+
 
 

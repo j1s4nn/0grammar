@@ -1,152 +1,110 @@
-# Habit tracking and learning path
+# Mistake tracking
 
-The product has three surfaces: **Fix** (spelling and grammar), **Vibe** (tones), **Learn** (tips and
-progress). This document defines how Learn remembers what a user keeps getting wrong, without storing
-a single sentence, and how that memory becomes a path instead of a counter.
+Simple on purpose. Every fix counts what was wrong, the card shows the recent, the most frequent and
+the total, and the total opens the full list. No mastery curves, no spaced repetition, no rates.
 
-## 1. What "habit" means here
+## 1. What counts
 
-A habit is not a raw count. "You missed articles 94 times" is a scoreboard; it does not tell the user
-whether they are improving, or whether they simply write more. The unit of tracking is therefore an
-**opportunity**, not an error:
+A **mistake** is a token the fix changed, classified into one category:
 
-```
-opportunity = a place where a category could be applied
-error       = an opportunity where it was applied wrongly
-rate        = errors / opportunities
-```
+| Group | Examples |
+|---|---|
+| Capitalisation | sentence start, proper noun |
+| Punctuation | missing comma, wrong apostrophe |
+| Spelling | `recieve`, `definately` |
+| Agreement | subject–verb, pronoun |
+| Article | missing or wrong `a/an/the` |
+| Preposition | wrong or missing |
+| Tense | wrong verb form for time |
+| Word form (POS) | noun used as verb, adjective form |
+| Word order | misplaced modifier, inversion |
+| Other | the remaining taxonomy entries |
 
-Each category is tracked with both counters, every day. A user who writes twice as much does not look
-twice as bad, and a category that never appears does not look mastered.
+Each corrected token increments its category once. A sentence with three article errors adds three —
+the count reflects the work done, not the number of sentences.
 
 ## 2. What is stored
 
-### 2.1 `habit_state.bin` — hot state, sealed, ~153 bytes
-
-| Field | Size | Notes |
-|---|---|---|
-| magic, version, flags | 8 B | magic `0x3047524D`, version 2 |
-| created_at, updated_at | 16 B | `u64` seconds |
-| topic EMA × 12 | 48 B | `f32`, normalised |
-| vibe EMA × 6 | 24 B | `f32`, normalised |
-| error bitmask | 8 B | bit *i* = category *i* has ever occurred |
-| mastery × 40 | 40 B | `u8` per category, 0–255, derived |
-| review-due bitmap | 5 B | 40 bits |
-| CRC32 | 4 B | IEEE 802.3 |
-
-Sealed with AES-256-GCM using a key in the OS keychain, same as the ledger. The file never contains
-text. The derived mastery bytes mean the UI can draw the path without opening the database.
-
-### 2.2 `mistakes.db` — evidence, ≤10 MB
-
 ```sql
-events(id INTEGER PK, cat_id INT, subcat INT, sig BLOB, first_seen INT, last_seen INT,
-       opportunities INT, errors INT, streak_ok INT, resolved INT)
-daily(cat_id INT, day INT, opportunities INT, errors INT, PRIMARY KEY(cat_id, day))
-tips(cat_id INT, text TEXT, updated_at INT, shown INT, helped INT)
-reviews(cat_id INT, due_at INT, interval_idx INT, last_result INT)
-bloom(id INTEGER PRIMARY KEY CHECK(id = 0), bits BLOB NOT NULL)
+CREATE TABLE counts(
+  cat_id     INTEGER PRIMARY KEY,
+  n          INTEGER NOT NULL,
+  first_seen INTEGER NOT NULL,
+  last_seen  INTEGER NOT NULL
+);
 
-CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE recent(
+  id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  cat_id INTEGER NOT NULL,
+  at     INTEGER NOT NULL
+);
 ```
 
-- `sig` is the first 8 bytes of **keyed** BLAKE3 over `(category, corrected_token, left_bigram,
-  right_bigram)`. Keyed, not plain: a 8-byte hash of a small context space is otherwise
-  dictionary-attackable. The key lives in the keychain and never leaves the device.
-- `daily` is retained for **365 days**. It is tiny: 40 categories × 365 days × 12 bytes ≈ 175 KB.
-- `events` holds distinct signatures, not occurrences, and is the only table that can be evicted.
+- `counts` holds one row per category: how many times, first seen, last seen.
+- `recent` holds the last **100** mistakes for the "Recent" tab; older rows are deleted.
+- `total` = `SUM(counts.n)`.
+- **No text, no context, no hash.** A row says "articles, 41, last seen Tuesday". Nothing else.
 
-## 3. How mastery is computed
+The file stays in the low kilobytes. There is no bloom filter, no signature, no per-event context,
+because none of it is needed to answer "what do I get wrong, and how often".
 
-Per category, a Beta posterior over success:
+## 3. Where it appears
 
-```
-α = 1 + errors_decayed
-β = 1 + (opportunities - errors)_decayed
-mastery = 1 - α / (α + β)
-```
-
-Counts decay with a 45-day half-life, so a mistake from last spring does not brand the user forever
-and recent progress actually moves the number. `mastery` is written into the hot file as a byte.
-
-**Resolution** is not "absence". A category is resolved only after **three consecutive opportunities
-without an error**. Absence is how avoidance looks, and avoidance is not mastery.
-
-## 4. The learning path
-
-Four states, driven by data, not by streaks:
-
-| State | Trigger | What the user sees |
-|---|---|---|
-| **Cold** | < 20 actions | no personalisation; one generic tip per fix; no claims about progress |
-| **Diagnosing** | 20–50 actions | top 3 categories, with counts and rates, phrased as "your pattern" |
-| **Practicing** | top-3 mastery < 0.8 | one review card per session, spaced schedule, progress bars |
-| **Maintaining** | all ≥ 0.8 for 14 days | monthly check-in; new categories only if they appear |
-
-Spaced review intervals: **1, 3, 7, 16, 35 days**. A review is one sentence that contains the
-category, shown in Learn, never injected into the user's text. Success advances the interval; failure
-resets it to 1 and lowers mastery slightly.
-
-The Insights panel shows, per category: rate, mastery bar, trend arrow, last review date, and the
-number of opportunities this month. No streak counters: a streak measures app visits, not learning.
-
-## 5. Tip effectiveness
-
-Every tip records `shown`, and the next 10 opportunities for that category decide `helped`:
+**In the card**, directly under the diff:
 
 ```
-helped = mastery_after - mastery_before > 0.03
+This fix: 2 mistakes
+Most often: Articles (41)
+Total: 128 mistakes   ›
 ```
 
-Tips that consistently fail are suppressed and re-written. Without this, "Learn" is decoration; with
-it, the app can say which explanations actually work for this user.
+**Clicking the total** opens the Mistakes section:
 
-## 6. Smart Mode without a feedback loop
+```
+Mistakes                                   128 total
+[ Top ] [ Recent ] [ All ]
 
-Priors rank tones by recent use. Left alone, that becomes a self-fulfilling loop: the tone you used
-gets recommended, so you use it again.
+Articles            41   last: today
+Tense               22   last: yesterday
+Prepositions        18   last: 3 days ago
+Capitalisation      15   last: today
+Spelling            12   last: 1 week ago
+...
+```
 
-- prior weight is capped at **0.3**;
-- **ε = 0.1** exploration: one in ten recommendations ignores priors;
-- priors decay **2 % per day** toward uniform;
-- a tone is not reinforced unless the user **accepts** the rewrite, not merely views it.
+- **Top** sorts by count, descending.
+- **Recent** lists the last 100 in order, newest first.
+- **All** is the alphabetical list.
+- Each row can be tapped to show one example of the correction type (a generic example, not the
+  user's sentence), so the list teaches something.
 
-## 7. Privacy invariants
+## 4. Lifecycle
 
-1. No sentence, phrase, or token sequence is ever written to disk.
-2. Signatures are keyed and truncated; the key never leaves the OS keychain.
-3. Both stores are encrypted at rest; losing the key loses history, not function.
-4. The data directory is user-visible and deletable; deleting it returns the app to Cold.
-5. There is no sync, no upload, no account. Habit data dies with the install.
+- Counts accumulate from the first fix. No cold-start rules, no thresholds, no "your pattern" claims.
+- Counts persist until the user resets them. `Refresh` clears cache and tone priors; the mistake
+  counts are cleared only with an explicit second confirmation.
+- If the database is corrupt or missing, it is recreated empty. No crash, no loss of the writing
+  features.
 
-## 8. Metrics the audit can check
+## 5. Privacy
 
-| Metric | Definition | Target |
-|---|---|---|
-| Error rate | errors / opportunities per category | falling over 30 days |
-| Mastery | Beta posterior | ≥ 0.8 for "maintaining" |
-| Tip lift | Δmastery after a tip, next 10 opportunities | > 0 for ≥ 60 % of tips |
-| Review retention | share of due reviews completed | ≥ 50 % |
-| Recommendation acceptance | accepted / shown | 20–60 % (outside means bad ranking) |
-| False-positive feedback | user rejects a fix | < 5 % |
-| Storage | bytes on disk | ≤ 10 MB, aggregates ≤ 250 KB |
+The database contains category names, numbers and timestamps. There is no sentence, no word, no
+context hash, and no way to reconstruct what the user wrote. Deleting the data folder resets
+everything to zero.
 
-## 9. Failure modes and guards
+This is why tracking can stay simple: the moment you store context, you need keyed hashes, retention
+rules, and a privacy story. Storing a count needs none of that.
 
-| Failure | Guard |
+## 6. What was removed and why
+
+| Removed | Reason |
 |---|---|
-| Counting errors without opportunities | both counters required; schema rejects nulls |
-| Mastery inflated by avoidance | resolution needs 3 consecutive opportunities |
-| History lost to eviction | daily aggregates are never evicted inside 365 days |
-| Hash dictionary attack | keyed BLAKE3 with a device key |
-| Prior lock-in | 0.3 cap, ε-exploration, decay |
-| Tip theatre | `helped` measurement, suppression |
-| Clock skew | monotonic guard; timestamps clamped forward only |
-| Corrupt state | CRC + AEAD failure → cold state, no crash |
-| Raw text leak | the 10k-correction privacy test greps the data directory |
+| Opportunity denominators | only counts are displayed; there is no rate, so no denominator is claimed |
+| Mastery and decay | a number the user did not ask for, and one that invited wrong "improving" claims |
+| Spaced review | a scheduling system, not a mistake counter |
+| Tip lift | measuring explanations is a separate research project |
+| Streaks | engagement, not learning |
+| Bloom filter and context hashes | unnecessary once context is not stored |
 
-## 10. Cold start
-
-No priors, no mastery claims, no "your pattern" before 20 actions. The first screen says what will be
-tracked and offers an opt-out that disables Learn entirely while leaving Fix and Vibe working. A
-learning product that pretends to know you on day one is lying.
+If any of it returns later, it returns as a separate feature with its own gate, not as hidden
+complexity inside a counter.

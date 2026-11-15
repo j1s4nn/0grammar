@@ -1,4 +1,4 @@
-﻿# 0grammar — Master Plan v12.0
+﻿# 0grammar — Master Plan v13.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -19,7 +19,7 @@ kept in a dedicated document so this file does not rot:
 | What performance is promised, and how is it measured? | `docs/SLO.md` |
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
 | What are the 20 status tones and how are they gated? | `docs/TONES.md` |
-| How are habits tracked and turned into a learning path? | `docs/HABIT_AND_LEARNING.md` |
+| How are mistakes counted and shown? | `docs/HABIT_AND_LEARNING.md` |
 | Who made this, and how is the brand surfaced? | `docs/BRAND.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
@@ -167,12 +167,9 @@ Audit: `audit/<date>_P4_core.md`.
 
 - [ ] `habit_state.bin` codec per `docs/MEMORY_FORMAT.md`, CRC32, atomic writes
 - [ ] Smart Mode fusion 70/30, < 0.1 ms, unit-tested
-- [ ] `mistakes.db` schema v2 and migrations; 10 MB cap under 200k synthetic events
-- [ ] Opportunity accounting: opportunities and errors per category and day
-- [ ] Mastery posterior with 45-day decay and 3-consecutive resolution
-- [ ] Spaced review scheduler (1, 3, 7, 16, 35 days)
-- [ ] Tip lift measurement and suppression of failing tips
-- [ ] Learn opt-out: zero writes, Fix and Vibe unaffected
+- [ ] `mistakes.db`: counts and last-100 recent, no text, 1 MB safety cap
+- [ ] Card popup: this-fix count, most-often category, total, tappable
+- [ ] Mistakes screen: Top / Recent / All lists
 - [ ] TTL sweeper: 259,200 s, at launch and every 6 h, < 20 ms
 - [ ] Manual Refresh: purge cache, zero habit state, archived-ledger confirmation flow
 - [ ] Corruption recovery: bad CRC / bad schema → clean state, no crash
@@ -209,6 +206,8 @@ Audit: `audit/<date>_P6_data_quality.md`.
 - [ ] Contextual tone chips: pinned row always visible, up to 4 recommended, `More` sheet, tone guide
 - [ ] Naughty tone in `More`, adult vocabulary handled everywhere without refusal
 - [ ] About me button: brand, name, verified links
+- [ ] Mistakes strip under the diff: this-fix count, most-often category, tappable total
+- [ ] Mistakes screen: Top / Recent / All
 - [ ] LEARN slang explanation line (meaning + register)
 - [ ] Android app: `ACTION_PROCESS_TEXT` with read-only flag, Material 3 UI
 - [ ] iOS Share Extension (keyboard extension explicitly deferred)
@@ -253,6 +252,7 @@ Audit: `audit/<date>_P8_release.md`.
 | Islamic tone | 8th register: respectful, no slang, no emoji by default | `docs/TONES.md` §7.2 |
 | Brand | one About me button: brand, name, verified links; deterministic UI only | `docs/BRAND.md` §4 |
 | Platforms | Android, iOS, Windows only for v1 | §3 P7 |
+| Mistakes | counts only; card strip + Mistakes list; no rates or mastery | `docs/HABIT_AND_LEARNING.md` |
 | Slang learning | LEARN explains slang meaning and register | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
@@ -282,7 +282,7 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Gen Z is opt-in, warned, and closed-vocabulary | slang decays fast and misfires badly in the wrong register |
 | 2026-11-15 | Mobile soft cap 600 words for FIX (1,000 opt-in) | budget phones need 3–5 s at 1,000 words |
 | 2026-11-15 | Guarantees split into architectural, measured, excluded | "zero error / zero lag" is only credible when scoped |
-| 2026-11-15 | Ledger encrypted at rest by default, key in OS keychain | behavioural history is the only sensitive store |
+| 2026-11-15 | Mistake ledger stores counts only, no text; encryption dropped as unnecessary | a counter of categories needs no protection beyond the OS account |
 | 2026-11-15 | Model artifacts signed with Ed25519, public key pinned | hash alone does not stop a swapped manifest |
 | 2026-11-15 | Dual publishing to HF and Kaggle from one manifest | mirrors, audit trail, and no drift between sources |
 | 2026-11-15 | Contention test is part of the SLO gate | "fast on an idle machine" is not the product claim |
@@ -315,6 +315,11 @@ language-agnostic. No Chinese data, tokens, or morphology enter this repository.
 As-you-type inline correction, autocomplete, passive monitoring, cloud inference, chat, account
 system, sync, telemetry, iOS keyboard extension, macOS and Linux builds, multi-language, and
 religious reading material.
+
+
+
+
+
 
 
 
