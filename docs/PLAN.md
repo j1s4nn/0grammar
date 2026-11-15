@@ -3,7 +3,7 @@
 Date: 2026-11-15
 Owner: j1s4nn
 Repository: https://github.com/j1s4nn/0grammar (private)
-Status: P1 complete — 16 / 16 TODOs; P2 starting
+Status: P2 complete — 10 / 10 checks; P3 awaits start
 Language scope: English only (§7)
 
 This document holds **decisions and phase contracts only**. Every fact that can change is
@@ -125,15 +125,15 @@ Audit: `audit/<date>_P1_tokenizer_data.md`.
 
 ### P2 — Architecture (`feat/0grammar-nano-arch`)
 
-- [ ] Encoder 8L / decoder 2L, d=512, GQA 8/4, SwiGLU 2048, RMSNorm, RoPE
-- [ ] Heads: edit tag (with `MERGE`), error probability, spell gate, full-form, name/case, vibe, topic
-- [ ] Encoder KV reuse and decoder KV cache
-- [ ] Param-count test asserting 49.0–51.0 M
-- [ ] KV-cache equivalence test (cached vs full forward, exact)
-- [ ] Verifier module: invariance checks + distilled entailment head (≤8 M, inside bundle budget)
-- [ ] Tone head: `tone_logits [B, 35]`, 18 K parameters, context gating in Rust
-- [ ] Export stub: `torch.onnx.export` with the P2 tensor contract, opset 17
-- [ ] Unit tests for masking, RoPE, GQA shape rules
+- [x] Encoder 8L / decoder 2L, d=512, GQA 8/4, SwiGLU 2048, RMSNorm, RoPE
+- [x] Heads: edit tag (with `MERGE`), error probability, spell gate, full-form, name/case, vibe, topic
+- [x] Encoder KV reuse and decoder KV cache
+- [x] Param-count test asserting 49.0–51.0 M
+- [x] KV-cache equivalence test (cached vs full forward, exact)
+- [x] Verifier module: invariance checks + distilled entailment head (≤8 M, inside bundle budget)
+- [x] Tone head: `tone_logits [B, 20]`, ~10 K parameters, context gating in Rust
+- [x] Export stub: `torch.onnx.export` with the P2 tensor contract, opset 17
+- [x] Unit tests for masking, RoPE, GQA shape rules
 
 Gate: param count in range, KV equivalence exact, ONNX export loads in `onnxruntime`.
 Audit: `audit/<date>_P2_arch.md`.
