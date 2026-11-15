@@ -1,53 +1,48 @@
-# 0grammar — Status
+# Status
 
-Snapshot: 2026-11-15 (P0 complete, P1 next)
-Plan: [`docs/PLAN.md`](docs/PLAN.md) v3.1 · Tracker: [`tracker.md`](tracker.md)
+Snapshot: 2026-11-15. Authoritative progress lives in [`tracker.md`](tracker.md); this page is a
+human-readable summary and must never contradict it.
 
-## Current state
+## Now
 
-| Area | State |
+| Field | Value |
 |---|---|
-| Planning | DONE — v3.1 saved with date, includes 1,000-word cap, tense mode, color typography, Chinese-project boundary |
-| Repository | initialized locally, `main` + `dev` published, private |
-| Toolchain | Node 24.15 / npm 11.12 / Python 3.12 (WSL) / **Rust 1.100.0** / **VS Build Tools 2026** |
-| GPU access | VERIFIED — Colab CLI authenticated, 1× A100-SXM4-40GB, 89.6 GB RAM, 250.33 units |
-| Model | not trained; architecture specified only |
-| App | no code yet |
+| Active phase | none |
+| Last completed | P0 bootstrap |
+| Next phase | P1 tokenizer and data |
+| Blocking action | user must say **"start P1"** |
+| Repository | `j1s4nn/0grammar` (private), branches `main`, `dev`, `chore/bootstrap` |
 
-## Verified facts (do not re-derive)
+## What exists today
 
-- Training throughput measured: **296,019 tok/s** at 39.9 M params, 5.77 GB peak, batch 32×512, BF16.
-- Scaled estimate for 50 M: **200–230 k tok/s** → 2–4 h per 2–3 B tokens.
-- Colab allocates **one** GPU; A100 is 40 GB VRAM, not 80.
-- `colab usage` authenticates without a consent link; token is valid.
+- Documentation set: plan, requirements traceability, architecture, ONNX and tokenizer contract,
+  memory format, SLO method, UI spec, threat model, data register, environment snapshot, 3 ADRs.
+- Buildable Rust workspace: `zero_grammar_core` (frozen 32-slot control-token table, 7 tests),
+  `zero_grammar_ffi` (ABI version + vocab size symbols, 2 tests).
+- Tooling: pinned toolchain, rustfmt, clippy `-D warnings`, CI (fmt/clippy/test + gitleaks),
+  pre-commit secret and size guard, Dependabot, PR and issue templates.
+- Colab runbooks with the 8-minute keepalive and 500-step resumable checkpoints.
 
-## Active work
+## Verified facts
 
-P0 bootstrap — **complete** (`audit/2026-11-15_P0_bootstrap.md`):
+| Fact | Evidence |
+|---|---|
+| A100-SXM4-40GB, 89.6 GB RAM, 12 vCPU | `docs/ENVIRONMENT.md` §3 |
+| 296,019 tok/s at 39.9 M, 5.77 GB peak | `docs/ENVIRONMENT.md` §3.2 (single run, caveated) |
+| 9 unit tests pass | `cargo test --workspace` |
+| fmt and clippy clean | CI job `rust` |
 
-- [x] plan v3.1 saved, dated
-- [x] tracker.md, status.md
-- [x] `.gitignore` (secrets, models, caches, checkpoints)
-- [x] repo initialized, `main` + `dev` + `chore/bootstrap` pushed
-- [x] Rust 1.100.0 + VS Build Tools 2026 (scratch crate links)
-- [x] HF token verified (`j1s4nn`, user account)
-- [x] Colab A100 bootstrap verified end to end (1× A100 40 GB, 89.6 GB RAM)
-- [x] pre-commit secret scan + gitleaks CI job
-- [x] audit written and merged into `dev`
+## Known risks
 
-P1 `feat/custom-tokenizer-and-data` — not started.
+| Risk | Mitigation | Phase |
+|---|---|---|
+| Desktop total RAM may exceed 120 MB with WebView2 | core ≤ 90 MB committed; total measured; lean mode; native shell fallback | P6 |
+| Most GEC corpora are non-commercial | shipping mix is synthetic; licence register in `docs/DATA.md` | P1 |
+| Meaning verifier costs parameters | distilled 8 M entailment head inside the bundle | P2 |
+| Colab sessions die | 8-minute keepalive, 500-step HF checkpoints | P3 |
+| iOS has no global selection hook | Share Extension only, stated in onboarding | P6 |
+| Wayland cannot capture selections | documented degradation | P6 |
 
-## Blockers
+## Not started
 
-None.
-
-## Next action
-
-P1: build the 16,384-token byte-level BPE with control tokens and 120 emoji tokens, plus the
-spelling lexicon, gazetteer, full-form table and dataset builders.
-
-## Honest caveats
-
-- Desktop total RAM <120 MB is at risk from WebView2; core ≤90 MB is the committed number.
-- iOS cannot be built on this machine; GitHub Actions macOS runner is the plan.
-- Wayland selection capture is degraded by design.
+Model, tokenizer, datasets, inference core, memory subsystem, UI, packaging.

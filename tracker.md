@@ -1,34 +1,52 @@
-# 0grammar — Phase Tracker
+# Phase tracker
 
-Last updated: 2026-11-15
-Plan: [`docs/PLAN.md`](docs/PLAN.md) v3.1
+Single source of truth for progress. `status.md` is a summary and must not contradict this file.
+Plan: [`docs/PLAN.md`](docs/PLAN.md) v4.0.
 
-Legend: `TODO` · `WIP` · `BLOCKED` · `DONE`
+Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 
-| Phase | Branch | Scope | Gate | Status | Started | Finished | Audit |
+| Phase | Branch | TODOs | Gate | Status | Started | Finished | Audit |
 |---|---|---|---|---|---|---|---|
-| P0 | `chore/bootstrap` | repo skeleton, ignores, secret scan, toolchain, SSH, Colab/HF connectivity | clean clone builds; audit written | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
-| P1 | `feat/custom-tokenizer-and-data` | 16,384 BPE + control + emoji tokens, lexicon/gazetteer/full-form tables, datasets | tokenizer round-trip 100 %, data cards | TODO | — | — | — |
-| P2 | `feat/0grammar-nano-arch` | PyTorch model: 8L enc + 2L dec, heads, KV cache | 49–51 M params, KV equivalence | TODO | — | — | — |
-| P3 | `feat/a100-training-pipeline` | pre-train, SFT, QAT, INT8 ONNX, HF release | precision gate, ONNX parity <1e-3 | TODO | — | — | — |
-| P4 | `feat/rust-onnx-core` | `zero_grammar_core`, FFI, benches, EP selection | FIX p95 ≤25 ms, core RSS ≤90 MB | TODO | — | — | — |
-| P5 | `feat/smart-memory-and-cache` | habit codec, mistake ledger, fusion, TTL, purge | 10 MB cap under 200k events | TODO | — | — | — |
-| P6 | `feat/cross-platform-ui` | desktop shell, diff, vibes, tense, Learn, Insights, mobile | acceptance criteria, 60 fps, a11y | TODO | — | — | — |
-| P7 | `release/v1.0.0` | packaging, signing, README, tag | e2e green, 72 h soak | TODO | — | — | — |
+| P0 | `chore/bootstrap` | 11 / 11 | fmt + clippy + tests green, CI green, no secrets | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
+| P1 | `feat/custom-tokenizer-and-data` | 0 / 12 | tokenizer round-trip 100 %, ablation recorded, licences verified | TODO | — | — | — |
+| P2 | `feat/0grammar-nano-arch` | 0 / 8 | 49–51 M params, KV equivalence exact, ONNX loads | TODO | — | — | — |
+| P3 | `feat/a100-training-pipeline` | 0 / 9 | precision gate with CI bounds, parity < 1e-3, artifacts published | TODO | — | — | — |
+| P4 | `feat/rust-onnx-core` | 0 / 7 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
+| P5 | `feat/smart-memory-and-cache` | 0 / 7 | 10 MB cap holds, purge verified, zero raw text on disk | TODO | — | — | — |
+| P6 | `feat/cross-platform-ui` | 0 / 12 | all UI acceptance criteria, 60 fps, a11y audit | TODO | — | — | — |
+| P7 | `release/v1.0.0` | 0 / 6 | e2e green on five platforms, 72 h soak | TODO | — | — | — |
 
-## Feature backlog (post-v1)
+## Current
 
-| Item | Note |
+- Active phase: **none**
+- Blocking action: **user must say "start P1"**
+
+## Phase protocol (enforced)
+
+1. Work only inside the active phase.
+2. All TODOs checked; all gate metrics recorded with artifacts.
+3. Audit written; branch merged into `dev` with `--no-ff`.
+4. Tracker updated.
+5. **Stop and wait for the user to start the next phase.**
+
+## Decision log (short form; full records in `docs/adr/` and `docs/PLAN.md` §6)
+
+| Date | Decision |
 |---|---|
-| `0grammar-zh` | separate repo + model; English core stays language-pack ready (§0.1 of plan) |
-| As-you-type inline mode | explicitly out of scope for v1 |
-| Cloud sync of mistake history | requires an explicit privacy decision; not planned |
+| 2026-11-15 | FIX uses parallel edit tagging, not seq2seq (`adr/0001`) |
+| 2026-11-15 | Two memory stores: 108-byte hot file + SQLite ledger (`adr/0002`) |
+| 2026-11-15 | iOS ships Share Extension only; keyboard deferred (`adr/0003`) |
+| 2026-11-15 | 32 control-token slots; 20 in use |
+| 2026-11-15 | VIBE full rewrite ≤ 120 words; 121–200 span-edit only |
+| 2026-11-15 | FIX SLO 25 ms @ 64 tokens, derived from FLOPs, not from a marketing claim |
+| 2026-11-15 | 8-minute Colab keepalive plus 500-step resumable checkpoints |
 
-## Decision log
+## Deferred backlog
 
-| Date | Decision | Rationale |
-|---|---|---|
-| 2026-11-15 | A100-SXM4-40GB, 1 GPU per runtime is sufficient | 50 M model peaks at 5.8 GB; 250.33 compute units available |
-| 2026-11-15 | FIX cap 1,000 words, sentence-aligned windows, streaming | bounded memory, first window <40 ms |
-| 2026-11-15 | Tense mode uses morphology table, not model-generated verb spelling | removes irregular-verb hallucination class |
-| 2026-11-15 | Ledger is SQLite, habit file stays <512 B | robustness vs. code volume; hot path needs only the small file |
+| Item | Reason |
+|---|---|
+| `0grammar-zh` | separate repository and model |
+| iOS keyboard extension | ~60 MB extension limit vs 90 MB core |
+| As-you-type inline mode | contradicts the selection-only contract |
+| Cloud sync of history | privacy decision not taken |
+| Wayland parity | protocol limitation |

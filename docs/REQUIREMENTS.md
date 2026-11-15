@@ -1,0 +1,61 @@
+# Requirements — traceability matrix
+
+Every requirement that has ever been stated for 0grammar, mapped to a specification section,
+an implementation artifact, and a test or gate. **A requirement without a test is a defect.**
+
+Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly out of scope).
+
+| ID | Requirement | Source | Spec | Artifact | Test / gate | Status |
+|---|---|---|---|---|---|---|
+| R-001 | Fix spelling with high precision | Pillar 1 | `ARCH.md` §3.1 | `engine/fix` spell head + SymSpell solver | 5k typo benchmark, precision ≥ 0.98 | SPEC |
+| R-002 | Fix grammar: agreement, articles, prepositions, tense, punctuation | Pillar 1 | `ARCH.md` §3 | `engine/fix` edit tagger | CoNLL-2014 M2 + BEA-dev reported | SPEC |
+| R-003 | Preserve original wording; zero paraphrasing in FIX | Pillar 1 | `ARCH.md` §3.4 | closed candidate sets + abstain | 100 % token-origin check on 5k outputs | SPEC |
+| R-004 | FIX must be fast enough to feel instant | Pillar 1 | `SLO.md` §4 | 1 encoder pass, no autoregression | p50 ≤ 25 ms @ 64 tok, reference laptop | SPEC |
+| R-005 | Expand abbreviations / full forms, register-aware | User, 2026-11-15 | `ARCH.md` §3.2 | full-form table (300) + tri-state toggle | precision ≥ 0.97; zero expansions in protected spans | SPEC |
+| R-006 | Detect and protect names, brands, places | User, 2026-11-15 | `ARCH.md` §3.3 | gazetteer + heuristics + personal Bloom | 0 protected-span mutations on 500 texts | SPEC |
+| R-007 | Protect URLs, emails, handles, code, numbers | Pillar 1 | `ARCH.md` §3 | span masker | byte-identity test | SPEC |
+| R-008 | 1,000-word limit per fix, sentence-aligned windows | User, 2026-11-15 | `ARCH.md` §3.6 | window packer | 1,000-word test: no mid-sentence cut | SPEC |
+| R-009 | Six vibes: Professional, Elegant, Emotional, Funny, Energetic, Casual | Pillar 2 | `ARCH.md` §4 | `<VIBE:*>` control tokens | per-vibe eval, 200 samples each | SPEC |
+| R-010 | Vibe preserves core meaning and context | Pillar 2 | `ARCH.md` §4 | span edits + invariance + entailment head | NLI ≥ 0.97 both directions; invariance 100 % | SPEC |
+| R-011 | Brief on-device deliberation, disclosed in the app | User, 2026-11-15 | `ARCH.md` §4.2 | `<THINK:i>` latent steps, ≤4, ≤12 ms | thinking chip shown; hard cap asserted in test | SPEC |
+| R-012 | Never an always-generating machine | User, 2026-11-15 | `PLAN.md` §1 | selection-only trigger | idle CPU ≤ 0.1 %, zero inference when nothing selected | SPEC |
+| R-013 | 120 emoji as single tokens | Pillar 3 | `ONNX_CONTRACT.md` §1.3 | canonicalisation table + ids 32..151 | round-trip 100 % incl. VS16/ZWJ/skin tone | SPEC |
+| R-014 | 1–2 contextual emoji in vibe output | Pillar 3 | `ARCH.md` §4.3 | emoji slot head | precision ≥ 0.90 | SPEC |
+| R-015 | Emoji on/off toggle | Pillar 3 | `UI_SPEC.md` §3 | card toggle | toggle removes all emoji, test | SPEC |
+| R-016 | ~45–55 M parameters, INT8 ONNX 45–55 MB | Pillar 4 | `ARCH.md` §2 | 50.0 M model | param test 49–51 M; artifact size check | SPEC |
+| R-017 | < 120 MB RAM | Pillar 4 | `SLO.md` §5 | arena caps, mmap | core ≤ 90 MB; total measured and published | SPEC |
+| R-018 | GPU when available, CPU fallback | Pillar 4 | `ARCH.md` §6 | EP probe | forced-CPU and forced-GPU test matrix | SPEC |
+| R-019 | Same core on Windows/macOS/Linux/Android/iOS | Pillar 4 | `ARCH.md` §6 | `zero_grammar_core` + FFI | build matrix in CI | SPEC |
+| R-020 | Tauri v2 + TypeScript + Tailwind | Pillar 6 | `UI_SPEC.md` §1 | `apps/desktop` | build artifact per OS | SPEC |
+| R-021 | Glass card, 60 fps micro-animations | Pillar 6 | `UI_SPEC.md` §4 | design tokens + motion table | frame trace; lean mode fallback | SPEC |
+| R-022 | Red/green diff highlight | Pillar 6 | `UI_SPEC.md` §3.2 | diff renderer | snapshot tests | SPEC |
+| R-023 | Learn Mode: ≤15-word tip, on demand only | Pillar 5 | `ARCH.md` §5 | `<LEARN>` path | word-count ≥ 99.5 %; zero calls without a click | SPEC |
+| R-024 | Learn tips are understandable and colour-coded | User, 2026-11-15 | `UI_SPEC.md` §3.4 | taxonomy colours | tip references correct category colour | SPEC |
+| R-025 | Track repeated mistake types with counts | User, 2026-11-15 | `MEMORY_FORMAT.md` §3 | `mistakes.db` | count/streak correctness tests | SPEC |
+| R-026 | Mistake history visible for up to one year | User, 2026-11-15 | `MEMORY_FORMAT.md` §4 | ledger retention | 365-day fixture survives sweep | SPEC |
+| R-027 | Habit storage ≤ 10 MB, evict stale first | User, 2026-11-15 | `MEMORY_FORMAT.md` §5 | eviction policy | 200k event cap test | SPEC |
+| R-028 | Evict entries idle > 30 days that are resolved | User, 2026-11-15 | `MEMORY_FORMAT.md` §5.2 | eviction rule 1 | deterministic eviction test | SPEC |
+| R-029 | `habit_state.bin` < 512 B binary, CRC32, no raw text | Pillar 8 | `MEMORY_FORMAT.md` §2 | codec | size test; raw-text assertion | SPEC |
+| R-030 | Smart Mode: 70 % encoder context + 30 % priors, < 0.1 ms | Pillar 8 | `ARCH.md` §7 | fusion function | microbenchmark < 0.1 ms | SPEC |
+| R-031 | 3-day (259,200 s) TTL, sweep at launch and every 6 h | Pillar 8 | `MEMORY_FORMAT.md` §6 | hygiene task | clock-fixture tests | SPEC |
+| R-032 | Manual Refresh purges cache and zeroes habit state | Pillar 8 | `UI_SPEC.md` §3.5 | refresh command | filesystem assertion after click | SPEC |
+| R-033 | Strict selection trigger; never on click/typing/scroll | Pillar 7 | `UI_SPEC.md` §2 | trigger state machine | 12 negative-path UI tests | SPEC |
+| R-034 | Insert when editable, Copy when read-only | Pillar 7 | `ARCH.md` §8 | UIA / AX / PROCESS_TEXT flags | per-platform matrix, 10 apps each | SPEC |
+| R-035 | Restore clipboard after insert | Pillar 7 | `THREAT_MODEL.md` §5.2 | snapshot/restore | clipboard race test | SPEC |
+| R-036 | Tense mode: present / past / future after a fix | User, 2026-11-15 | `ARCH.md` §5 | `<TENSE:*>` + morphology table | verb accuracy ≥ 97 %; non-verb identity ≥ 99.5 % | SPEC |
+| R-037 | Tense never rewrites time adverbials | User, 2026-11-15 | `ARCH.md` §5.3 | conflict detector | conflict-warning precision ≥ 95 % | SPEC |
+| R-038 | Colour used to aid comprehension on the text itself | User, 2026-11-15 | `UI_SPEC.md` §5 | colour roles + non-colour redundancy | grayscale + CVD snapshot tests | SPEC |
+| R-039 | English only; Chinese is a separate project | User, 2026-11-15 | `PLAN.md` §7 | language-pack boundaries | no non-English assets in repo | DONE |
+| R-040 | Training runs on Colab A100, keepalive every 8 min | User, 2026-11-15 | `ENVIRONMENT.md` §3 | keepalive watchdog | 30-min run survives with ≤ 1 disconnect | SPEC |
+| R-041 | Phase-by-phase delivery with audit, then wait for approval | User, 2026-11-15 | `PLAN.md` §2 | audit files + tracker | protocol followed for every phase | DONE |
+| R-042 | No secrets in the repository | User, 2026-11-15 | `THREAT_MODEL.md` §4 | ignore rules + scanners | pre-commit + CI scan green | DONE |
+
+## Deferred (explicitly out of scope for v1)
+
+| Requirement | Why |
+|---|---|
+| iOS keyboard extension | ~60 MB extension memory limit vs 90 MB core (`adr/0003`) |
+| As-you-type inline correction | contradicts the selection-only contract; product decision |
+| Cloud sync of history | privacy decision not taken; not planned |
+| Wayland parity | protocol does not expose global selection reliably |
+| Additional languages | separate repository per `PLAN.md` §7 |

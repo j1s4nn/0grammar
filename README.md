@@ -1,43 +1,76 @@
 # 0grammar
 
-Offline, selection-triggered English grammar, spelling, tone and emoji assistant.
-~50 M parameters, INT8 ONNX, Rust core, Tauri v2 shell, desktop and mobile.
+Offline, selection-driven English writing assistant: spelling, grammar, tone, tense, emoji and
+a personal mistake history. ~50 M parameters, INT8 ONNX, one Rust core, Tauri v2 shell, desktop
+and mobile.
 
-**Status: pre-release, under active construction (P0).** Nothing here is usable yet.
+**Status: pre-release.** P0 (bootstrap) is complete; P1 (tokenizer and data) has not started.
+Nothing here is installable yet.
 
-## What it does
+## How it works
 
-Select text in any app, click the floating trigger, then:
+Select text in any app. A trigger appears — never on a click, never while typing. Choose an
+action:
 
-- **Fix** — spelling, grammar, punctuation, capitalization, abbreviation expansion, name-safe
-- **Vibe** — Professional, Elegant, Emotional, Funny, Energetic, Casual, with 1–2 contextual emoji
-- **Tense** — re-render the corrected text in present, past, or future
-- **Learn** — one short, color-coded grammar tip, plus a year of personal mistake history
+| Action | Result |
+|---|---|
+| **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
+| **Vibe** | Professional, Elegant, Emotional, Funny, Energetic, Casual; meaning preserved |
+| **Tense** | re-render the fix in present, past or future |
+| **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
 
-Everything runs on-device. No network, no telemetry, no background inference.
+Everything runs locally. No network, no telemetry, no background inference, no keystroke capture.
+
+## Design constraints
+
+- **FIX is edit tagging, not generation.** Output tokens come from the input or from closed
+  candidate sets (lexicon, gazetteer, morphology, function words), so it cannot paraphrase.
+  When unsure, it abstains rather than guessing.
+- **Vibe is verified.** Entity/number/negation invariance, a small entailment head, and a
+  deterministic fallback ladder. Deliberation is at most four silent steps, disclosed in the app.
+- **Memory is two stores.** A 108-byte hot state file and a 10 MB mistake ledger that stores
+  categories, counts and 8-byte hashes — never sentences.
+- **Performance is measured, not asserted.** Every SLO names a device and a method.
+
+## Build
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+No GPU, no network and no model artifacts are required for the current tree.
 
 ## Documentation
 
-| File | Purpose |
+| Document | Contents |
 |---|---|
-| [`docs/PLAN.md`](docs/PLAN.md) | Master plan v3.1 (2026-11-15) |
-| [`tracker.md`](tracker.md) | Phase tracker and gates |
-| [`status.md`](status.md) | Current state snapshot |
-| `audit/` | Per-phase audit reports |
+| [`docs/PLAN.md`](docs/PLAN.md) | decisions, phase contracts, per-phase TODO lists |
+| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | traceability matrix, requirement → test |
+| [`docs/ARCH.md`](docs/ARCH.md) | components, pipelines, budgets, failure behaviour |
+| [`docs/ONNX_CONTRACT.md`](docs/ONNX_CONTRACT.md) | frozen tensor and tokenizer contract |
+| [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction, purge |
+| [`docs/SLO.md`](docs/SLO.md) | hardware matrix, measurement method, targets, statistical gates |
+| [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion, accessibility |
+| [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | assets, adversaries, mitigations, residual risk |
+| [`docs/DATA.md`](docs/DATA.md) | corpora, licences, generation, splits, contamination |
+| [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) | dated verification snapshot |
+| [`docs/adr/`](docs/adr) | architecture decision records |
+| [`tracker.md`](tracker.md) | phase status (single source of truth) |
+| [`audit/`](audit) | per-phase audit reports |
 
 ## Language scope
 
-English only. A separate Chinese project (`0grammar-zh`) is planned as a separate repository and model; this core is deliberately language-pack ready.
+English only. A separate Chinese project (`0grammar-zh`) is planned as its own repository and
+model; the core is deliberately language-pack ready.
 
-## Repository layout
+## Privacy in one paragraph
 
-```
-crates/zero_grammar_core/   shared engine (tokenizer, inference, memory, hygiene)
-crates/zero_grammar_ffi/    C ABI for mobile
-apps/desktop/               Tauri v2 desktop shell
-apps/mobile/                Tauri v2 Android/iOS targets
-training/                   tokenizer, data, model, training, export, eval
-notebooks/                  Colab bootstrap and runbooks
-docs/                       plans and contracts
-audit/                      phase audits and metrics
-```
+No network permission, no analytics, no crash reporting that leaves the device. Only the text you
+select is read, only when you select it. Mistake history stores categories and counts, never your
+sentences. Deleting the data directory returns the app to a clean state.
+
+## Licence
+
+Proprietary; see [`LICENSE`](LICENSE).
