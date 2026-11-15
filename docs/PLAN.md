@@ -71,17 +71,17 @@ Changing scope requires a `docs/REQUIREMENTS.md` update first.
 
 ### P0 — Bootstrap (`chore/bootstrap`)
 
-- [ ] Repository skeleton, `.gitignore`, `.gitattributes`, `.editorconfig`
-- [ ] Buildable Rust workspace with a real unit test (control-token table, 32 slots, unique ids)
-- [ ] `rust-toolchain.toml` pinned; rustfmt/clippy configured and passing
-- [ ] `pyproject.toml` + lockfile, `package.json`, formatter configs
-- [ ] CI that actually runs: fmt, clippy `-D warnings`, tests, secret scan
-- [ ] PR template, issue templates, CODEOWNERS, Dependabot
-- [ ] Pre-commit secret scanner installed
-- [ ] `LICENSE` (proprietary) and third-party notice placeholder
-- [ ] Documentation set complete and internally consistent
-- [ ] `docs/ENVIRONMENT.md` snapshot with Colab/A100 verification
-- [ ] P0 audit with CI run id as evidence
+- [x] Repository skeleton, `.gitignore`, `.gitattributes`, `.editorconfig`
+- [x] Buildable Rust workspace with a real unit test (control-token table, 32 slots, unique ids)
+- [x] `rust-toolchain.toml` pinned; rustfmt/clippy configured and passing
+- [x] `pyproject.toml` + lockfile, `package.json`, formatter configs
+- [x] CI that actually runs: fmt, clippy `-D warnings`, tests, secret scan
+- [x] PR template, issue templates, CODEOWNERS, Dependabot
+- [x] Pre-commit secret scanner installed
+- [x] `LICENSE` (proprietary) and third-party notice placeholder
+- [x] Documentation set complete and internally consistent
+- [x] `docs/ENVIRONMENT.md` snapshot with Colab/A100 verification
+- [x] P0 audit with CI run id as evidence
 
 Gate: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` green on a clean clone;
 CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
