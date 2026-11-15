@@ -50,6 +50,7 @@
 | T16 | Temporary clipboard entry retained by clipboard-history tools | Windows exclude-from-history flag, 2 s wipe, direct UIA/AX preferred | Low |
 | T17 | Ledger read by another local process | AES-256-GCM with an OS-keychain key; no plaintext on disk | Low: a process with keychain access could still decrypt |
 | T18 | A playful status tone lands in a serious message | hard context gates, sensitive-safe set, no auto-suggestion for Fighting/Broken, tone guide | Medium: context detection can miss sarcasm or a sensitive thread |
+| T19 | Adult mode used on text involving minors, or to produce explicit content | 18+ gate, `Naughty` never auto-recommended, hard refusal on minor/non-consent/coercion signals, no graphic output by design | Low-medium: detection is imperfect, so refusal is the default and the tone is opt-in |
 
 ## 5. Permission design (optics matter)
 

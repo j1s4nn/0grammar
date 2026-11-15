@@ -44,7 +44,7 @@ selection in an elevated window.
 | Diff body | word-level diff, colour roles in §5, original and corrected in the same reading position |
 | Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
 | Vibe pills | 7 register pills; selected pill persists for the session |
-| Tone chips | at most 4 context-selected status tones, plus `More` for the full grouped sheet |
+| Tone chips | a pinned row that never disappears, plus up to 4 context recommendations, plus `More` |
 | Phrase button | opens the phrase panel for the corrected text |
 | Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
 | Toggles | emoji on/off, full form `Off/Smart/Always`, Smart Mode |
@@ -90,6 +90,9 @@ shortcuts (with conflict detection), reduced motion, lean mode, data folder, pri
 1. What it does, with the selection-only rule stated plainly.
 2. Deliberation and privacy disclosure (exact text in §4).
 3. Permissions: Accessibility/UIA where required, with a deep link and a plain-language reason.
+
+Adult mode is a separate opt-in, never part of first-run: Settings → `Adult mode (18+)` with an age
+confirmation. Until it is on, `Naughty` is absent from every surface, including `More`.
 
 ### 3.8 Phrase panel
 
@@ -142,31 +145,32 @@ The guide is content, shipped offline, versioned with the bank.
 
 ### 3.10 Tone sheet
 
-The card shows at most four tone chips. `More` opens a sheet with the full catalog in five groups:
+The card always shows a **pinned row**: Professional, Gen Z, Energetic, Casual, Funny, plus one
+personal slot. Below it, up to four **recommended** tones for this message. `More` opens everything.
 
 ```
 Tone                         [?]
-[ Feelings ] [ Work & Study ] [ Activities ] [ Breaks ] [ More ]
-
-  Happy        Studying      Coffee        Chillin' at Home
-  We Got This  Busy          Workout       Music
-  Thinking     Do Not Disturb
+[ Professional ] [ Gen Z ] [ Energetic ] [ Casual ] [ Funny ] [ ★ ]
+  for this message:  Busy   Studying   Coffee   Chillin' at Home     More
 
   Selected: Busy      [ Apply ]
 ```
 
 Rules:
 
-- Chips are **context-selected**. A tone that does not fit the detected context is absent, not
-  greyed out.
-- In sensitive contexts (condolence, apology, legal, medical, complaint) only the sensitive-safe
-  set is present, and the sheet says why: "Playful tones are hidden for this kind of message."
-- `Fighting` and `Broken` are never auto-suggested; they exist only in the sheet.
+- **Pinned chips never disappear.** In a context where one is unsafe it is rendered disabled with a
+  one-line reason ("not for a condolence message"). Removing a familiar control is worse than
+  explaining why it is off.
+- Recommended chips are context-selected; a tone that does not fit is absent, not greyed out.
+- In sensitive contexts only the sensitive-safe set is recommended, and the sheet says why.
+- `Fighting` and `Broken` are never recommended; they exist only in the sheet.
 - Each chip has a one-line voice description on hover and focus.
 - Choosing a tone while a conflicting register vibe is active asks once which one wins and
   remembers the answer for the session.
+- `More` groups the catalog: Feelings, Work & Study, Activities, Breaks, More, and **Adult** — the
+  last one only when adult mode is enabled.
 - The sheet links to the Tone guide (what a tone changes, what it never changes, which tones are
-  safe at work).
+  safe at work, and — behind the adult gate — what `Naughty` will and will not do).
 
 ## 4. Copy strings (canonical)
 
@@ -190,6 +194,10 @@ Rules:
 | `tone.none` | No tone fits this message. |
 | `tone.hidden` | Playful tones are hidden for this kind of message. |
 | `tone.conflict` | You chose Casual earlier. Use this tone instead? |
+| `tone.disabled` | Not for this kind of message. |
+| `adult.confirm` | Adult mode produces flirtatious, suggestive rewrites. It is not explicit and never available for text involving minors. Confirm you are 18 or older. |
+| `adult.blocked` | This text can't be rewritten in an adult tone. |
+| `adult.off` | Adult mode is off. |
 | `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
 
 Tone: plain, short, no exclamation marks, no marketing.
@@ -257,3 +265,6 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 10. Every slang or phrase explanation in LEARN is labelled and under 15 words.
 11. The card never renders more than four tone chips; the full catalog is reachable only through
     `More`; no playful tone appears in a sensitive context.
+12. The pinned row is present in every state, including error and abstain; unsafe pinned chips are
+    disabled with a reason, never removed.
+13. With adult mode off, `Naughty` appears nowhere in the UI, in search, or in the guide.

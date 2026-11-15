@@ -139,19 +139,32 @@ logged; the UI shows which rung produced the result.
 - **First use.** A one-time dialog states that Gen Z slang reads as very informal and can land
   badly in the wrong context. No nagging afterwards.
 
-**4.6 Status tones.** Thirty-five voices, grouped as Feelings, Work & Study, Activities, Breaks and
-More (full catalog and style profiles in `docs/TONES.md`).
+**4.6 Status tones.** Thirty-six voices, grouped as Feelings, Work & Study, Activities, Breaks, More
+and Adult (full catalog and style profiles in `docs/TONES.md`).
 
-- **Contextual, not a menu.** The card shows at most four tone chips, ranked by
+- **Pinned row, never removed.** Professional, Gen Z, Energetic, Casual and Funny are always present,
+  plus one user-pinned slot. In an unsafe context a pinned chip is **disabled with a reason**, not
+  hidden.
+- **Recommended row.** Up to four tones ranked by
   `0.6 · context_match + 0.3 · smart_priors + 0.1 · recency`, after hard filters that drop any tone
-  whose allowed contexts do not match. Below 0.55 context confidence, no tone chips appear at all.
+  whose allowed contexts do not match. Below 0.55 context confidence, no recommendations appear.
 - **Hard safety gates.** Sensitive contexts allow only the `sensitive_safe` set; playful and
   mock-heroic tones are dropped before ranking, not down-weighted.
 - **Structured style.** Each tone is a profile (brevity, warmth, formality, energy, emoji policy,
-  caps, slang allowance) rather than a free-form instruction, which keeps 140k training pairs
+  caps, slang allowance) rather than a free-form instruction, which keeps the training pairs
   consistent and makes failures debuggable.
-- **Cost.** `tone_logits` is 35 × 512 = 18 K parameters; ranking is 35 dot products (< 0.2 ms);
+- **Cost.** `tone_logits` is 36 × 512 = 18 K parameters; ranking is 36 dot products (< 0.2 ms);
   generation uses the same decoder and the same verifier as Vibe.
+
+**4.7 Adult mode.** Off by default, enabled only after an 18+ confirmation.
+
+- `Naughty` (id 66) is playful and flirtatious, deliberately **not explicit**. A request that would
+  require graphic content falls back to the nearest safe tone and says so.
+- Hard blocks with no partial output: minor references, non-consent, coercion, incest. Ambiguity
+  resolves to refusal.
+- Never auto-recommended, even with Smart Mode priors; reachable only through `More → Adult`.
+- Outside adult mode, FIX still corrects adult text normally and **preserves profanity** rather than
+  censoring it. Moralising is a correctness bug.
 
 ## 5. TENSE
 

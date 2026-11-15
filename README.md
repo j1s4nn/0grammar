@@ -33,7 +33,7 @@ Select text in any app, click the trigger, choose an action:
 | Action | Result |
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
-| **Vibe** | 7 registers plus 35 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) surfaced by context; meaning preserved |
+| **Vibe** | 7 registers plus 36 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
 | **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
@@ -81,8 +81,10 @@ selection -> trigger -> encoder (8L, 512d, INT8) -> edit tags + closed candidate
 - **Vibe is verified:** entity, number and negation invariance, a small entailment head, and a
   deterministic fallback ladder.
 - **Phrase and slang are retrieval:** 800 curated phrases, 400 curated slang terms, nothing invented.
-- **Tones are contextual:** at most four chips appear, chosen from the detected context; playful tones
-  are hidden in condolence, legal, medical and complaint messages.
+- **Tones are contextual:** a pinned row never disappears, up to four recommendations change with the
+  message, and playful tones are disabled in condolence, legal, medical and complaint messages.
+- **Adult text is handled, not moralised:** profanity is preserved, and an optional 18+ tone is
+  suggestive only, hard-blocked on any reference to minors.
 - **Memory is two stores:** a 108-byte hot file, and a 10 MB encrypted ledger of categories, counts
   and 8-byte hashes — never sentences.
 
