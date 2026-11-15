@@ -1,7 +1,7 @@
 {
   "schema": "zero_grammar.progress/1",
-  "updated": "2026-11-15T16:32:00+08:00",
-  "active_phase": "P1",
+  "updated": "2026-11-15T17:16:00+08:00",
+  "active_phase": "P2",
   "phases": {
     "P1": {
       "title": "Tokenizer and data",
@@ -28,18 +28,20 @@
     },
     "P2": {
       "title": "Architecture",
-      "started": null,
+      "started": "2026-11-15T17:03:00+08:00",
       "tasks": {
-        "encoder_decoder": 0,
-        "heads": 0,
-        "kv_cache": 0,
-        "param_count": 0,
-        "kv_equivalence": 0,
-        "verifier": 0,
-        "tone_head": 0,
-        "onnx_stub": 0,
-        "unit_tests": 0
-      }
+        "encoder_decoder": 1,
+        "heads": 1,
+        "kv_cache": 1,
+        "param_count": 1,
+        "kv_equivalence": 1,
+        "verifier": 1,
+        "tone_head": 1,
+        "onnx_stub": 1,
+        "unit_tests": 1,
+        "audit_commit": 1
+      },
+      "completed": "2026-11-15T17:16:00+08:00"
     }
   },
   "jobs": {

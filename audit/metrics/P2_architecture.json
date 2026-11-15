@@ -1,0 +1,46 @@
+{
+  "schema": "zero_grammar.p2_architecture/1",
+  "config": {
+    "vocab_size": 16384,
+    "d_model": 512,
+    "encoder_layers": 8,
+    "decoder_layers": 2,
+    "query_heads": 8,
+    "kv_heads": 4,
+    "head_dim": 64,
+    "ffn_hidden": 2048,
+    "max_positions": 2048,
+    "tasks": 4,
+    "edit_classes": 8,
+    "vibe_classes": 6,
+    "topic_classes": 12,
+    "tone_classes": 20,
+    "dropout": 0.0
+  },
+  "parameters": 49589819,
+  "encoder_parameters": 31465472,
+  "decoder_parameters": 9440256,
+  "embedding_parameters": 8388608,
+  "tone_head_parameters": 10260,
+  "verifier_parameters": 5906434,
+  "kv_max_abs_diff": 0.0001220703125,
+  "onnx": {
+    "files": {
+      "encoder": "audit\\onnx_p2\\encoder.onnx",
+      "decoder_prefill": "audit\\onnx_p2\\decoder_prefill.onnx",
+      "decoder_step": "audit\\onnx_p2\\decoder_step.onnx"
+    },
+    "bytes": {
+      "encoder": 161899136,
+      "decoder_prefill": 2103592,
+      "decoder_step": 103906000
+    },
+    "loads": {
+      "encoder": true,
+      "decoder_prefill": true,
+      "decoder_step": true
+    },
+    "opset": 17
+  },
+  "tests": "9 model tests + full suite"
+}
