@@ -35,7 +35,7 @@ No model, tokenizer, dataset, inference code or UI.
 | Item | Detail |
 |---|---|
 | Workspace | `Cargo.toml`, resolver 2, `rust-version = 1.90`, `unsafe_code = forbid` |
-| `zero_grammar_core` | frozen 128-slot control-token table (36 status tones included), lookup, range predicates, `validate()` |
+| `zero_grammar_core` | frozen 128-slot control-token table (36 status tones, 8 register vibes), lookup, range predicates, `validate()` |
 | `zero_grammar_ffi` | `zg_abi_version`, `zg_vocab_size`, staticlib/cdylib/rlib |
 | Toolchain | `rust-toolchain.toml` pinned to 1.100.0 |
 | Formatting | `rustfmt.toml`, `.editorconfig`, `.prettierrc` |
@@ -47,12 +47,13 @@ Verification, run locally and in CI:
 ```
 cargo fmt --all -- --check                     clean
 cargo clippy --workspace --all-targets -D warnings   clean
-cargo test --workspace                         11 tests passed (9 core, 2 ffi)
+cargo test --workspace                         12 tests passed (10 core, 2 ffi)
 ```
 
 The core tests are not decorative: they assert 128 slots, contiguous ids, unique names, the
-presence of all 26 core task tokens and all 36 tone tokens, that the 61 surplus slots are explicitly
-reserved, and that the emoji and merge ranges partition the 16,384 vocabulary exactly.
+presence of all 26 core task tokens, all 36 tone tokens and all 8 register vibes, that the 60 surplus
+slots are explicitly reserved, and that the emoji and merge ranges partition the 16,384 vocabulary
+exactly.
 
 > Amended 2026-11-15, before P1: the control block was widened from 32 to 64 and then to 128 slots
 > (66 used) so the phrase, Gen Z and 35 status-tone tokens would not exhaust the reserve. The

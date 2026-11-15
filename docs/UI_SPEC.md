@@ -172,8 +172,41 @@ Rules:
 - The sheet links to the Tone guide (what a tone changes, what it never changes, which tones are
   safe at work, and — behind the adult gate — what `Naughty` will and will not do).
 
-## 4. Copy strings (canonical)
+### 3.11 Muslim library
 
+A full-window section, not a floating card. Tabs: **Quran · Basics · Living · History ·
+Contributions · Glossary**.
+
+```
+Muslim                                    [ Search ]  [ Bookmarks ]
+[ Quran ] [ Basics ] [ Living ] [ History ] [ Contributions ] [ Glossary ]
+
+  1. Al-Fatihah                                   7 verses
+  ─────────────────────────────────────────────────────────
+  1:1  بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+       In the name of Allah, the Beneficent, the Merciful.
+       ── locked verse, read-only ──
+  1:2  ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ
+       Praise be to Allah, Lord of the Worlds.
+
+  Translation: Pickthall (1930) · public domain      [ About this text ]
+```
+
+Rules:
+
+- Verse blocks are **read-only**: no selection trigger, no tone, no editing, no copy-to-fix.
+- The footer always names the translation and edition; a link explains that a translation is not the
+  Quran itself.
+- One visible disclaimer in About and in the library header: educational content with cited sources,
+  not a fatwa.
+- Search returns verse references and snippets; clicking opens the verse in place.
+- Bookmarks are local, content-free (surah and ayah only), and encrypted like the ledger.
+- Opening the library **disables adult mode for the session** and hides the adult group; the Islamic
+  tone never appears next to `Naughty`.
+- No chat box, no "ask a question" input, no generated religious answer. If the user asks for one,
+  the app explains that it does not generate scripture or rulings.
+
+## 4. Copy strings (canonical)
 | Key | Text |
 |---|---|
 | `disclosure.deliberation` | Tone rewrites use a brief on-device deliberation (max 4 steps, about 10 ms). Everything runs locally. Nothing is uploaded. Nothing is generated unless you select text and press an action. |
@@ -198,6 +231,11 @@ Rules:
 | `adult.confirm` | Adult mode produces flirtatious, suggestive rewrites. It is not explicit and never available for text involving minors. Confirm you are 18 or older. |
 | `adult.blocked` | This text can't be rewritten in an adult tone. |
 | `adult.off` | Adult mode is off. |
+| `muslim.disclaimer` | Educational content with cited sources. Not a fatwa. For rulings, consult a qualified scholar you trust. |
+| `muslim.translation` | A translation is an interpretation, not the Quran itself. |
+| `muslim.locked` | Verses are read-only. |
+| `muslim.no_generation` | 0grammar does not generate scripture or religious rulings. It shows verified text. |
+| `muslim.adult_off` | Adult mode is paused while the Muslim library is open. |
 | `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
 
 Tone: plain, short, no exclamation marks, no marketing.
@@ -268,3 +306,6 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 12. The pinned row is present in every state, including error and abstain; unsafe pinned chips are
     disabled with a reason, never removed.
 13. With adult mode off, `Naughty` appears nowhere in the UI, in search, or in the guide.
+14. Verse blocks cannot be selected, rewritten, or copied into a fix action.
+15. Opening the Muslim library disables adult mode for the session and hides the adult group.
+16. Every library entry shows its source and edition; the disclaimer is visible without scrolling.

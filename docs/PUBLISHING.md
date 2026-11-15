@@ -14,6 +14,7 @@ The app never depends on either at runtime; they exist for distribution, mirrors
 | `phrase_bank.i8` | 0.4 MB | 800 × 512 int8 vectors |
 | `lexicon/phrase.json` | ~0.6 MB | 800 curated phrases |
 | `lexicon/slang.json` | ~0.2 MB | 400 curated terms |
+| `quran_pack.ogz` | ~4.2 MB | signed scripture and library pack |
 | `manifest.json` | < 8 KB | paths, sizes, SHA-256, versions, git commit |
 | `manifest.sig` | 64 B | Ed25519 over the manifest |
 | `MODEL_CARD.md` | — | intended use, limits, evals, licences |
@@ -92,7 +93,7 @@ the dataset is the canonical artifact and the model page links to it.
 
 ## 6. Private first, public at launch
 
-Both repositories start **private**. They are flipped public in P7, after the security review and the
+Both repositories start **private**. They are flipped public in P8, after the security review and the
 first signed release, so that a half-trained checkpoint never becomes the thing people download.
 
 ## 7. Verification after upload

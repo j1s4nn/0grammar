@@ -8,7 +8,7 @@
 pub const VOCAB_SIZE: u32 = 16_384;
 
 /// Number of reserved control slots. Sized at 128 so the tone catalog and future task
-/// tokens fit without another migration; 67 are in use.
+/// tokens fit without another migration; 68 are in use.
 pub const CONTROL_SLOT_COUNT: usize = 128;
 
 /// First emoji id. Emoji occupy `[128, 248)`.
@@ -36,7 +36,7 @@ const fn ct(name: &'static str, id: u32) -> ControlToken {
     ControlToken { name, id }
 }
 
-/// The 128 reserved control slots. Sixty-seven are in use; the rest stay reserved.
+/// The 128 reserved control slots. Sixty-eight are in use; the rest stay reserved.
 pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     // 0..4 structural
     ct("<pad>", 0),
@@ -113,8 +113,8 @@ pub const CONTROL_TOKENS: [ControlToken; CONTROL_SLOT_COUNT] = [
     ct("<TONE:RUSHING>", 64),
     ct("<TONE:DND>", 65),
     ct("<TONE:NAUGHTY>", 66),
-    // 67..127 reserved
-    ct("<reserved:67>", 67),
+    ct("<VIBE:ISLAMIC>", 67),
+    // 68..127 reserved
     ct("<reserved:68>", 68),
     ct("<reserved:69>", 69),
     ct("<reserved:70>", 70),
@@ -391,6 +391,24 @@ mod tests {
     }
 
     #[test]
+    fn eight_register_vibes_exist() {
+        let vibes = [
+            "<VIBE:PRO>",
+            "<VIBE:ELEGANT>",
+            "<VIBE:EMOTIONAL>",
+            "<VIBE:FUNNY>",
+            "<VIBE:ENERGETIC>",
+            "<VIBE:CASUAL>",
+            "<VIBE:GENZ>",
+            "<VIBE:ISLAMIC>",
+        ];
+        assert_eq!(vibes.len(), 8);
+        for vibe in vibes {
+            assert!(control_id(vibe).is_some(), "missing {vibe}");
+        }
+    }
+
+    #[test]
     fn ranges_partition_the_vocabulary() {
         assert_eq!(EMOJI_FIRST_ID, 128);
         assert_eq!(MERGE_FIRST_ID, 248);
@@ -406,7 +424,7 @@ mod tests {
 
     #[test]
     fn remaining_slots_are_reserved() {
-        let used = 67;
+        let used = 68;
         let reserved = CONTROL_TOKENS[used..]
             .iter()
             .filter(|token| token.name.starts_with("<reserved:"))

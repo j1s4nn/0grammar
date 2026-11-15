@@ -33,10 +33,11 @@ Select text in any app, click the trigger, choose an action:
 | Action | Result |
 |---|---|
 | **Fix** | spelling, grammar, punctuation, capitalisation, abbreviations, name-safe; 1,000-word limit |
-| **Vibe** | 7 registers plus 36 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
+| **Vibe** | 8 registers (including Islamic) plus 36 status tones (Busy, Studying, Chillin', Coffee, Do Not Disturb …) — pinned row always visible, the rest recommended by context, adult tone opt-in |
 | **Phrase** | an idiom, proverb, phrasal verb or collocation for a sentence you choose — never auto-applied |
 | **Tense** | re-render the fix in present, past or future |
 | **Learn** | one short colour-coded tip, plus a year of your recurring mistakes |
+| **Muslim** | a verified offline library: Quran in Arabic and English, Basics, Living, History, Contributions, Glossary |
 
 ## Performance targets
 
@@ -90,7 +91,7 @@ selection -> trigger -> encoder (8L, 512d, INT8) -> edit tags + closed candidate
 
 ## Install
 
-Not yet. P7 produces signed installers for Windows (MSI), macOS (DMG, notarised), Linux
+Not yet. P8 produces signed installers for Windows (MSI), macOS (DMG, notarised), Linux
 (AppImage/deb), Android (AAB) and iOS (IPA).
 
 ## FAQ
@@ -124,7 +125,8 @@ Extension; there is no iOS keyboard extension in v1.
 | [`docs/MEMORY_FORMAT.md`](docs/MEMORY_FORMAT.md) | byte layouts, schema, TTL, eviction |
 | [`docs/SLO.md`](docs/SLO.md) | hardware matrix, method, worst cases |
 | [`docs/UI_SPEC.md`](docs/UI_SPEC.md) | screens, states, copy, colour, motion |
-| [`docs/TONES.md`](docs/TONES.md) | 35 status tones, style profiles, context gates |
+| [`docs/TONES.md`](docs/TONES.md) | 36 status tones, style profiles, context gates |
+| [`docs/MUSLIM.md`](docs/MUSLIM.md) | Quran library, licensing, verse integrity, Islamic tone |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | signing, SBOM, fuzzing, encryption |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | 17 threats with mitigations |
 | [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | HF and Kaggle release process |

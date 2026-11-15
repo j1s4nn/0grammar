@@ -30,6 +30,8 @@ grant.** The table below is therefore a licence register as much as a data plan.
 | Synthetic TONE | 36 status-tone rewrites | 144k | generated | shipping |
 | Phrase bank | idioms, proverbs, phrasal verbs, collocations, connectives | 800 entries | original curation; proverbs public domain, definitions written in-house | shipping |
 | Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
+| Quran pack (Arabic) | Uthmani text | 6,236 verses | Tanzil.net, CC BY 3.0 — verify in P1 | shipping, attributed |
+| Quran translation | English | 6,236 verses | Pickthall 1930, public domain | shipping, attributed |
 
 If P1 concludes that no licensed human GEC corpus is available for shipping, the model ships on
 synthetic data plus evaluation on research benchmarks. That is a legitimate, defensible position:
@@ -84,6 +86,14 @@ graphic sexual content. Sources are synthetic, conditioned on the `Naughty` prof
 against three absolute exclusions: minors, non-consent, and coercion. No scraped adult corpus is
 used, so there is no licence or victim-consent problem to inherit. The eval split for `Naughty` is
 reviewed twice — once for tone, once for safety — and a single policy violation blocks the release.
+
+**3.11 Quran pack.** 114 surahs, 6,236 verses. Arabic from Tanzil.net (CC BY 3.0, attribution shown
+in-app; verify the current terms at P1). English default is Pickthall (1930, public domain in most
+jurisdictions). Modern translations such as Sahih International or Abdel Haleem are copyrighted and
+are **never bundled**; the app may import a file the user has rights to. Every verse is stored with
+a checksum, the pack is Ed25519-signed, and a build-time test compares all 6,236 verses against the
+source hash. Hadith is out of scope for v1: authenticity grading and translation rights deserve
+their own review.
 
 Both banks are shipped offline and versioned with the app; there is no live fetch, so a stale bank
 is visible and honest rather than silently wrong.

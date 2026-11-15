@@ -166,6 +166,19 @@ and Adult (full catalog and style profiles in `docs/TONES.md`).
 - Outside adult mode, FIX still corrects adult text normally and **preserves profanity** rather than
   censoring it. Moralising is a correctness bug.
 
+**4.8 Islamic tone and the Muslim library.** Two separate things that must not be confused:
+
+- **Tone** (`<VIBE:ISLAMIC>`, id 67) is style only: respectful, warm, no slang, no emoji by default,
+  verse spans locked, adult mode mutually exclusive. It styles the user's own sentence and never
+  produces scripture or rulings.
+- **Library** (`docs/MUSLIM.md`) is a signed retrieval pack: 114 surahs, 6,236 verses with Arabic and
+  English, plus Basics, Living, History, Contributions and a Glossary. The model has no role inside
+  it. Verse blocks are read-only, checksummed per verse, and verified character-for-character in the
+  build.
+
+The reason is not modesty, it is risk: generative recall of scripture is the one place where
+"usually correct" is worthless. Retrieval is exact, instant, and auditable.
+
 ## 5. TENSE
 
 The model decides *which* verbs, auxiliaries, and copulas to shift and which aspect to use. A

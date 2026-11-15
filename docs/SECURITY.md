@@ -35,6 +35,9 @@ Reproducible builds: pinned toolchain (`rust-toolchain.toml`), locked dependenci
   is itself signature-verified.
 - The phrase bank and slang lexicon are covered by the same manifest, so a tampered bank cannot
   smuggle text into the UI.
+- The Quran pack is signed and immutable. Verse text is never regenerated, never edited, and never
+  passed through the model; a manifest mismatch closes the reader instead of showing altered
+  scripture.
 
 ## 4. Supply chain
 
