@@ -36,6 +36,9 @@ selection in an elevated window.
 
 ## 3. Screens
 
+Screens: onboarding (3 steps, includes deliberation disclosure), floating card (compact/expanded),
+Learn drawer, Insights, Settings, About, **About me**, model status, **Muslim library**.
+
 ### 3.1 Floating card
 
 | Element | Behaviour |
@@ -43,7 +46,7 @@ selection in an elevated window.
 | Header | product mark, `Refresh` icon, `×` close |
 | Diff body | word-level diff, colour roles in §5, original and corrected in the same reading position |
 | Primary button | `Insert` when the target is editable, `Copy` when read-only; never both |
-| Vibe pills | 7 register pills; selected pill persists for the session |
+| Vibe pills | 8 register pills; selected pill persists for the session |
 | Tone chips | a pinned row that never disappears, plus up to 4 context recommendations, plus `More` |
 | Phrase button | opens the phrase panel for the corrected text |
 | Tense control | `Present · Past · Future`, visible after a FIX, hidden otherwise |
@@ -206,6 +209,40 @@ Rules:
 - No chat box, no "ask a question" input, no generated religious answer. If the user asks for one,
   the app explains that it does not generate scripture or rulings.
 
+### 3.12 About me and the creator row
+
+**About me** is one calm screen, not a landing page:
+
+```
+j1s4nn                                   version 1.0.0
+Md Jisan Hossen
+0grammar — the grammar checker that never phones home.
+
+[ GitHub ] [ Hugging Face ] [ Kaggle ] [ Website ]
+[ LinkedIn ] [ X ]                         (only if verified)
+
+Educational content with cited sources. Not a fatwa.
+Privacy: no network, no telemetry, no account.
+```
+
+Rules:
+
+- Links come from `assets/brand.json`; only entries marked `enabled` render. An unverified handle is
+  simply absent, never a guess.
+- Hovering shows the destination domain before the click.
+- The app opens the system browser on an explicit click. It never fetches the page itself.
+- No tracking parameters, no shorteners, no affiliate tags.
+- If the config is missing or unsigned, the block renders as text with no links.
+- The model plays no part: no brand token, no training data, no generated link.
+
+**Creator row** in the command palette:
+
+- Triggers only on an exact, case-insensitive match of `j1s4nn` or `@j1s4nn`.
+- A single row: "Creator — j1s4nn", opening the About me screen.
+- The name "Jisan" alone does **not** trigger. It is a common given name; auto-linking it to one
+  person would be wrong for everyone else and reads as spam.
+- It never appears in the writing card, the diff, the ledger, or any message text.
+
 ## 4. Copy strings (canonical)
 | Key | Text |
 |---|---|
@@ -236,6 +273,9 @@ Rules:
 | `muslim.locked` | Verses are read-only. |
 | `muslim.no_generation` | 0grammar does not generate scripture or religious rulings. It shows verified text. |
 | `muslim.adult_off` | Adult mode is paused while the Muslim library is open. |
+| `about.made_by` | Made by j1s4nn — Md Jisan Hossen. |
+| `about.links` | Only verified profiles are listed. |
+| `creator.row` | Creator — j1s4nn |
 | `permission.reason` | 0grammar needs to read the text you select. It does not read anything else. |
 
 Tone: plain, short, no exclamation marks, no marketing.
@@ -309,3 +349,6 @@ warning with the conflicting chord named. No silent no-op shortcuts.
 14. Verse blocks cannot be selected, rewritten, or copied into a fix action.
 15. Opening the Muslim library disables adult mode for the session and hides the adult group.
 16. Every library entry shows its source and edition; the disclaimer is visible without scrolling.
+17. About me renders only enabled links; hovering reveals the destination domain.
+18. The creator row appears only for the exact handle, never for the name alone, and never inside
+    the writing card.

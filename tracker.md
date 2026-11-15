@@ -1,7 +1,7 @@
 ﻿# Phase tracker
 
 Single source of truth for progress. `status.md` is a summary and must not contradict this file.
-Plan: [`docs/PLAN.md`](docs/PLAN.md) v9.0.
+Plan: [`docs/PLAN.md`](docs/PLAN.md) v10.0.
 
 Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 
@@ -14,7 +14,7 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | P4 | `feat/rust-onnx-core` | 0 / 7 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
 | P5 | `feat/smart-memory-and-cache` | 0 / 7 | 10 MB cap holds, purge verified, zero raw text on disk | TODO | — | — | — |
 | P6 | `feat/muslim-library` | 0 / 10 | zero verse drift, licences complete, reviewer sign-off, pack ≤ 4.5 MB | TODO | — | — | — |
-| P7 | `feat/cross-platform-ui` | 0 / 20 | all UI acceptance criteria, 60 fps, a11y audit | TODO | — | — | — |
+| P7 | `feat/cross-platform-ui` | 0 / 21 | all UI acceptance criteria, 60 fps, a11y audit | TODO | — | — | — |
 | P8 | `release/v1.0.0` | 0 / 10 | e2e green on five platforms, 72 h soak | TODO | — | — | — |
 
 ## Current
@@ -37,7 +37,7 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | 2026-11-15 | FIX uses parallel edit tagging, not seq2seq (`adr/0001`) |
 | 2026-11-15 | Two memory stores: 108-byte hot file + SQLite ledger (`adr/0002`) |
 | 2026-11-15 | iOS ships Share Extension only; keyboard deferred (`adr/0003`) |
-| 2026-11-15 | Control block at 128 slots, 68 in use (36 tones, 26 task tokens, 8 vibes) |
+| 2026-11-15 | Control block at 128 slots, 52 in use (20 tones, 19 task tokens, 8 vibes) |
 | 2026-11-15 | VIBE full rewrite ≤ 120 words; 121–200 span-edit only |
 | 2026-11-15 | FIX SLO 25 ms @ 64 tokens, derived from FLOPs, not from a marketing claim |
 | 2026-11-15 | 8-minute Colab keepalive plus 500-step resumable checkpoints |
@@ -57,6 +57,10 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | 2026-11-15 | Muslim library is its own phase (P6), before the UI phase |
 | 2026-11-15 | "Muslim power" reframed as "Contributions & civilization" |
 | 2026-11-15 | Islamic tone and adult mode are mutually exclusive |
+| 2026-11-15 | Tone catalog pruned from 36 to 20; activities and duplicates removed |
+| 2026-11-15 | Brand is never trained into the model; About is deterministic UI |
+| 2026-11-15 | Creator row triggers on the exact handle `j1s4nn`, palette only |
+| 2026-11-15 | Only verified profile links ship; unconfirmed handles stay absent |
 
 ## Deferred backlog
 

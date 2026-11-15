@@ -27,7 +27,7 @@ grant.** The table below is therefore a licence register as much as a data plan.
 | Synthetic EMOJI | emoji placement | 300k | generated | shipping |
 | Synthetic LEARN | tips | 250k | generated | shipping |
 | Synthetic TENSE | tense triples | 400k | generated | shipping |
-| Synthetic TONE | 36 status-tone rewrites | 144k | generated | shipping |
+| Synthetic TONE | 20 status-tone rewrites | 80k | generated | shipping |
 | Phrase bank | idioms, proverbs, phrasal verbs, collocations, connectives | 800 entries | original curation; proverbs public domain, definitions written in-house | shipping |
 | Slang lexicon | Gen Z terms | 400 entries | original curation | shipping |
 | Quran pack (Arabic) | Uthmani text | 6,236 verses | Tanzil.net, CC BY 3.0 — verify in P1 | shipping, attributed |
@@ -75,11 +75,12 @@ carries senses, offensiveness score (0–3), region, first-seen date, review dat
 Terms move to `dated` after 24 months and `retired` after 36. Offensiveness ≥ 2 is never eligible
 for suggestion, only for explanation in LEARN.
 
-**3.9 Tone data.** 36 tones × 4,000 pairs = 144,000. Generation is conditioned on the structured
-style profile in `docs/TONES.md`, not on free-form instructions, so the same tone stays consistent
-across samples. Every pair passes the standard meaning filter (entities, numbers, negation, length
-ratio), plus a register check: the output must score higher on its own tone profile than on the
-other 35. 100 human-checked samples per tone form the eval split.
+**3.9 Tone data.** 20 tones × 4,000 pairs = 80,000. The catalog was pruned from 36 to 20
+(`docs/TONES.md` §5), which cut the corpus by 45 % and removed four tones that could embarrass a
+user in the wrong context. Generation is conditioned on the structured style profile, not on
+free-form instructions. Every pair passes the standard meaning filter, plus a register check: the
+output must score higher on its own tone profile than on the other 19. 100 human-checked samples per
+tone form the eval split.
 
 **3.10 Adult data policy.** The tone corpus contains flirtatious and suggestive language, never
 graphic sexual content. Sources are synthetic, conditioned on the `Naughty` profile, and filtered

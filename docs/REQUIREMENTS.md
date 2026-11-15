@@ -86,6 +86,12 @@ Status values: `DONE` · `SPEC` (specified, not built) · `DEFERRED` (explicitly
 | R-077 | Adult mode and the Muslim library are mutually exclusive | User, 2026-11-15 | `MUSLIM.md` §6 | session flag | adult group hidden while the library is open | SPEC |
 | R-078 | Library pack ≤ 4.5 MB; open < 30 ms; search < 50 ms; RSS delta < 8 MB | User, 2026-11-15 | `MUSLIM.md` §7 | memory-mapped pack | benchmark on reference hardware | SPEC |
 | R-079 | No religious Q&A and no fatwa engine | User, 2026-11-15 | `MUSLIM.md` §9 | UI has no ask-box | code review + UI test | SPEC |
+| R-080 | About me screen with brand, name, version and verified links | User, 2026-11-15 | `BRAND.md` §3 | About screen | renders only enabled links | SPEC |
+| R-081 | Creator row triggers on the exact handle in the palette only | User, 2026-11-15 | `BRAND.md` §4 | palette command | exact-match test; name-only negative test | SPEC |
+| R-082 | Brand is never trained into the model and never injected into text | User, 2026-11-15 | `BRAND.md` §5 | no brand tokens | token-table test; text-immutability test | SPEC |
+| R-083 | Only verified links ship; allowlist, no shorteners, no tracking parameters | User, 2026-11-15 | `BRAND.md` §6 | `assets/brand.json` | schema + allowlist test | SPEC |
+| R-084 | External links open the system browser only on explicit click; the app makes no network call | User, 2026-11-15 | `BRAND.md` §7 | link handler | network-namespace test | SPEC |
+| R-085 | Missing or unsigned brand config degrades to text, never to a guessed link | User, 2026-11-15 | `BRAND.md` §6 | fallback path | corruption test | SPEC |
 
 ## Deferred (explicitly out of scope for v1)
 

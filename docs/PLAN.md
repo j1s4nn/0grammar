@@ -1,4 +1,4 @@
-# 0grammar — Master Plan v9.0
+# 0grammar — Master Plan v10.0
 
 Date: 2026-11-15
 Owner: j1s4nn
@@ -20,6 +20,7 @@ kept in a dedicated document so this file does not rot:
 | What does the interface look like, state by state? | `docs/UI_SPEC.md` |
 | What are the 36 status tones and how are they gated? | `docs/TONES.md` |
 | What is in the Muslim section, and why is scripture never generated? | `docs/MUSLIM.md` |
+| Who made this, and how is the brand surfaced? | `docs/BRAND.md` |
 | What can go wrong, and what stops it? | `docs/THREAT_MODEL.md` |
 | What data trains the model, under which licences? | `docs/DATA.md` |
 | What exactly is guaranteed, and what is not? | `docs/GUARANTEES.md` |
@@ -40,7 +41,7 @@ keystroke capture, no network, no telemetry.
 | Action | Behaviour | Hard limits |
 |---|---|---|
 | `FIX` | Spelling, grammar, punctuation, capitalisation, abbreviation expansion, name-safe correction | 1,000 words; edits only from closed candidate sets; abstains on doubt |
-| `VIBE:*` | Tone rewrite: 8 registers (including Islamic), a pinned row that never disappears, and 36 context-recommended status tones including an opt-in adult tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
+| `VIBE:*` | Tone rewrite: 8 registers (including Islamic), a pinned row that never disappears, and 20 context-recommended status tones including an opt-in adult tone | ≤120 words full rewrite; 121–200 span-edit; max 4 recommended chips; pinned chips disabled, never removed; never introduces entities, numbers, or claims |
 | `MUSLIM` | A verified reading library: Quran (Arabic + English), Basics, Living, History, Contributions, Glossary | retrieval only; the model never produces scripture or rulings |
 | `PHRASE:*` | Suggests an established English phrase for a sentence: idiom, proverb, phrasal verb, collocation, formal connective | one phrase per sentence; max 3 per 1,000 words; never auto-applied; closed bank only |
 | `TENSE:*` | Re-renders the corrected text in present / past / future | verbs, auxiliaries, copulas only; time adverbials never rewritten |
@@ -111,8 +112,8 @@ CI run green; no secret in tree. Audit: `audit/2026-11-15_P0_bootstrap.md`.
 - [ ] Phrase bank: 800 curated entries (idiom, proverb, phrasal verb, collocation, connective) with register, region, connotation, sensitivity class, gloss, example, version
 - [ ] Slang lexicon: 400 curated Gen Z terms with senses, offensiveness score, half-life, review date
 - [ ] Phrase guide content: three explainer pages plus browsable bank data
-- [ ] Tone catalog: 36 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
-- [ ] Tone dataset: 144k style-conditioned pairs, entailment-filtered, 100 evals per tone
+- [ ] Tone catalog: 20 tones with groups, style profiles, allowed/blocked contexts, sensitive-safe set, adult gate
+- [ ] Tone dataset: 80k style-conditioned pairs, entailment-filtered, 100 evals per tone
 - [ ] Dataset builders: real GEC, synthetic GEC, VIBE, EMOJI, LEARN, TENSE, PHRASE, TONE
 - [ ] Dedup (MinHash), contamination check (13-gram), split manifests
 - [ ] `docs/DATA.md` completed with per-corpus licence and permitted use
@@ -208,6 +209,7 @@ Audit: `audit/<date>_P6_muslim.md`.
 - [ ] Contextual tone chips: pinned row always visible, up to 4 recommended, `More` sheet, tone guide
 - [ ] Adult mode: 18+ gate, `Naughty` behind `More → Adult`, minor/non-consent hard blocks
 - [ ] Muslim section navigation and reader window (consumes the P6 library)
+- [ ] About me: brand block, name, verified links, version; creator row in the command palette
 - [ ] LEARN slang explanation line (meaning + register)
 - [ ] Tense segmented control
 - [ ] Android `ACTION_PROCESS_TEXT` target with read-only flag
@@ -251,10 +253,11 @@ Audit: `audit/<date>_P8_release.md`.
 | Tense | Model selects, deterministic morphology table spells | `docs/ARCH.md` §5 |
 | Phrase | Retrieval + ranking over a curated bank; never generated | `docs/ARCH.md` §3.7 |
 | Gen Z slang | 7th vibe, closed lexicon, ≤2 terms, auto-off in professional and sensitive contexts | `docs/ARCH.md` §4.5 |
-| Status tones | 36 tones, pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
+| Status tones | 20 tones (pruned from 36), pinned row + contextual recommendations, hard context gates | `docs/TONES.md` |
 | Adult mode | opt-in 18+, suggestive not explicit, hard blocks, never auto-recommended | `docs/TONES.md` §5.7 |
 | Muslim section | verified retrieval pack; no generated scripture; scholar sign-off before release | `docs/MUSLIM.md` |
 | Islamic tone | 8th register: respectful, no slang, verse spans locked | `docs/MUSLIM.md` §5 |
+| Brand | About block and creator row are deterministic UI, never model output | `docs/BRAND.md` §5 |
 | Phrase/slang learning | LEARN explains meaning and register, not just grammar | `docs/ARCH.md` §5.4 |
 | Guarantees | Tier A architectural, Tier B measured, Tier C excluded | `docs/GUARANTEES.md` |
 | Security | signed releases and models, SBOM, fuzzing, encrypted ledger, clipboard discipline | `docs/SECURITY.md` |
@@ -300,6 +303,10 @@ traceability row in `docs/REQUIREMENTS.md` are all present.
 | 2026-11-15 | Muslim library is its own phase (P6), before UI | content, licensing and review are not UI work |
 | 2026-11-15 | "Muslim power" reframed as "Contributions & civilization" | factual, non-triumphalist, less sectarian friction |
 | 2026-11-15 | Islamic tone is never combined with adult mode | incompatible registers, hard UI separation |
+| 2026-11-15 | Tone catalog pruned from 36 to 20 | 16 entries were activities or duplicates, not writing voices |
+| 2026-11-15 | Brand is never trained into the model | would inject links into user text, misfire on real people, and cost grammar capacity |
+| 2026-11-15 | Creator row triggers on the exact handle `j1s4nn`, in the palette only | unambiguous, non-intrusive, and impossible to mistake for editing |
+| 2026-11-15 | Only verified profile links ship | an assumed handle sends users to a stranger |
 | 2026-11-15 | Tone style is a structured profile, not free text | keeps 140k pairs consistent and debuggable |
 
 ## 7. Language boundary
