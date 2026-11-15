@@ -10,7 +10,7 @@ Legend: `TODO` · `WIP` · `BLOCKED` · `DONE` · `AWAITING USER`
 | P0 | `chore/bootstrap` | 11 / 11 | fmt + clippy + tests green, CI green, no secrets | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P0_bootstrap.md` |
 | P1 | `feat/custom-tokenizer-and-data` | 16 / 16 | round-trip 100 %, 2 B-token ablation, every dataset carded and hashed | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P1_tokenizer_data.md` |
 | P2 | `feat/0grammar-nano-arch` | 10 / 10 | 49.59 M params, KV 1.22e-4, 3 ONNX graphs load | DONE | 2026-11-15 | 2026-11-15 | `audit/2026-11-15_P2_arch.md` |
-| P3 | `feat/a100-training-pipeline` | 0 / 10 | precision gate with CI bounds, parity < 1e-3, artifacts published | TODO | — | — | — |
+| P3 | `feat/a100-training-pipeline` | 2 / 12 | A100 40GB allocation; precision gate; artifacts published | WIP | 2026-11-15 | — | `audit/2026-11-15_P3_training_wip.md` |
 | P4 | `feat/rust-onnx-core` | 0 / 6 | SLO met on reference laptop, core RSS ≤ 90 MB | TODO | — | — | — |
 | P5 | `feat/smart-memory-and-cache` | 0 / 9 | counts exact, popup and list work, reset confirmed, zero raw text | TODO | — | — | — |
 | P6 | `feat/data-quality` | 0 / 10 | coverage matrix complete, human agreement ≥ 0.7, mixture ablation | TODO | — | — | — |
